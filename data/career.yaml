@@ -47,9 +47,9 @@ experience:
     case_study: geospatial-analysis
   - id: nasa-funded-research
     role: Academic Researcher
-    org: NASA-funded university research
+    org: NASA-funded research project
     period: August 2018–February 2020
-    summary: Researched lake-effect snow cloud detection and classification, including on-site work at a NASA facility in Merritt Island, Florida.
+    summary: Researched lake-effect snow cloud detection and classification alongside researchers from multiple universities and NASA scientists, including on-site work at a NASA facility in Merritt Island, Florida.
     highlights:
       - Built cloud-processing infrastructure for GOES satellite imagery.
       - Developed an unsupervised machine-learning classifier for snow cloud detection and a custom bootloader to support lidar data availability.

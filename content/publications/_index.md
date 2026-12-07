@@ -1,6 +1,6 @@
 ---
 title: Publications
-summary: 'Selected publications by Wuyang Zhang (Noctis Zhang), spanning ML systems, agent security, and model behavior.'
+summary: 'Publications by Wuyang Zhang (Noctis Zhang), with research summaries and paper links across ML systems, agent security, learning and generation, and other fields.'
 type: landing
 sidebar:
   hidden: true

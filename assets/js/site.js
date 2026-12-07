@@ -9,7 +9,7 @@ document.querySelectorAll('[data-paper-browser]').forEach(browser => {
       const topic = button.dataset.paperFilter;
       cards.forEach(card => { card.hidden = topic !== 'all' && card.dataset.paperTopic !== topic; });
       const visible = cards.filter(card => !card.hidden).length;
-      count.textContent = `${visible} ${visible === 1 ? 'paper' : 'papers'}${topic === 'all' ? ' · all areas' : ` · ${button.textContent}`}`;
+      count.textContent = `${visible} ${visible === 1 ? 'work' : 'works'}${topic === 'all' ? ' · all areas' : ` · ${button.textContent}`}`;
     });
   });
 });

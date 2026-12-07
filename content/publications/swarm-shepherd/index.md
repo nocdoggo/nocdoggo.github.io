@@ -11,7 +11,13 @@ publication:
 featured: true
 feature_order: 1
 research_topic: security
-summary: 'Early warning and trace-back for persistent compromise that can spread across sessions and agents.'
+summary: >-
+  A compromised agent can keep doing useful work while quietly spreading trouble
+  across sessions and collaborators. Swarm Shepherd tackles this blind spot with
+  an inference filter for early warning and backward trace-back to locate where
+  compromise entered. Evaluated across LangGraph, CrewAI, and AutoGen, it shifts
+  defense from judging isolated responses to tracking how risk accumulates
+  throughout an agent ecosystem.
 hugoblox:
   ids:
     arxiv: '2611.18693'
@@ -23,9 +29,7 @@ links:
 
 ## Research in brief
 
-A compromised agent can remain useful enough to avoid immediate detection while carrying an attack into later sessions or other agents. **Swarm Shepherd** studies this persistent, latent failure mode in multi-agent ecosystems.
-
-The framework combines inference-based early warning with backward trace-back to identify possible attack entry points. It also studies a deployment rule that balances the length of observation history against how many agents are covered. The paper evaluates these ideas in LangGraph, CrewAI, and AutoGen ecosystems.
+{{< param summary >}}
 
 ## Publication
 

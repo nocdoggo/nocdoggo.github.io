@@ -11,7 +11,13 @@ publication:
 featured: true
 feature_order: 2
 research_topic: systems
-summary: 'Predictive prefetching for retrieval-augmented generation, with retrieval on the critical path of LLM serving.'
+summary: >-
+  Retrieval should not make a language model stop and wait. This work predicts
+  both when a model will need outside information and what it will need, using
+  a retrieval predictor, context monitor, and query generator to prefetch evidence
+  as generation unfolds. By responding to early semantic cues rather than fixed
+  heuristics, the framework reduces retrieval delays while preserving answer
+  quality comparable to synchronous RAG in the reported experiments.
 hugoblox:
   ids:
     arxiv: '2605.17989'
@@ -20,6 +26,12 @@ links:
     label: Conference
     url: https://icml.cc/virtual/2026/poster/66231
 ---
+
+## Research in brief
+
+{{< param summary >}}
+
+## Publication
 
 **Wuyang Zhang and Shichao Pei.** Accepted at the Forty-third International Conference on Machine Learning (ICML 2026), with a conference poster listed in the official program.
 

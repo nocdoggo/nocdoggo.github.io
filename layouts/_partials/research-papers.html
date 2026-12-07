@@ -1,4 +1,9 @@
-{{ $papers := sort (where site.RegularPages "Section" "publications") "Params.feature_order" }}
+{{ $papers := where site.RegularPages "Section" "publications" }}
+{{ if .featured }}
+  {{ $papers = sort (where $papers "Params.featured" true) "Params.feature_order" }}
+{{ else }}
+  {{ $papers = $papers.ByDate.Reverse }}
+{{ end }}
 <div class="paper-browser" data-paper-browser>
   <div class="paper-controls">
     <div class="paper-filters" aria-label="Filter publications by research area" hidden>
@@ -6,8 +11,11 @@
       <button type="button" data-paper-filter="systems" aria-pressed="false" aria-controls="paper-results">ML systems</button>
       <button type="button" data-paper-filter="security" aria-pressed="false" aria-controls="paper-results">Agent security</button>
       <button type="button" data-paper-filter="learning" aria-pressed="false" aria-controls="paper-results">Learning & generation</button>
+      {{ if where $papers "Params.research_topic" "other" }}
+        <button type="button" data-paper-filter="other" aria-pressed="false" aria-controls="paper-results">Other fields</button>
+      {{ end }}
     </div>
-    <p class="paper-count" aria-live="polite" aria-atomic="true">{{ len $papers }} selected papers</p>
+    <p class="paper-count" aria-live="polite" aria-atomic="true">{{ len $papers }} {{ if .featured }}selected {{ end }}works</p>
   </div>
   <div class="paper-grid" id="paper-results">
     {{ range $papers }}

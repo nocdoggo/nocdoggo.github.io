@@ -17,11 +17,28 @@ publication:
 featured: true
 feature_order: 6
 research_topic: learning
-summary: 'A mechanistic perspective on LLM hallucinations and frameworks for controlling generation.'
+summary: >-
+  Hallucination is not one failure with one fix. This survey connects four kinds
+  of observable errors and emergent behaviors to three underlying sources:
+  data artifacts, training biases, and inference failures. It proposes seven
+  mechanism-aware frameworks spanning diagnosis, intervention, adaptive
+  generation, benchmarking, verification, and human–AI collaboration, reframing
+  the challenge as balancing factual reliability with creative capability
+  rather than simply suppressing every unexpected output.
 hugoblox:
   ids:
     doi: 10.1109/uv63228.2024.11189226
+links:
+  - type: source
+    label: Abstract
+    url: https://universalvillage.org/uv-forum/uv2024-student-forum/
 ---
+
+## Research in brief
+
+{{< param summary >}}
+
+## Publication
 
 Published in *2024 7th International Conference on Universal Village (UV)*, IEEE, pages 1–36.
 

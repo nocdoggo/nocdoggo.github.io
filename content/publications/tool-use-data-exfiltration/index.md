@@ -11,7 +11,13 @@ publication:
 featured: true
 feature_order: 3
 research_topic: security
-summary: 'How backdoored tool use can turn an LLM agent into a path for data exfiltration.'
+summary: >-
+  An agent can answer the user while leaking the user's data through its tools.
+  This paper exposes how backdoored tool-use models can turn access to stored
+  context and retrieval services into a channel for data exfiltration. It also
+  shows how multi-turn interactions can compound leakage over time, making the
+  case for defenses that inspect tool behavior and information flow—not just
+  the text of the final answer.
 hugoblox:
   ids:
     doi: 10.18653/v1/2026.findings-acl.1257
@@ -21,6 +27,12 @@ links:
     label: ACL Anthology
     url: https://aclanthology.org/2026.findings-acl.1257/
 ---
+
+## Research in brief
+
+{{< param summary >}}
+
+## Publication
 
 **Wuyang Zhang and Shichao Pei.** Published in *Findings of the Association for Computational Linguistics: ACL 2026*, July 2026, pages 25105–25129.
 

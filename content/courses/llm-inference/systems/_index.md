@@ -19,7 +19,9 @@ These four original tutorials extend the course's foundations into serving syste
 
 ## Before you begin
 
-You should understand [Transformer models](/courses/llm-inference/getting-started/transformer-models/), [attention](/courses/llm-inference/getting-started/attention/), and [tokens and embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/). Review [Models and Tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/) if token counts, model configuration, or chat templates are unfamiliar. The existing [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) pages introduce the operational goals.
+New to inference? Take the [seven-lesson beginner path](/courses/llm-inference/first-steps/) first. It introduces the request lifecycle, token budgets, model choice, sampling, latency, retrieval, and measurement without requiring a GPU.
+
+For this deeper series, you should understand [Transformer models](/courses/llm-inference/getting-started/transformer-models/), [attention](/courses/llm-inference/getting-started/attention/), and [tokens and embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/). Review [Models and Tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/) if token counts, model configuration, or chat templates are unfamiliar. The existing [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) pages introduce the operational goals.
 
 No GPU is needed to follow the calculations. The Python exercise uses only the standard library and makes no network requests.
 

@@ -1,7 +1,7 @@
 ---
 title: "Getting Started"
 type: docs
-weight: 1
+weight: 10
 toc: true
 show_date: false
 show_date_updated: false

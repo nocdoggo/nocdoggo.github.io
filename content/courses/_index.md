@@ -1,6 +1,6 @@
 ---
 title: Tutorials
-summary: 'Hands-on tutorials on language models and LLM inference: from attention and tokenization to KV caches, scheduling, and serving benchmarks.'
+summary: 'Beginner-friendly LLM inference tutorials with diagrams, worked examples, and a no-GPU exercise, plus deeper guides to models and serving systems.'
 type: landing
 cascade:
   - target:

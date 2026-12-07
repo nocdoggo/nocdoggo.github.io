@@ -1,0 +1,32 @@
+<script>
+(() => {
+  const avatar = document.querySelector('#about img.avatar');
+  if (avatar) avatar.alt = 'Golden retriever portrait representing Noctis Zhang';
+  document.querySelectorAll('#about a[aria-label][title]').forEach(link => {
+    link.setAttribute('aria-label', link.title);
+  });
+
+  const menu = document.querySelector('label[for="nav-toggle"]');
+  const toggle = document.getElementById('nav-toggle');
+  if (!menu || !toggle) return;
+  menu.tabIndex = 0;
+  menu.setAttribute('role', 'button');
+  const sidebar = document.querySelector('.hb-sidebar-container');
+  if (sidebar) sidebar.id ||= 'notes-navigation';
+  menu.setAttribute('aria-controls', sidebar ? sidebar.id : 'nav-menu');
+  const updateMenu = () => {
+    const open = sidebar ? sidebar.classList.contains('max-lg:[transform:translate3d(0,0,0)]') : toggle.checked;
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+  if (sidebar) new MutationObserver(updateMenu).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      menu.click();
+    }
+  });
+  toggle.addEventListener('change', updateMenu);
+  updateMenu();
+})();
+</script>

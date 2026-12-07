@@ -1,20 +1,20 @@
 ---
-title: Courses
-summary: My courses
+title: Notes
+summary: Learning notes on language models, efficient inference, and secure ML systems.
 type: landing
-
 cascade:
   - target:
       path: '{/courses/*/**}'
     type: docs
     params:
       show_breadcrumb: true
-
+      show_date: false
+      show_date_updated: false
 sections:
   - block: collection
-    id: courses
     content:
-      title: Courses
+      title: Research notes
+      text: Technical writing, from model fundamentals to practical inference.
       filters:
         tag: Course
         kinds:

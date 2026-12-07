@@ -1,0 +1,10 @@
+{{ if eq .Type "docs" }}
+<style>
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  label[aria-expanded="true"] #show-button { display: none; }
+  label[aria-expanded="true"] #hide-button { display: block; }
+  @media (max-width: 1023px) {
+    .hb-sidebar-container { background: var(--hb-color-background); }
+  }
+</style>
+{{ end }}

@@ -4,9 +4,9 @@
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
 # Website name (set in params.yaml under hugoblox.branding.name)
-title: ''
+title: 'Noctis Zhang'
 # Website URL
-baseURL: 'https://example.com/'
+baseURL: 'https://nocdoggo.github.io/'
 
 ############################
 ## LANGUAGE
@@ -26,6 +26,11 @@ cascade:
       path: /slides/**
       kind: page
     outputs: [HTML, present]
+  - target:
+      path: /tags/**
+    params:
+      show_date: false
+      show_read_time: false
 
 ############################
 ## ADVANCED

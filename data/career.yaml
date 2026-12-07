@@ -98,9 +98,21 @@ teaching:
 
 service:
   journals:
-    - Transactions on Consumer Electronics
-    - Pattern Recognition
+    - Alexandria Engineering Journal
+    - Array
+    - Computer Vision and Image Understanding
+    - Computers, Environment and Urban Systems
+    - Egyptian Informatics Journal
+    - Engineering Applications of Artificial Intelligence
+    - Expert Systems with Applications
+    - Information Processing & Management
+    - Journal of Computational Mathematics and Data Science
     - Journal of Emerging Applied AI (JEAAI)
+    - Neurocomputing
+    - Pattern Recognition
+    - Social Sciences & Humanities Open
+    - The Journal of Systems and Software
+    - Transactions on Consumer Electronics
   conferences:
     - Conference on Neural Information Processing Systems (NeurIPS)
     - International Conference on Learning Representations (ICLR)

@@ -12,7 +12,7 @@
         <a class="editorial-button" href="#papers">Explore my research <span aria-hidden="true">↗</span></a>
         <a class="editorial-button button-outline" href="/cv/">View CV <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="profile-elsewhere">{{ range $i, $link := $profile.links }}{{ if $i }}<span aria-hidden="true">/</span>{{ end }}<a href="{{ $link.url }}">{{ $link.label }}</a>{{ end }}</div>
+      <div class="profile-elsewhere">{{ range $i, $link := $profile.links }}{{ if $i }}<span aria-hidden="true">/</span>{{ end }}<a href="{{ $link.url }}">{{ $link.label }}</a>{{ end }}<span aria-hidden="true">/</span><a href="/courses/">Read the tutorials</a></div>
     </div>
     <figure class="profile-portrait">
       <div class="portrait-frame"><img class="avatar" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Golden retriever portrait representing Noctis Zhang" fetchpriority="high"></div>

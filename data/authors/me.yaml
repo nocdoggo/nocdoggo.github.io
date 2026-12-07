@@ -5,14 +5,15 @@ name:
   display: Noctis Zhang
   given: Noctis
   family: Zhang
-role: Machine Learning Systems & Security
+role: PhD student · ML systems & security
 bio: |
-  I study resource-efficient, cost-effective, feature-rich, and secure machine
-  learning systems, with a focus on large language models and multimodal models
-  for training and inference. My interests span ML systems, machine learning
-  security, and natural language processing.
+  I’m a PhD student at the University of Massachusetts, working at the intersection
+  of machine learning systems and security. I study how to make language models
+  less expensive to run, more useful in practice, and safer when they interact
+  with tools and data.
+
 affiliations:
-  - name: Computer Science, UMass Boston
+  - name: University of Massachusetts
     url: https://www.cs.umb.edu/~doggo/
 links:
   - icon: academicons/google-scholar

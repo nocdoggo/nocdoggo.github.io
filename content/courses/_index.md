@@ -1,6 +1,6 @@
 ---
-title: Notes
-summary: Learning notes on language models, efficient inference, and secure ML systems.
+title: Tutorials
+summary: 'Hands-on tutorials on language models and LLM inference: from attention and tokenization to KV caches, scheduling, and serving benchmarks.'
 type: landing
 cascade:
   - target:
@@ -11,18 +11,9 @@ cascade:
       show_date: false
       show_date_updated: false
 sections:
-  - block: collection
-    content:
-      title: Research notes
-      text: Technical writing, from model fundamentals to practical inference.
-      filters:
-        tag: Course
-        kinds:
-          - section
+  - block: tutorial-library
+    id: tutorial-library
     design:
-      view: article-grid
-      show_read_time: false
-      show_date: false
-      show_read_more: false
-      columns: 1
+      spacing:
+        padding: ['0', '0', '0', '0']
 ---

@@ -15,6 +15,9 @@ publication:
   name: '2024 7th International Conference on Universal Village (UV), IEEE'
   short_name: 'IEEE Universal Village 2024'
 featured: true
+feature_order: 6
+research_topic: learning
+summary: 'A mechanistic perspective on LLM hallucinations and frameworks for controlling generation.'
 hugoblox:
   ids:
     doi: 10.1109/uv63228.2024.11189226

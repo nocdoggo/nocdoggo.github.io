@@ -1,0 +1,51 @@
+{{ $profile := partial "functions/get_author_profile" "me" }}
+{{ $portrait := $profile.avatar.Fill "640x720 webp q85" }}
+<div class="academic-home">
+  <section class="profile-hero editorial-wrap" id="about" aria-labelledby="profile-name">
+    <div class="profile-copy">
+      <p class="eyebrow">PhD student <span aria-hidden="true">/</span> University of Massachusetts</p>
+      <h1 id="profile-name">{{ $profile.title }}<span class="name-period">.</span></h1>
+      <p class="profile-focus">Machine learning systems.<br>Language models. Agent security.</p>
+      <div class="profile-bio">{{ $profile.bio | markdownify }}</div>
+      <p class="profile-aside">I publish as <strong>Wuyang Zhang</strong>. Here you’ll find my research and the tutorials I write to work through the details.</p>
+      <div class="profile-actions">
+        <a class="editorial-button" href="#papers">Explore my research <span aria-hidden="true">↗</span></a>
+        <a class="editorial-button button-outline" href="https://scholar.google.com/citations?user=bWKUwUQAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="profile-elsewhere"><a href="https://github.com/nocdoggo">GitHub</a><span aria-hidden="true">/</span><a href="https://www.cs.umb.edu/~doggo/">University page</a><span aria-hidden="true">/</span><a href="/courses/">Read the tutorials</a></div>
+    </div>
+    <figure class="profile-portrait">
+      <div class="portrait-frame"><img class="avatar" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Golden retriever portrait representing Noctis Zhang" fetchpriority="high"></div>
+      <figcaption><span>Noctis Zhang</span><span>A canine stand-in.</span></figcaption>
+      <div class="portrait-footnote"><span class="small-label">CURRENT FOCUS</span><p>Making LLM systems efficient<br>and agents worth trusting.</p></div>
+    </figure>
+  </section>
+
+  <section class="research-band" id="research" aria-labelledby="research-heading">
+    <div class="editorial-wrap research-layout">
+      <div class="research-intro"><p class="eyebrow">Research directions</p><h2 id="research-heading">The systems.<br>The behavior.<br>The failure modes.</h2><p>I’m interested in what happens beyond a model’s benchmark score: the cost of running it, the way it uses tools, and what can go wrong.</p><a class="light-link" href="#papers">Read the selected papers <span aria-hidden="true">↗</span></a></div>
+      <div class="research-directions">
+        <article><span class="direction-number">01</span><div><h3>Efficient inference</h3><p>Retrieval, scheduling, and resource use on the path from a trained model to a responsive system.</p><a href="/publications/predictive-prefetching/">Predictive Prefetching for RAG <span aria-hidden="true">↗</span></a></div></article>
+        <article><span class="direction-number">02</span><div><h3>Security for tool-using agents</h3><p>Data leakage, persistent compromise, and the ways a failure can propagate through a multi-agent ecosystem.</p><div class="direction-links"><a href="/publications/swarm-shepherd/">Swarm Shepherd <span aria-hidden="true">↗</span></a><a href="/publications/tool-use-data-exfiltration/">Backdoored tool use <span aria-hidden="true">↗</span></a></div></div></article>
+        <article><span class="direction-number">03</span><div><h3>Understanding generation</h3><p>Mechanisms and controls for model behavior, from hallucination and repository-level code to diffusion guidance.</p><div class="direction-links"><a href="/publications/decompose-distillation/">Decompose the Distillation <span aria-hidden="true">↗</span></a><a href="/publications/semanticforge/">SemanticForge <span aria-hidden="true">↗</span></a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="papers-section editorial-wrap" id="papers" aria-labelledby="papers-heading">
+    <div class="section-heading"><div><p class="eyebrow">Publications</p><h2 id="papers-heading">Selected work.</h2></div><p>Systems, security, and model behavior.<br>Published as <strong>Wuyang Zhang</strong>.<br><a href="https://scholar.google.com/citations?user=bWKUwUQAAAAJ&amp;hl=en">Full publication list on Scholar <span aria-hidden="true">↗</span></a></p></div>
+    {{ partial "research-papers.html" . }}
+  </section>
+
+  <section class="tutorial-preview" id="tutorials" aria-labelledby="tutorials-heading">
+    <div class="editorial-wrap">
+      <div class="section-heading"><div><p class="eyebrow">Tutorials & field guides</p><h2 id="tutorials-heading">Learn the machinery.</h2></div><p>Work through the foundations, then follow a request all the way to a serving system.<br><a href="/courses/">Browse the tutorial library <span aria-hidden="true">↗</span></a></p></div>
+      <div class="learning-paths">
+        <a class="learning-path" href="/courses/llm-inference/getting-started/"><span class="path-number">01 / FOUNDATIONS</span><h3>From words<br>to Transformers.</h3><p>Attention, embeddings, tokenizers, and the pieces a language model is built from.</p><span class="path-action">Start with the fundamentals <span aria-hidden="true">↗</span></span></a>
+        <a class="learning-path path-featured" href="/courses/llm-inference/systems/"><span class="path-number">02 / SERVING SYSTEMS</span><h3>From a model<br>to a service.</h3><p>KV caches, continuous batching, quantization, speculation, and honest benchmarks.</p><span class="path-action">Explore the new chapters <span aria-hidden="true">↗</span></span></a>
+        <a class="learning-path" href="/courses/llm-inference/overview/"><span class="path-number">03 / IN PRACTICE</span><h3>Make the<br>trade-offs explicit.</h3><p>Latency, throughput, and cost: a practical starting point for serving decisions.</p><span class="path-action">Read the field guides <span aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+  </section>
+  <div class="editorial-wrap closing-note"><p>Research is in the papers.<br><span>The working details are in the tutorials.</span></p><a class="editorial-button button-outline" href="/courses/">Find something to read <span aria-hidden="true">↗</span></a></div>
+</div>

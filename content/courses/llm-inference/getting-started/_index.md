@@ -12,7 +12,7 @@ sidebar:
   open: true
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html).
 
 Every inference request begins long before the model produces a single word. Text has to be tokenized, those tokens have to warm the network through prefill, and only then can attention produce coherent output. This chapter ties those phases together so new operators, product partners, and incident responders share the same mental model.
 

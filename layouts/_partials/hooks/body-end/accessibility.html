@@ -1,11 +1,5 @@
 <script>
 (() => {
-  const avatar = document.querySelector('#about img.avatar');
-  if (avatar) avatar.alt = 'Golden retriever portrait representing Noctis Zhang';
-  document.querySelectorAll('#about a[aria-label][title]').forEach(link => {
-    link.setAttribute('aria-label', link.title);
-  });
-
   const menu = document.querySelector('label[for="nav-toggle"]');
   const toggle = document.getElementById('nav-toggle');
   if (!menu || !toggle) return;
@@ -26,7 +20,33 @@
       menu.click();
     }
   });
+  const closeMenu = () => {
+    if (menu.getAttribute('aria-expanded') === 'true') menu.click();
+  };
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      closeMenu();
+      menu.focus();
+    }
+  });
+  document.getElementById(menu.getAttribute('aria-controls')).addEventListener('click', event => {
+    if (event.target.closest('a[href]')) closeMenu();
+  });
   toggle.addEventListener('change', updateMenu);
   updateMenu();
 })();
 </script>
+{{ if eq .Type "docs" }}
+<progress class="reading-progress" value="0" max="100" aria-label="Reading progress"></progress>
+<div class="reader-tools" aria-label="Reading tools" hidden>
+  <button type="button" data-copy-page>Copy page link</button>
+  <button type="button" data-back-to-top>Back to top <span aria-hidden="true">↑</span></button>
+  <div class="reader-message" hidden>
+    <span class="reader-status" role="status" aria-live="polite"></span>
+    <input type="text" data-share-url aria-label="Page address" readonly hidden>
+  </div>
+</div>
+{{ end }}
+{{ $script := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>

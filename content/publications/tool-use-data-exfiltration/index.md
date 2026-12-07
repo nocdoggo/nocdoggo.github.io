@@ -9,6 +9,9 @@ publication:
   name: 'Findings of the Association for Computational Linguistics: ACL 2026'
   short_name: 'Findings of ACL 2026'
 featured: true
+feature_order: 3
+research_topic: security
+summary: 'How backdoored tool use can turn an LLM agent into a path for data exfiltration.'
 hugoblox:
   ids:
     doi: 10.18653/v1/2026.findings-acl.1257

@@ -14,6 +14,9 @@ publication:
   name: 'INNO-PRESS: Journal of Emerging Applied AI, 1(7)'
   short_name: 'Journal of Emerging Applied AI, 1(7)'
 featured: true
+feature_order: 5
+research_topic: learning
+summary: 'Repository-level code generation through semantic knowledge graphs and constraint satisfaction.'
 hugoblox:
   ids:
     doi: 10.65563/jeaai.v1i7.65

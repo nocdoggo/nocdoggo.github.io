@@ -9,6 +9,9 @@ publication:
   name: 'Neural Information Processing Systems (NeurIPS 2026), poster'
   short_name: 'NeurIPS 2026'
 featured: true
+feature_order: 4
+research_topic: learning
+summary: 'Interpretable, single-pass guidance for diffusion models through decomposed distillation.'
 hugoblox:
   ids:
     arxiv: '2611.05755'

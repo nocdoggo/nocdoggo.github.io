@@ -8,6 +8,13 @@ main:
   - name: Publications
     url: publications/
     weight: 30
-  - name: Notes
+  - name: Tutorials
     url: courses/
     weight: 40
+sidebar:
+  - name: About Noctis
+    url: /#about
+    weight: 90
+  - name: All publications
+    url: /publications/
+    weight: 100

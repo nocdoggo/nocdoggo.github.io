@@ -1,0 +1,21 @@
+<div class="tutorial-library">
+  <header class="editorial-wrap library-header"><p class="eyebrow">Tutorials / LLM inference</p><h1>From tokens<br>to serving systems.</h1><p>A practical reading path through language models: understand the building blocks, reason about inference, and learn to measure what actually matters.</p><div class="profile-actions"><a class="editorial-button" href="/courses/llm-inference/getting-started/">Start from the beginning <span aria-hidden="true">↗</span></a><a class="editorial-button button-outline" href="#serving-systems">Jump to serving systems <span aria-hidden="true">↓</span></a></div></header>
+  <div class="library-roadmap"><div class="editorial-wrap"><p class="small-label">CHOOSE YOUR ROUTE</p><nav aria-label="Tutorial reading paths"><a href="#foundations"><span>01</span> Understand the model</a><a href="#serving-systems"><span>02</span> Build a mental model of serving</a><a href="#operations"><span>03</span> Make operational trade-offs</a></nav></div></div>
+  <div class="editorial-wrap tutorial-tracks">
+    {{ $tracks := slice (dict "path" "courses/llm-inference/getting-started" "id" "foundations" "number" "01" "title" "The foundations" "description" "Start here if attention, embeddings, or tokenization still feel like a black box.") (dict "path" "courses/llm-inference/systems" "id" "serving-systems" "number" "02" "title" "Serving systems, explained" "description" "Four deeper tutorials on where the memory goes, how requests share a GPU, and what a benchmark really tells you.") (dict "path" "courses/llm-inference/overview" "id" "operations" "number" "03" "title" "Practical field guides" "description" "Connect the mechanisms to latency, throughput, and cost decisions.") }}
+    {{ range $tracks }}
+      {{ $track := . }}
+      {{ with site.GetPage .path }}
+        <section class="tutorial-track" id="{{ $track.id }}" aria-labelledby="{{ $track.id }}-heading">
+          <div class="track-intro"><p class="eyebrow">Part {{ $track.number }}</p><h2 id="{{ $track.id }}-heading">{{ $track.title }}</h2><p>{{ $track.description }}</p><a href="{{ .RelPermalink }}">Read the introduction <span aria-hidden="true">↗</span></a></div>
+          <ol class="chapter-list">
+            {{ range .RegularPages.ByWeight }}
+              <li><a href="{{ .RelPermalink }}"><div><h3>{{ .LinkTitle }}</h3>{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}</div><span class="chapter-meta">{{ .ReadingTime }} min <span aria-hidden="true">↗</span></span></a></li>
+            {{ end }}
+          </ol>
+        </section>
+      {{ end }}
+    {{ end }}
+  </div>
+  <div class="editorial-wrap library-provenance"><p>The foundations and field guides began in my <a href="https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html">original LLM Inference Wiki</a>. The serving-systems series extends that material with worked examples, measurement recipes, and primary references. Figures retain their source credits.</p><a href="/courses/llm-inference/">About this collection <span aria-hidden="true">↗</span></a></div>
+</div>

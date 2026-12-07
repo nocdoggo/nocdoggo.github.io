@@ -11,11 +11,11 @@ authors:
   - me
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html).
 
-[Transformer models and task heads — source figure](https://www.cs.umb.edu/~doggo/images/transformer_and_head.png)
+![Model input passes through embeddings and Transformer layers to hidden states, then a task head produces the output](transformer_and_head.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Transformer models and task heads. [Source](https://www.cs.umb.edu/~doggo/images/transformer_and_head.png).*
 
 This chapter introduces two important components in the Transformers library: **models** and **tokenizers**.
 
@@ -84,9 +84,9 @@ Based on different granularities of segmentation, tokenization strategies can be
 
 #### Word-based Tokenization
 
-[Word-based tokenization illustration — source figure](https://www.cs.umb.edu/~doggo/images/full_nlp_pipeline.png)
+![An NLP pipeline converts raw text into token IDs, model logits and post-processed sentiment predictions](full_nlp_pipeline.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Word-based tokenization illustration. [Source](https://www.cs.umb.edu/~doggo/images/full_nlp_pipeline.png).*
 
 For example, directly using Python's `split()` function to tokenize by spaces:
 
@@ -242,4 +242,4 @@ Understanding these concepts is crucial for effectively working with transformer
 
 ---
 
-*Migration and license: Reformatted from the original HTML article into Markdown, with local course links and figure-source notices. Shared navigation and decorative placeholders are omitted. The [Getting Started introduction](/courses/llm-inference/getting-started/#license) states that this tutorial is open sourced under the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). This does not grant rights to third-party figures; individual figure notices apply.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

@@ -9,6 +9,9 @@ publication:
   name: 'International Conference on Machine Learning (ICML 2026), poster'
   short_name: 'ICML 2026'
 featured: true
+feature_order: 2
+research_topic: systems
+summary: 'Predictive prefetching for retrieval-augmented generation, with retrieval on the critical path of LLM serving.'
 hugoblox:
   ids:
     arxiv: '2605.17989'

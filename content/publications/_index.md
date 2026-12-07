@@ -1,15 +1,13 @@
 ---
-title: Selected publications
-summary: 'Selected publications by Wuyang Zhang (Noctis Zhang). See Google Scholar for the full list.'
-cms_exclude: true
-
-# View.
-view: citation
-
-# Optional header image (relative to `static/media/` folder).
-banner:
-  caption: ''
-  image: ''
+title: Publications
+summary: 'Selected publications by Wuyang Zhang (Noctis Zhang), spanning ML systems, agent security, and model behavior.'
+type: landing
+sidebar:
+  hidden: true
+sections:
+  - block: publication-library
+    id: publication-library
+    design:
+      spacing:
+        padding: ['0', '0', '0', '0']
 ---
-
-I publish as **Wuyang Zhang**. This is a selection of my work; [Google Scholar](https://scholar.google.com/citations?user=bWKUwUQAAAAJ&hl=en) has the full list.

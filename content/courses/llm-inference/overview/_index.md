@@ -12,7 +12,7 @@ sidebar:
   open: true
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview.html).
 
 This overview highlights the landscape of LLM inference so you can align platform decisions with product requirements. Think of it as a cheat sheet for conversations with engineering, product, and operations teams.
 

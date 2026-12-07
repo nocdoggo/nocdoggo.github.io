@@ -11,7 +11,7 @@ authors:
   - me
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/latency.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/latency.html).
 
 Inferencing feels delightful when responses stream back almost instantly. This playbook captures how to squeeze unnecessary milliseconds out of the path from prompt to token output without sacrificing quality or safety.
 

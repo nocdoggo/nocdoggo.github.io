@@ -11,11 +11,11 @@ authors:
   - me
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html).
 
-[An Introduction to the Transformer Model — source figure](https://www.cs.umb.edu/~doggo/images/transformer-cover.png)
+![An Introduction to the Transformer Model, illustrated with a glowing brain and network connections](transformer-cover.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*An Introduction to the Transformer Model. [Source](https://www.cs.umb.edu/~doggo/images/transformer-cover.png).*
 
 As mentioned in the previous chapter, since the tremendous success of BERT and GPT models, the Transformer architecture has replaced recurrent neural networks (RNN) and convolutional neural networks (CNN), becoming the standard configuration for current NLP models.
 
@@ -38,7 +38,7 @@ After GPT and BERT were proposed, more and more Transformer-based models appeare
 
 ![Transformer models timeline](transformers-chrono.svg)
 
-*Transformer models timeline. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_chrono.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_chrono.svg).*
+*Transformer models timeline. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_chrono.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_chrono.svg).*
 
 Although new Transformer models continue to emerge, trained with different pre-training objectives on different datasets, they can still be roughly categorized into three types based on model architecture:
 
@@ -64,13 +64,13 @@ For example, the following two common pre-training tasks:
 
   ![Causal language modeling](causal-modeling.svg)
 
-  *Causal language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/causal_modeling.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/causal_modeling.svg).*
+  *Causal language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/causal_modeling.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/causal_modeling.svg).*
 
 - Predicting masked words in a sentence based on context (surrounding words). This task is called **masked language modeling**.
 
   ![Masked language modeling](masked-modeling.svg)
 
-  *Masked language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/masked_modeling.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/masked_modeling.svg).*
+  *Masked language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/masked_modeling.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/masked_modeling.svg).*
 
 Although these language models can develop a statistical understanding of the trained language, such as predicting masked words based on context, their direct performance on specific tasks is often not good.
 
@@ -82,15 +82,15 @@ Therefore, we usually employ transfer learning methods, using task-specific labe
 
 Except for a few models like DistilBERT, most Transformer models continuously increase model size (parameter count) and pre-training data to achieve better performance. The following figure shows the trend of model size changes in recent years:
 
-[NLP model size trends — source figure](https://www.cs.umb.edu/~doggo/images/nlp_models_size.png)
+![NLP model parameter counts from 2018 to 2020, contrasting compact DistilBERT with models up to 17-billion-parameter Turing-NLG](nlp_models_size.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*NLP model size trends. [Source](https://www.cs.umb.edu/~doggo/images/nlp_models_size.png).*
 
 However, training a pre-trained language model from scratch, especially large models, requires massive amounts of data, not only with very high time and computational costs but also significant environmental impact:
 
 ![Carbon footprint of different models](carbon-footprint.svg)
 
-*Carbon footprint of different models. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/carbon_footprint.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/carbon_footprint.svg).*
+*Carbon footprint of different models. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/carbon_footprint.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/carbon_footprint.svg).*
 
 Imagine if every researcher or company wanting to use language models had to train from scratch based on massive data, it would consume enormous and unnecessary global costs. Therefore, sharing language models is very important. Building models on pre-trained model weights can significantly reduce computational costs and carbon emissions.
 
@@ -104,7 +104,7 @@ As mentioned earlier, pre-training is a way of training models from scratch: all
 
 ![Pre-training process](pretraining.svg)
 
-*Pre-training process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/pretraining.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/pretraining.svg).*
+*Pre-training process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/pretraining.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/pretraining.svg).*
 
 This process not only requires massive training data but also has very high time and economic costs.
 
@@ -120,7 +120,7 @@ For example, we can choose a model pre-trained on large-scale English corpora an
 
 ![Fine-tuning process](finetuning.svg)
 
-*Fine-tuning process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/finetuning.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/finetuning.svg).*
+*Fine-tuning process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/finetuning.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/finetuning.svg).*
 
 Compared to training from scratch, fine-tuning requires much lower time, data, economic, and environmental costs. Fine-tuning has fewer constraints compared to full pre-training, making iterative attempts at different fine-tuning schemes faster and easier. Practice shows that even for custom tasks, unless you have large amounts of data, fine-tuning based on pre-trained models is a better choice than training a specialized model.
 
@@ -135,7 +135,7 @@ The standard Transformer model consists of two main modules:
 
 ![Transformer blocks](transformers-blocks.svg)
 
-*Transformer blocks. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_blocks.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_blocks.svg).*
+*Transformer blocks. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_blocks.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_blocks.svg).*
 
 These two modules can be used independently according to task requirements:
 
@@ -169,7 +169,7 @@ The original Transformer model structure is shown below, with Encoder on the lef
 
 ![Original Transformer architecture](transformers.svg)
 
-*Original Transformer architecture. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers.svg), [Apache License 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers.svg).*
+*Original Transformer architecture. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers.svg).*
 
 The first attention layer in the Decoder focuses on all past inputs of the Decoder, while the second attention layer uses the Encoder's output, allowing the Decoder to predict the current word based on the entire input sentence. This is very useful for translation tasks because word order may not be consistent across different languages (cannot translate word by word), so words appearing later in the source language sentence may be very important for predicting words earlier in the target language sentence.
 
@@ -179,9 +179,9 @@ The first attention layer in the Decoder focuses on all past inputs of the Decod
 
 Although new Transformer models continue to emerge, they can still be categorized into the following three architectures:
 
-[Main Transformer architectures — source figure](https://www.cs.umb.edu/~doggo/images/main_transformer_architectures.png)
+![Transformer family tree groups BERT variants as encoders, GPT variants as decoders, and T5 and BART as encoder-decoder models](main_transformer_architectures.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Main Transformer architectures. [Source](https://www.cs.umb.edu/~doggo/images/main_transformer_architectures.png).*
 
 The chapter will cover these three model frameworks in detail, but due to length constraints, please refer to the full tutorial for comprehensive coverage of Encoder, Decoder, and Encoder-Decoder architectures with their respective model examples.
 
@@ -200,4 +200,4 @@ Don't worry—in later chapters, I will guide you step by step to write and trai
 
 ---
 
-*Migration and license: Reformatted from the original HTML article into Markdown, with local course links and figure-source notices. Shared navigation and decorative placeholders are omitted. The [Getting Started introduction](/courses/llm-inference/getting-started/#license) states that this tutorial is open sourced under the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). This does not grant rights to third-party figures; individual figure notices apply.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html). The eight SVG diagrams retain Hugging Face LLM Course attribution under [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), also the [tutorial's license](/courses/llm-inference/getting-started/#license). Other figures are credited to their original sources; third-party rights remain with their owners.*

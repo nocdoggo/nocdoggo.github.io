@@ -1,5 +1,5 @@
 ---
-title: "LLM Inference"
+title: "LLM Inference: A Practical Tutorial"
 linkTitle: "LLM Inference"
 type: docs
 weight: 1
@@ -10,22 +10,20 @@ show_read_time: false
 sidebar:
   open: true
 tags:
-  - Course
+  - Tutorial
   - LLM Inference
-summary: "Notes on NLP, Transformer models, attention, tokenization, and the latency and cost of LLM inference."
-content_meta:
-  content_type: Course
-  difficulty: Beginner
-  prerequisites:
-    - Python
-  trending: false
+summary: "Understand language models, follow the inference path, and learn to reason about memory, scheduling, latency, and cost."
 ---
 
-These are Noctis Zhang's LLM inference notes at UMass Boston, migrated from the original LLM Inference Wiki. The notes introduce the foundations of language models and the operational trade-offs involved in serving them.
+A language model is only one part of a useful system. These tutorials connect the model's building blocks to the machinery that serves requests: memory, scheduling, retrieval, and measurement.
 
-## Getting Started
+I’m Noctis Zhang, a PhD student at the University of Massachusetts. This collection grew from my LLM Inference Wiki and now includes a deeper serving-systems series with worked examples and practical checks.
 
-Start with the [Getting Started introduction](/courses/llm-inference/getting-started/), then read the five chapters in order:
+## Pick a reading path
+
+### 1. Understand the model
+
+Start with the [Getting Started introduction](/courses/llm-inference/getting-started/), then work through the foundations in order.
 
 1. [Natural Language Processing](/courses/llm-inference/getting-started/what-is-nlp/)
 2. [Transformer Models](/courses/llm-inference/getting-started/transformer-models/)
@@ -33,17 +31,27 @@ Start with the [Getting Started introduction](/courses/llm-inference/getting-sta
 4. [Tokens and Embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/)
 5. [Models and Tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/)
 
-## Inference Overview
+### 2. Follow a request through a serving system
 
-The [Overview](/courses/llm-inference/overview/) connects latency, cost, quality, and safety to platform decisions. Its operational guides are:
+The [serving-systems series](/courses/llm-inference/systems/) assumes basic familiarity with Transformers. It explains the mechanisms before recommending optimizations.
 
-1. [Latency Tuning](/courses/llm-inference/overview/latency/)
-2. [Cost Management](/courses/llm-inference/overview/cost/)
+1. [Prefill, decode, and the KV cache](/courses/llm-inference/systems/prefill-and-kv-cache/)
+2. [Batching and scheduling](/courses/llm-inference/systems/batching-and-scheduling/)
+3. [Quantization and speculative decoding](/courses/llm-inference/systems/quantization-and-speculation/)
+4. [Benchmarking and serving](/courses/llm-inference/systems/benchmarking-and-serving/)
 
-## Source and Scope
+### 3. Make operational decisions
 
-Original sources: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html> and <https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview.html>. Each migrated page links to its original source.
+The [inference overview](/courses/llm-inference/overview/) connects latency, cost, quality, and safety. Use the [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) guides as practical checklists, not universal performance promises.
 
-The Getting Started tutorial declares the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). Third-party figures retain their own rights: verified reusable diagrams are stored locally with credits, while other figures are linked to their source rather than reproduced.
+## How to use the tutorials
 
-These notes preserve the nine existing articles. References in the original text to later chapters or a fuller tutorial are retained, but those materials and the reserved pipeline overview diagram are not part of this collection.
+Read the equations alongside the worked examples. Numbers in hypothetical examples illustrate a calculation, not a measured result from my research. Follow the primary references when choosing an implementation: serving libraries and hardware change faster than the underlying trade-offs.
+
+Each page has a table of contents, reading progress, a copy-link button, and chapter navigation. You can also [browse the full tutorial library](/courses/) or use the site search to find a specific mechanism.
+
+## Sources and figure credits
+
+The foundations and operational guides preserve the nine articles from the [original LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). The serving-systems chapters are new educational writing, rather than previously published research.
+
+The original Getting Started tutorial declares the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). Original figures are hosted locally where available and retain their source credits; third-party rights are not reassigned by this site's license. Unavailable source figures are identified on the relevant page.

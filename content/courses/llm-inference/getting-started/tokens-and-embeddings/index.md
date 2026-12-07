@@ -11,11 +11,11 @@ authors:
   - me
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html).
 
-[Token embedding process visualization — source figure](https://www.cs.umb.edu/~doggo/images/token_embeddings.png)
+![Vocabulary mapping, one-hot encoding and embedding-matrix lookup produce a dense vector for the token sat](token_embeddings.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Token embedding process visualization. [Source](https://www.cs.umb.edu/~doggo/images/token_embeddings.png).*
 
 Building on our understanding of attention mechanisms from Chapter 3, this chapter dives deep into the mathematical foundations of how language is represented in transformer models. We'll explore what tokens really are, how they're transformed into mathematical objects, and how they flow through the transformer architecture to enable the powerful attention patterns we've learned about.
 
@@ -246,9 +246,9 @@ The embedding layer has significant implications for model size and computation:
 - **Backward pass**: $O(n \times d)$ for gradient computation
 - **Memory bandwidth**: Often the bottleneck for inference
 
-[Token embedding process from discrete to continuous — source figure](https://www.cs.umb.edu/~doggo/images/token_embeddings.png)
+![A one-hot token selects a row of the embedding matrix to obtain its continuous vector representation](token_embeddings.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Token embedding process from discrete to continuous. [Source](https://www.cs.umb.edu/~doggo/images/token_embeddings.png).*
 
 ### Geometric Interpretation
 
@@ -264,9 +264,9 @@ $$
 \vec{king} - \vec{man} + \vec{woman} \approx \vec{queen}
 $$
 
-[Embedding space geometry and semantic relationships — source figure](https://www.cs.umb.edu/~doggo/images/embedding_space_geometry.png)
+![Semantic clusters, cosine similarities, word-analogy vectors and embedding dimension illustrate the geometry of word representations](embedding_space_geometry.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Embedding space geometry and semantic relationships. [Source](https://www.cs.umb.edu/~doggo/images/embedding_space_geometry.png).*
 
 ---
 
@@ -415,9 +415,9 @@ A natural question: why add positional encodings to token embeddings instead of 
 
 Addition is preferred due to computational efficiency and empirical performance.
 
-[Sinusoidal positional encoding patterns and properties — source figure](https://www.cs.umb.edu/~doggo/images/positional_encodings.png)
+![Sinusoidal encoding heatmap, frequency curves and position-similarity plots show how positions receive distinct vectors](positional_encodings.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Sinusoidal positional encoding patterns and properties. [Source](https://www.cs.umb.edu/~doggo/images/positional_encodings.png).*
 
 ### 4.4.5 Combined Representation
 
@@ -480,9 +480,9 @@ result = pe.pe[0, 1, :]  # Position 1
 print(result)  # tensor([0.8415, 0.5403, 0.0100, 0.9999])
 ```
 
-[How positional encodings affect attention patterns — source figure](https://www.cs.umb.edu/~doggo/images/position_attention_patterns.png)
+![Attention heatmaps compare representations with and without positional encoding, including their difference and weights for query position 20](position_attention_patterns.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*How positional encodings affect attention patterns. [Source](https://www.cs.umb.edu/~doggo/images/position_attention_patterns.png).*
 
 ---
 
@@ -530,17 +530,17 @@ For a sequence of tokens $[t_1, t_2, \ldots, t_n]$, the processing flow is:
    \mathbf{X}'' = \text{LayerNorm}(\mathbf{X}' + \text{FFN}(\mathbf{X}'))
    $$
 
-[Token flow through transformer architecture — source figure](https://www.cs.umb.edu/~doggo/images/token_flow_transformer.png)
+![Tokens flow through ID lookup, embeddings, positional encodings, self-attention, residual normalization and a feed-forward network](token_flow_transformer.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Token flow through transformer architecture. [Source](https://www.cs.umb.edu/~doggo/images/token_flow_transformer.png).*
 
 ### Attention Computation Details
 
 The attention mechanism operates on token representations to compute context-aware representations:
 
-[Detailed attention computation matrices — source figure](https://www.cs.umb.edu/~doggo/images/attention_computation_details.png)
+![Heatmaps trace an input matrix through query, key and value projections to scaled attention scores and softmax weights](attention_computation_details.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Detailed attention computation matrices. [Source](https://www.cs.umb.edu/~doggo/images/attention_computation_details.png).*
 
 Each step preserves the sequence length and embedding dimension, allowing tokens to exchange information while maintaining their individual representations.
 
@@ -772,9 +772,9 @@ The [UNK] token handles words not present in the vocabulary:
 - **Subword-level**: Low [UNK] rate (&lt;1%)
 - **Character-level**: No [UNK] tokens
 
-[Special tokens overview and usage patterns — source figure](https://www.cs.umb.edu/~doggo/images/special_tokens.png)
+![Classification, separator, padding, mask and unknown tokens illustrated in sentence tasks, padded batches and attention patterns](special_tokens.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Special tokens overview and usage patterns. [Source](https://www.cs.umb.edu/~doggo/images/special_tokens.png).*
 
 ### Special Token Behavior in Attention
 
@@ -784,9 +784,9 @@ Special tokens exhibit distinct attention patterns:
 2. **[SEP] Token**: Minimal attention, serves as boundary marker
 3. **[PAD] Token**: Zero attention (masked out)
 
-[Token interaction patterns in attention — source figure](https://www.cs.umb.edu/~doggo/images/token_interaction_patterns.png)
+![Heatmaps compare ordinary self-attention, classification-token aggregation, positional bias and specialized attention heads](token_interaction_patterns.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Token interaction patterns in attention. [Source](https://www.cs.umb.edu/~doggo/images/token_interaction_patterns.png).*
 
 ### Sequence Processing Examples
 
@@ -879,4 +879,4 @@ With this mathematical foundation, you're now ready to understand how these conc
 
 ---
 
-*Migration and license: Reformatted from the original HTML article into Markdown, with local course links and figure-source notices. Shared navigation and decorative placeholders are omitted. The [Getting Started introduction](/courses/llm-inference/getting-started/#license) states that this tutorial is open sourced under the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). This does not grant rights to third-party figures; individual figure notices apply.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

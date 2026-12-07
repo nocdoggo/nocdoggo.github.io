@@ -11,7 +11,7 @@ authors:
   - me
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/cost.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/cost.html).
 
 Inference costs scale with model size, context length, and concurrency. This guide helps you keep spend predictable while maintaining performance envelopes your product can rely on.
 

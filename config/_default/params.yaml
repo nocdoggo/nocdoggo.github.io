@@ -21,7 +21,7 @@ hugoblox:
     # Short tagline displayed on your site
     tagline: ""
     # Site meta description for search engines and social sharing
-    description: "Noctis Zhang at UMass Boston: efficient and secure machine learning systems, large language models, and natural language processing."
+    description: "Noctis Zhang is a PhD student at the University of Massachusetts researching efficient ML systems, LLM inference, and agent security."
 
   # ────────────────────────────────────────────────────────────────────────────
   # THEME
@@ -34,12 +34,14 @@ hugoblox:
     pack: "default"
     # Optional: Override theme pack colors
     colors:
-      primary: "blue"
-      secondary: ""
+      primary: "#84472f"
+      secondary: "#245347"
       neutral: "" # Affects gray utilities (text-gray-*, bg-gray-*)
     # Optional: Mode-specific color overrides
-    colors_light: {}
-    colors_dark: {}
+    colors_light:
+      primary: "#84472f"
+    colors_dark:
+      primary: "#e2ad89"
     # Optional: Semantic surface color overrides
     surfaces:
       background: ""
@@ -102,7 +104,7 @@ hugoblox:
     # Footer style variant
     style: minimal # minimal | columns | centered
     language_switcher: false
-    text: 'Profile image: a golden retriever photographed by <a href="https://unsplash.com/photos/golden-retriever-x5oPmHmY3kQ">Victor G / Unsplash</a>. Notes and figures retain their stated source licenses.'
+    text: 'Profile image: a golden retriever photographed by <a href="https://unsplash.com/photos/golden-retriever-x5oPmHmY3kQ">Victor G / Unsplash</a>. Tutorials and figures retain their stated source credits and licenses.'
 
   # ────────────────────────────────────────────────────────────────────────────
   # COPYRIGHT

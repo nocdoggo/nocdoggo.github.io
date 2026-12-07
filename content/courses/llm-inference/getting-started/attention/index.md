@@ -11,17 +11,15 @@ authors:
   - me
 ---
 
-Original source: <https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html>.
+Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html).
 
-[Attention conceptual diagram — source figure](https://www.cs.umb.edu/~doggo/images/attentions/attention.png)
+![Queries and keys are multiplied, scaled, optionally masked and normalized with softmax before weighting the values](attention.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Attention conceptual diagram. [Source](https://www.cs.umb.edu/~doggo/images/attentions/attention.png).*
 
 As mentioned in the previous two chapters, since Google released ["Attention is All You Need"](https://arxiv.org/abs/1706.03762) in 2017, various Transformer-based models and methods have emerged continuously. Especially in 2018, OpenAI's [GPT](https://openai.com/blog/language-unsupervised/) and Google's [BERT](https://aclanthology.org/N19-1423/) models achieved performance far exceeding previous strongest baselines on almost all NLP tasks, pushing the popularity of Transformer models to new heights.
 
-[Transformer models timeline — source figure](https://www.cs.umb.edu/~doggo/images/transformers_timeline.png)
-
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The source image is unavailable (HTTP 404); no replacement has been fabricated.*
+*The original Transformer models timeline (`transformers_timeline.png`) is unavailable (HTTP 404); no replacement is shown.*
 
 Transformer models are so powerful because they abandon the widely adopted recurrent networks and convolutional networks, and instead use a special structure—attention mechanisms—to model text.
 
@@ -78,9 +76,9 @@ Where \( \mathbf{A}, \mathbf{B} \) are other token sequences (matrices). If we s
 
 Although there are many implementations of Attention, the most common is still Scaled Dot-Product Attention.
 
-[Scaled dot-product attention — source figure](https://www.cs.umb.edu/~doggo/images/attention.png)
+![Scaled dot-product attention applies scaling, optional masking and softmax to query-key scores before multiplying by values](attention.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Scaled dot-product attention. [Source](https://www.cs.umb.edu/~doggo/images/attention.png).*
 
 Scaled Dot-Product Attention consists of 2 main steps:
 
@@ -177,9 +175,9 @@ Instead of a single attention map, Transformers split the embedding dimension in
 
 Formally, for head \(i\): \( \mathrm{head}_i = \mathrm{Attention}(QW_i^Q, KW_i^K, VW_i^V) \). Then \( \mathrm{MHA}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_h) W^O \).
 
-[Multi-head attention — source figure](https://www.cs.umb.edu/~doggo/images/attentions/multi_head_attention.png)
+![Parallel attention heads project queries, keys and values, then concatenate their outputs and apply a linear projection](multi_head_attention.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Multi-head attention. [Source](https://www.cs.umb.edu/~doggo/images/attentions/multi_head_attention.png).*
 
 ### Rule of thumb
 
@@ -264,15 +262,15 @@ The encoder maps an input token sequence to a sequence of contextual vectors. A 
 - Multi-head self-attention + residual + layer norm
 - Position-wise feed-forward network + residual + layer norm
 
-[Transformer architecture — source figure](https://www.cs.umb.edu/~doggo/images/attentions/transformer.jpeg)
+![The original Transformer encoder and decoder stacks combine attention, feed-forward layers, residual connections and positional encodings](transformer.jpeg)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Transformer architecture. [Source](https://www.cs.umb.edu/~doggo/images/attentions/transformer.jpeg).*
 
 In a sequence-to-sequence example (e.g., translation), the encoder produces keys and values that the decoder will later attend to:
 
-[Encoder-decoder architecture — source figure](https://www.cs.umb.edu/~doggo/images/attentions/encoder_decoder_architecture.png)
+![An encoder supplies keys and values from an English sentence to a decoder predicting its German translation](encoder_decoder_architecture.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Encoder-decoder architecture. [Source](https://www.cs.umb.edu/~doggo/images/attentions/encoder_decoder_architecture.png).*
 
 ### The Feed-Forward Layer {#the-feed-forward-layer}
 
@@ -295,9 +293,9 @@ class PositionwiseFFN(nn.Module):
 
 LayerNorm can be placed *before* sublayers (pre-norm) or *after* them (post-norm). Pre-norm often trains more stably at depth; post-norm matches the original paper. The diagram contrasts these arrangements:
 
-[Pre-norm vs post-norm — source figure](https://www.cs.umb.edu/~doggo/images/attentions/arrangements_of_layer_normalization.png)
+![Post-norm places layer normalization after residual additions; pre-norm places it before attention and feed-forward sublayers](arrangements_of_layer_normalization.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Pre-norm vs post-norm. [Source](https://www.cs.umb.edu/~doggo/images/attentions/arrangements_of_layer_normalization.png).*
 
 ### Positional Embeddings {#positional-embeddings}
 
@@ -397,9 +395,9 @@ The decoder stacks two attention sublayers per block:
 - **Masked self-attention**: future tokens are masked so each step only sees past outputs.
 - **Encoder–decoder attention**: decoder queries attend to the encoder’s keys and values to align source and target tokens.
 
-[Transformer decoder — source figure](https://www.cs.umb.edu/~doggo/images/attentions/transformer_decoder.png)
+![A Transformer decoder combines masked self-attention, encoder-decoder attention and feed-forward layers to predict the next token](transformer_decoder.png)
 
-*Figure credit: [original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). The original does not establish a figure-specific reuse license; linked rather than reproduced.*
+*Transformer decoder. [Source](https://www.cs.umb.edu/~doggo/images/attentions/transformer_decoder.png).*
 
 ### Mask intuition
 
@@ -417,4 +415,4 @@ Imagine covering the right-hand side of a sentence with paper. At time t, the mo
 
 ---
 
-*Migration and license: Reformatted from the original HTML article into Markdown, with local course links and figure-source notices. Shared navigation and decorative placeholders are omitted. The [Getting Started introduction](/courses/llm-inference/getting-started/#license) states that this tutorial is open sourced under the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). This does not grant rights to third-party figures; individual figure notices apply.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

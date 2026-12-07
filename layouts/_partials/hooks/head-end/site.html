@@ -1,2 +1,5 @@
+{{ $branding := partialCached "functions/get_branding" . "branding" }}
+<meta name="application-name" content="{{ $branding.name }}">
+<meta name="apple-mobile-web-app-title" content="{{ $branding.name }}">
 {{ $style := resources.Get "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">

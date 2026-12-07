@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Noctis Zhang — golden retriever</title>
+  <rect width="64" height="64" rx="13" fill="#213e34"/>
+  <path d="M21 14C12 12 7 21 7 34c0 8 3 12 8 11 6-2 9-16 9-23zm22 0c9-2 14 7 14 20 0 8-3 12-8 11-6-2-9-16-9-23z" fill="#c68b45"/>
+  <path d="M32 10c-11 0-18 8-18 21v7c0 12 8 18 18 18s18-6 18-18v-7c0-13-7-21-18-21z" fill="#e8b76c"/>
+  <path d="M25 13c2-4 6-6 10-5l-2 5 6-1-4 7z" fill="#f3ce8d"/>
+  <path d="M20 27c1-2 4-3 7-2m10 0c3-1 6 0 7 2" fill="none" stroke="#b87b3b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="31" r="2.7" fill="#302b25"/>
+  <circle cx="40" cy="31" r="2.7" fill="#302b25"/>
+  <ellipse cx="32" cy="43" rx="12" ry="10" fill="#f9e3b5"/>
+  <path d="M27 44h10v5c0 4-2 6-5 6s-5-2-5-6z" fill="#ce7b6e"/>
+  <path d="M27 37c0-3 10-3 10 0 0 2-3 5-5 5s-5-3-5-5z" fill="#302b25"/>
+  <path d="M32 41v3m-7-1c1 4 5 4 7 1 2 3 6 3 7-1" fill="none" stroke="#302b25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

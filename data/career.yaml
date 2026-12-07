@@ -45,6 +45,15 @@ experience:
       - Developed data validation and database structures for geospatial analysis of agency and survey datasets.
       - Automated ArcGIS risk maps covering family stability, health, and early care and education.
     case_study: geospatial-analysis
+  - id: nasa-funded-research
+    role: Academic Researcher
+    org: NASA-funded university research
+    period: August 2018–February 2020
+    summary: Researched lake-effect snow cloud detection and classification, including on-site work at a NASA facility in Merritt Island, Florida.
+    highlights:
+      - Built cloud-processing infrastructure for GOES satellite imagery.
+      - Developed an unsupervised machine-learning classifier for snow cloud detection and a custom bootloader to support lidar data availability.
+      - Developed multi-spectral analysis of cloud motion and thickness using visible, near-infrared, and infrared satellite imagery.
   - id: isws
     role: Academic Researcher
     org: Illinois State Water Survey

@@ -1,0 +1,13 @@
+{{ $entry := .entry }}
+<article class="career-entry" id="{{ $entry.id }}">
+  <p class="career-period">{{ $entry.period }}</p>
+  <div class="career-entry-body">
+    <h3>{{ $entry.role }}</h3>
+    <p class="career-institution">{{ $entry.org }}</p>
+    <p class="career-description">{{ $entry.summary }}</p>
+    {{ if not .compact }}
+      <ul class="career-highlights">{{ range $entry.highlights }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ end }}
+    {{ with $entry.case_study }}<a class="career-story-link" href="/experience/#{{ . }}">Read the project story <span aria-hidden="true">↗</span></a>{{ end }}
+  </div>
+</article>

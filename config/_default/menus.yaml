@@ -11,6 +11,12 @@ main:
   - name: Tutorials
     url: courses/
     weight: 40
+  - name: Experience
+    url: experience/
+    weight: 50
+  - name: CV
+    url: cv/
+    weight: 60
 sidebar:
   - name: About Noctis
     url: /#about
@@ -18,3 +24,9 @@ sidebar:
   - name: All publications
     url: /publications/
     weight: 100
+  - name: Experience
+    url: /experience/
+    weight: 110
+  - name: Curriculum vitae
+    url: /cv/
+    weight: 120

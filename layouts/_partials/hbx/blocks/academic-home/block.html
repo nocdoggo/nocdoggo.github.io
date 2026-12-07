@@ -10,9 +10,9 @@
       <p class="profile-aside">I publish as <strong>Wuyang Zhang</strong>. Here you’ll find my research and the tutorials I write to work through the details.</p>
       <div class="profile-actions">
         <a class="editorial-button" href="#papers">Explore my research <span aria-hidden="true">↗</span></a>
-        <a class="editorial-button button-outline" href="https://scholar.google.com/citations?user=bWKUwUQAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+        <a class="editorial-button button-outline" href="/cv/">View CV <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="profile-elsewhere"><a href="https://github.com/nocdoggo">GitHub</a><span aria-hidden="true">/</span><a href="https://www.cs.umb.edu/~doggo/">University page</a><span aria-hidden="true">/</span><a href="/courses/">Read the tutorials</a></div>
+      <div class="profile-elsewhere">{{ range $i, $link := $profile.links }}{{ if $i }}<span aria-hidden="true">/</span>{{ end }}<a href="{{ $link.url }}">{{ $link.label }}</a>{{ end }}</div>
     </div>
     <figure class="profile-portrait">
       <div class="portrait-frame"><img class="avatar" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Golden retriever portrait representing Noctis Zhang" fetchpriority="high"></div>
@@ -35,6 +35,19 @@
   <section class="papers-section editorial-wrap" id="papers" aria-labelledby="papers-heading">
     <div class="section-heading"><div><p class="eyebrow">Publications</p><h2 id="papers-heading">Selected work.</h2></div><p>Systems, security, and model behavior.<br>Published as <strong>Wuyang Zhang</strong>.<br><a href="/publications/">Browse all publications <span aria-hidden="true">↗</span></a></p></div>
     {{ partial "research-papers.html" (dict "featured" true) }}
+  </section>
+
+  <section class="experience-preview" id="background" aria-labelledby="background-heading">
+    <div class="editorial-wrap">
+      <div class="section-heading"><div><p class="eyebrow">Beyond the papers</p><h2 id="background-heading">Built for people.<br>Grounded in data.</h2></div><p>Earlier work in public-sector analytics and scientific computing.<br><a href="/experience/">Explore my experience <span aria-hidden="true">↗</span></a></p></div>
+      <div class="experience-teasers">
+        {{ range first 2 hugo.Data.career.case_studies }}
+          {{ $role := index (where hugo.Data.career.experience "id" .role_id) 0 }}
+          <article><p class="small-label">{{ $role.org }}</p><h3><a href="/experience/#{{ .id }}">{{ .title }}</a></h3><p>{{ .teaser }}</p><a class="teaser-link" href="/experience/#{{ .id }}">Read the project story <span aria-hidden="true">↗</span></a></article>
+        {{ end }}
+      </div>
+      <p class="career-preview-note">Alongside research, I’ve been a <a href="/cv/#teaching">teaching assistant in AI, programming, algorithms, and security</a> and contributed <a href="/cv/#service">peer review for journals and conferences</a>.</p>
+    </div>
   </section>
 
   <section class="tutorial-preview" id="tutorials" aria-labelledby="tutorials-heading">

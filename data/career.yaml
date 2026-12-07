@@ -1,0 +1,184 @@
+education:
+  - id: umass-cs
+    degree: PhD student in Computer Science
+    institution: University of Massachusetts
+    period: September 2025–present
+    summary: Research interests include machine learning systems, agentic AI security, large language models, and multimodal machine learning.
+  - id: umass-ece
+    degree: Doctoral studies in Electrical and Computer Engineering
+    institution: University of Massachusetts Amherst
+    period: September 2023–August 2025
+    summary: Prior doctoral study in electrical and computer engineering.
+  - id: northeastern-ms
+    degree: MS in Computer Systems Engineering
+    institution: Northeastern University
+    period: September 2021–August 2023
+    summary: >-
+      Thesis: Hybrid Meteorological Forecasting: ML-Driven Predictions of Lake Michigan's Lake-Effect Precipitation For Urban Preparedness
+    link:
+      label: Master's thesis
+      url: /publications/meteorological-forecasting-thesis/
+  - id: illinois-bs
+    degree: BS in Electrical and Computer Engineering
+    institution: University of Illinois at Urbana-Champaign
+    period: August 2013–May 2018
+    summary: Concentrations in digital signal processing, multimedia processing, and computer vision.
+
+experience:
+  - id: isbe
+    role: Project Manager
+    org: Illinois State Board of Education
+    period: May–August 2022
+    summary: Built education data tools for the Illinois Regional Snapshot and Illinois Longitudinal Data System.
+    highlights:
+      - Built and deployed a Python/ArcGIS web platform for district data access and developed demographic analyses with Python and R.
+      - Led a cross-functional team working on Early Intervention Program expansion.
+      - Developed an IBM Cloud Pak data warehouse and automated ETL pipeline integrating state-agency datasets for early childhood education reporting.
+    case_study: education-data
+  - id: iecam
+    role: Data Analyst & Backend Engineer
+    org: Illinois Early Childhood Asset Map
+    period: April 2020–August 2021
+    summary: Worked on the Illinois Broadband Availability Study and Illinois Risk & Reach 2020 Report.
+    highlights:
+      - Analyzed broadband availability data and built interactive ArcGIS visualizations of connectivity patterns.
+      - Developed data validation and database structures for geospatial analysis of agency and survey datasets.
+      - Automated ArcGIS risk maps covering family stability, health, and early care and education.
+    case_study: geospatial-analysis
+  - id: isws
+    role: Academic Researcher
+    org: Illinois State Water Survey
+    period: August 2017–April 2020
+    summary: Developed research software for atmospheric analysis and the N-Track Online Tool for nitrogen tracking in Illinois cornfields.
+    highlights:
+      - Built MATLAB processing tools and Google Earth/ParaView visualizations for atmospheric sensor data.
+      - Programmed C++ and Java control systems for lidar equipment.
+      - Implemented N-Track with DSSAT simulations, gSSURGO soil data, NOAA weather data, and a FIFO queue for concurrent requests.
+    case_study: ntrack
+  - id: tmobile
+    role: Software Development Engineer Intern
+    org: T-Mobile
+    period: May–August 2015
+    summary: Contributed to network field testing and automated tower management software.
+    highlights:
+      - Participated in field testing of LTE-Advanced network features.
+      - Helped modify an automated tower management system.
+
+teaching:
+  - id: cs-670
+    code: CS 670
+    title: Artificial Intelligence
+    institution: University of Massachusetts
+    terms: Fall 2025
+    role: Teaching assistant
+  - id: eceng-122
+    code: ECENG 122
+    title: Introduction to Programming for ECE
+    institution: University of Massachusetts Amherst
+    terms: Spring 2024, Spring 2025
+    role: Teaching assistant
+  - id: eceng-545
+    code: ECENG 545
+    title: Network Security and Privacy
+    institution: University of Massachusetts Amherst
+    terms: Fall 2024
+    role: Teaching assistant
+  - id: info-6205
+    code: INFO 6205
+    title: Program Structure and Algorithms
+    institution: Northeastern University
+    terms: Spring 2023
+    role: Teaching assistant
+  - id: info-6105
+    code: INFO 6105
+    title: Data Science Engineering Methods and Tools
+    institution: Northeastern University
+    terms: Fall 2022
+    role: Teaching assistant
+
+service:
+  journals:
+    - Transactions on Consumer Electronics
+    - Pattern Recognition
+    - Journal of Emerging Applied AI (JEAAI)
+  conferences:
+    - Conference on Neural Information Processing Systems (NeurIPS)
+    - International Conference on Learning Representations (ICLR)
+    - ACM Multimedia
+    - IEEE International Conference on Universal Village
+
+skills:
+  - name: Programming
+    items:
+      - Python
+      - C/C++
+      - CUDA
+      - Java
+      - MATLAB
+      - R
+      - SQL
+  - name: ML systems & frameworks
+    items:
+      - PyTorch
+      - TensorFlow
+      - Hugging Face Transformers
+      - DeepSpeed
+      - vLLM
+      - scikit-learn
+  - name: GPU tools & runtimes
+    items:
+      - NVIDIA Nsight Systems
+      - Nsight Compute
+      - nvprof
+      - cuDNN
+      - TensorRT
+  - name: Infrastructure
+    items:
+      - Linux
+      - Docker
+      - Kubernetes
+      - Slurm
+      - AWS
+      - Git
+      - SQL Server
+
+case_studies:
+  - id: education-data
+    role_id: isbe
+    title: Education data access and reporting
+    teaser: >-
+      Built education data tools that brought district information, demographic analysis, and state-agency reporting into platforms supporting early childhood program planning and research in Illinois.
+    problem: >-
+      Education planning in Illinois draws on district information, demographic patterns, and datasets held by different state agencies. The Illinois Regional Snapshot and Illinois Longitudinal Data System addressed access to these sources for early childhood program analysis, research, and grant applications.
+    contribution: >-
+      As project manager, I built and deployed data tools for both projects and developed demographic analyses in Python and R. I also led a cross-functional team working on Early Intervention Program expansion, alongside my work on data integration and reporting.
+    approach: >-
+      The Regional Snapshot used a Python and ArcGIS web platform for district data access. For the longitudinal system, I developed a data warehouse on IBM Cloud Pak and an automated ETL pipeline integrating state-agency datasets for early childhood education reporting.
+    outcome: >-
+      The work provided district data access, demographic analysis of service gaps, and integrated early childhood education reporting. These capabilities supported early childhood resource planning while making agency datasets available in a unified analytics platform for research and grant applications.
+  - id: geospatial-analysis
+    role_id: iecam
+    title: Geospatial analysis of access and community needs
+    teaser: >-
+      Developed data validation and ArcGIS mapping tools to examine broadband access, family stability, health, and early childhood education indicators across Illinois communities.
+    problem: >-
+      The Illinois Broadband Availability Study examined gaps in connectivity, while the Illinois Risk & Reach report brought together indicators of family stability, health, and early care and education. Both involved geographically organized data, with the report drawing on multiple agency and survey sources.
+    contribution: >-
+      As a data analyst and backend engineer, I analyzed broadband availability data and built interactive ArcGIS visualizations. For the Risk & Reach report, I developed data validation and database structures and automated the generation of maps across Illinois administrative areas.
+    approach: >-
+      ArcGIS supported interactive views of broadband connectivity and automated risk-map generation for the report. I combined data validation across agency and survey sources with database work for geospatial queries, covering counties, municipalities, townships, and school districts in Illinois.
+    outcome: >-
+      The projects produced interactive views of connectivity and repeatable generation of community risk maps. The resulting tools supported examination of broadband gaps and social indicators at different geographic levels, bringing validated data into the report's mapping and analysis work.
+  - id: ntrack
+    role_id: isws
+    title: 'N-Track: soil nitrogen tracking for Illinois cornfields'
+    teaser: >-
+      Implemented a web-based nitrogen tracking tool that connected crop simulations with soil and weather data, supporting exploration of fertilizer management in Illinois cornfields.
+    problem: >-
+      Tracking soil nitrogen in Illinois cornfields involves soil and weather conditions alongside planting dates and fertilizer applications. N-Track addressed this work by connecting crop simulations with location-specific environmental data, making nitrogen modeling available through a web-based tool for farmers.
+    contribution: >-
+      As an academic researcher at the Illinois State Water Survey, I implemented the N-Track Online Tool's full-stack software and modular simulation code. My contribution covered geospatial data processing, configurable simulation parameters, and an automated queue for handling concurrent user requests.
+    approach: >-
+      The tool integrated DSSAT simulations with gSSURGO soil data and NOAA weather data, using MATLAB, R, and PHP. A first-in, first-out queue organized concurrent requests, while the modular code supported changes to planting dates, fertilizer applications, and soil conditions.
+    outcome: >-
+      N-Track made soil nitrogen tracking accessible through a web interface and supported simulations reflecting different field conditions and management choices. The platform offered Illinois farmers a way to examine nitrogen concentration estimates when considering fertilizer application, with soil and weather data informing the simulations.

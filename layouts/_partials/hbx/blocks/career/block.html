@@ -1,0 +1,75 @@
+{{ $page := .wcPage }}
+{{ $isCV := eq .wcBlock.content.view "cv" }}
+{{ $profile := partial "functions/get_author_profile" "me" }}
+{{ $career := hugo.Data.career }}
+<div class="career-page {{ if $isCV }}career-view-cv{{ else }}career-view-experience{{ end }}" data-pagefind-body>
+  <header class="library-header editorial-wrap">
+    <p class="eyebrow">{{ $profile.title }} <span aria-hidden="true">/</span> {{ if $isCV }}Academic & professional background{{ else }}Selected applied work{{ end }}</p>
+    <h1 data-pagefind-meta="title">{{ $page.Title }}</h1>
+    {{ if $isCV }}
+      <div class="career-bio">{{ index (split $profile.bio "\n\n") 0 | markdownify }}</div>
+      <p class="career-publishing-name">I publish as <strong>Wuyang Zhang</strong>.</p>
+    {{ else }}
+      <p>Before my current doctoral research, I worked on scientific-computing tools, geospatial analysis, and public-sector data platforms. These projects connected messy source data to questions people needed to answer.</p>
+    {{ end }}
+    <div class="career-contact">{{ range $profile.links }}<a href="{{ .url }}">{{ .label }}{{ if hasPrefix .url "mailto:" }} · {{ strings.TrimPrefix "mailto:" .url }}{{ end }}</a>{{ end }}</div>
+    <div class="career-actions" data-pagefind-ignore>
+      {{ if $isCV }}<a class="editorial-button button-outline" href="/experience/">Explore the project stories <span aria-hidden="true">↗</span></a>{{ else }}<a class="editorial-button button-outline" href="/cv/">View my CV <span aria-hidden="true">↗</span></a>{{ end }}
+      <a class="career-story-link" href="/publications/">Browse all publications <span aria-hidden="true">↗</span></a>
+    </div>
+    {{ if $isCV }}<p class="career-print-hint" data-pagefind-ignore>For a paper copy, use your browser’s Print or Save as PDF.</p>{{ end }}
+  </header>
+  <nav class="career-nav" aria-label="On this page" data-pagefind-ignore><div class="editorial-wrap">
+    {{ if $isCV }}
+      <a href="#education">Education</a><a href="#experience">Experience</a><a href="#teaching">Teaching</a><a href="#service">Service</a><a href="#skills">Skills</a><a href="#publications">Publications</a>
+    {{ else }}
+      <a href="#roles">Roles & background</a>{{ range $career.case_studies }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+    {{ end }}
+  </div></nav>
+  <div class="editorial-wrap career-content">
+    {{ if $isCV }}
+      <section class="career-section" id="education" aria-labelledby="education-heading">
+        <div class="career-section-heading"><p class="eyebrow">01 / Education</p><h2 id="education-heading">Study & research</h2></div>
+        <div class="career-entries">{{ range $career.education }}
+          <article class="career-entry" id="{{ .id }}"><p class="career-period">{{ .period }}</p><div class="career-entry-body"><h3>{{ .degree }}</h3><p class="career-institution">{{ .institution }}</p><p class="career-description">{{ .summary }}</p>{{ with .link }}<a class="career-story-link" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div></article>
+        {{ end }}</div>
+      </section>
+      <section class="career-section" id="experience" aria-labelledby="experience-heading">
+        <div class="career-section-heading"><p class="eyebrow">02 / Experience</p><h2 id="experience-heading">Applied work</h2></div>
+        <div class="career-entries">{{ range $career.experience }}{{ partial "career-entry.html" (dict "entry" . "compact" true) }}{{ end }}</div>
+      </section>
+      <section class="career-section" id="teaching" aria-labelledby="teaching-heading">
+        <div class="career-section-heading"><p class="eyebrow">03 / Teaching</p><h2 id="teaching-heading">Supporting learners</h2><p>Teaching assistant roles across AI, programming, algorithms, and security.</p></div>
+        <div class="career-entries">{{ range $career.teaching }}
+          <article class="career-entry teaching-entry" id="{{ .id }}"><p class="career-period">{{ .terms }}</p><div class="career-entry-body"><p class="small-label">{{ .code }} · {{ .role }}</p><h3>{{ .title }}</h3><p class="career-institution">{{ .institution }}</p></div></article>
+        {{ end }}</div>
+      </section>
+      <section class="career-section" id="service" aria-labelledby="service-heading">
+        <div class="career-section-heading"><p class="eyebrow">04 / Professional service</p><h2 id="service-heading">Peer review</h2><p>Reviewer for the following journals and conferences.</p></div>
+        <div class="service-groups"><div><h3>Journals</h3><ul>{{ range $career.service.journals }}<li>{{ . }}</li>{{ end }}</ul></div><div><h3>Conferences</h3><ul>{{ range $career.service.conferences }}<li>{{ . }}</li>{{ end }}</ul></div></div>
+      </section>
+      <section class="career-section" id="skills" aria-labelledby="skills-heading">
+        <div class="career-section-heading"><p class="eyebrow">05 / Technical background</p><h2 id="skills-heading">Tools of the work</h2></div>
+        <dl class="skill-groups">{{ range $career.skills }}<div><dt>{{ .name }}</dt><dd>{{ delimit .items ", " }}</dd></div>{{ end }}</dl>
+      </section>
+      <section class="career-section career-publications" id="publications" aria-labelledby="publications-heading">
+        <div class="career-section-heading"><p class="eyebrow">06 / Research</p><h2 id="publications-heading">Publications</h2></div>
+        <div><p>I publish as <strong>Wuyang Zhang</strong>. The publication archive brings together {{ len (where site.RegularPages "Section" "publications") }} works, with summaries, paper links, and topic filters.</p><a class="career-story-link" href="/publications/">Read the full publication archive <span aria-hidden="true">↗</span></a></div>
+      </section>
+    {{ else }}
+      <section class="career-section" id="roles" aria-labelledby="roles-heading">
+        <div class="career-section-heading"><p class="eyebrow">Background</p><h2 id="roles-heading">Roles & responsibilities</h2><p>Public-sector analytics, environmental research, and software engineering.</p></div>
+        <div class="career-entries">{{ range $career.experience }}{{ partial "career-entry.html" (dict "entry" . "compact" false) }}{{ end }}</div>
+      </section>
+      <div class="case-study-intro"><p class="eyebrow">A closer look</p><h2>Three case studies,<br>from problem to practice.</h2></div>
+      {{ range $i, $case := $career.case_studies }}
+        {{ $role := index (where $career.experience "id" $case.role_id) 0 }}
+        <article class="case-study" id="{{ $case.id }}" aria-labelledby="{{ $case.id }}-heading">
+          <header><p class="eyebrow">Project {{ printf "%02d" (add $i 1) }}</p><h2 id="{{ $case.id }}-heading">{{ $case.title }}</h2><p class="case-study-context">{{ $role.org }}<br>Role period: {{ $role.period }}</p><p class="case-study-teaser">{{ $case.teaser }}</p></header>
+          <div class="case-study-body"><section><h3>The problem</h3><p>{{ $case.problem }}</p></section><section><h3>My contribution</h3><p>{{ $case.contribution }}</p></section><section><h3>The technical approach</h3><p>{{ $case.approach }}</p></section><section><h3>The outcome</h3><p>{{ $case.outcome }}</p></section></div>
+        </article>
+      {{ end }}
+      <div class="career-closing"><p>Today, I bring these practical questions to ML systems and agent security.</p><a class="editorial-button" href="/#research">Explore my research <span aria-hidden="true">↗</span></a></div>
+    {{ end }}
+  </div>
+</div>

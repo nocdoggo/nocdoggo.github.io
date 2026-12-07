@@ -27,3 +27,8 @@ mounts:
     target: layouts
   - source: assets
     target: assets
+  - source: data
+    target: data
+    files:
+      - '! resume.tex'
+      - '! Resume_2026.pdf'

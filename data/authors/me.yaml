@@ -7,15 +7,23 @@ name:
   family: Zhang
 role: PhD student · ML systems & security
 bio: |
-  I’m a PhD student at the University of Massachusetts, working at the intersection
-  of machine learning systems and security. I study how to make language models
-  less expensive to run, more useful in practice, and safer when they interact
-  with tools and data.
+  I’m a PhD student in computer science at the University of Massachusetts,
+  advised by Shichao Pei. I work on efficient language-model systems and the
+  security of tool-using agents: how to make models less expensive to run
+  and more trustworthy in practice.
+
+  Before my current research, I built scientific-computing tools, geospatial
+  applications, and public-sector data platforms. That experience shapes the
+  questions I ask about ML systems—what they cost, how people use them, and
+  where they fail.
 
 affiliations:
   - name: University of Massachusetts
     url: https://www.cs.umb.edu/~doggo/
 links:
+  - icon: hero/envelope
+    url: mailto:doggo@ieee.org
+    label: Email
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=bWKUwUQAAAAJ&hl=en
     label: Google Scholar

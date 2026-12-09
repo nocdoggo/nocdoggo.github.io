@@ -54,7 +54,15 @@
       </section>
       <section class="career-section career-publications" id="publications" aria-labelledby="publications-heading">
         <div class="career-section-heading"><p class="eyebrow">06 / Research</p><h2 id="publications-heading">Publications</h2></div>
-        <div><p>I publish as <strong>Wuyang Zhang</strong>. The publication archive brings together {{ len (where site.RegularPages "Section" "publications") }} works, with summaries, paper links, and topic filters.</p><a class="career-story-link" href="/publications/">Read the full publication archive <span aria-hidden="true">↗</span></a></div>
+        <div>
+          <p>I publish as <strong>Wuyang Zhang</strong>. The publication archive brings together {{ len (where site.RegularPages "Section" "publications") }} works, with summaries, paper links, and topic filters.</p>
+          <ul class="career-highlights">
+            {{ range slice "swarm-shepherd" "decompose-distillation" }}
+              {{ with site.GetPage (printf "/publications/%s" .) }}<li><strong>{{ .Params.publication.short_name }}</strong> · <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+            {{ end }}
+          </ul>
+          <a class="career-story-link" href="/publications/">Read the full publication archive <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     {{ else }}
       <section class="career-section" id="roles" aria-labelledby="roles-heading">

@@ -226,6 +226,7 @@ html.dark .editorial-button:not(.button-outline):hover { background: #f2c9a8; bo
 .skill-groups dt { font-weight: 600; }
 .skill-groups dd { color: var(--muted); line-height: 1.85; }
 .career-publications > div:last-child > p { font-size: 14px; line-height: 1.9; color: var(--muted); }
+.career-publications .career-highlights a { color: var(--accent); text-decoration: underline; }
 .case-study-intro { padding-block: 64px 42px; }
 .case-study-intro h2 { font-size: clamp(34px, 4vw, 48px); font-weight: 400; line-height: 1.15; letter-spacing: -.035em; }
 .case-study { display: grid; grid-template-columns: 1fr 1.65fr; gap: 80px; padding-block: 45px; border-top: 1px solid var(--rule); }

@@ -27,6 +27,10 @@ mounts:
     target: layouts
   - source: assets
     target: assets
+  - source: content
+    target: content
+    files:
+      - '! Resume/**'
   - source: data
     target: data
     files:

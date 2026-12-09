@@ -28,7 +28,7 @@ experience:
   - id: isbe
     role: Project Manager
     org: Illinois State Board of Education
-    period: May–August 2022
+    period: August 2021–August 2022
     summary: Built education data tools for the Illinois Regional Snapshot and Illinois Longitudinal Data System.
     highlights:
       - Built and deployed a Python/ArcGIS web platform for district data access and developed demographic analyses with Python and R.

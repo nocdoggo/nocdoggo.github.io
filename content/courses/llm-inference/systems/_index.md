@@ -36,7 +36,7 @@ For more detail on the model, see [Transformers](/courses/llm-inference/getting-
 
 ## Start from a symptom
 
-* **Memory fills up:** compare the [live payload and allocated blocks](/courses/llm-inference/systems/kv-cache-management/#reconcile-the-memory-numbers).
+* **Memory fills up:** try the [KV cache calculator](/courses/llm-inference/systems/prefill-and-kv-cache/#kv-cache-calculator) and compare the [live payload and allocated blocks](/courses/llm-inference/systems/kv-cache-management/#reconcile-the-memory-numbers).
 * **A repeated prompt misses the cache:** check the [prefix and cache scope](/courses/llm-inference/systems/kv-cache-graphs/#before-sharing-a-real-cache).
 * **An answer pauses when another prompt arrives:** look at [chunked prefill](/courses/llm-inference/systems/batching-and-scheduling/#chunked-prefill-limits-uninterrupted-work).
 * **A busy server looks fast on average but feels slow:** compare the [wait for the first token with gaps during generation](/courses/llm-inference/systems/benchmarking-and-serving/#put-names-on-timestamps).

@@ -65,6 +65,8 @@ If no block is available, the scheduler can delay admission or pause a request a
 
 ## Reconcile the memory numbers
 
+To reproduce the example in the [KV cache calculator](/courses/llm-inference/systems/prefill-and-kv-cache/#kv-cache-calculator), enter six tokens per sequence, two sequences, two tokens per block and four shared prefix tokens. Leave the model settings unchanged. The result should be 1 MiB across four blocks.
+
 For a block size of `S` positions, a private sequence of length `T` needs `ceil(T / S)` blocks. With 33 positions and 16 slots per block, the server assigns three blocks. That’s 48 slots with 15 unused. Smaller blocks can reduce this waste, but they require more table entries and may change how efficiently the kernel reads memory.
 
 When requests share blocks, count distinct physical IDs instead of adding the lengths of their tables. Then distinguish three quantities:

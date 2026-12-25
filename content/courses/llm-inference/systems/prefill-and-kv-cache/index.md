@@ -97,6 +97,16 @@ With **multi-head attention**, every query head has its own KV head. **Grouped-q
 
 Read the KV head count from the model configuration. Changing it in a memory estimate won’t turn an existing checkpoint into a GQA model. Even when several heads share keys and values, each query still computes its own attention weights.
 
+## KV cache calculator
+
+Start with the four requests above. The **KV budget** is the memory you have left for the cache after allowing for weights, temporary buffers and other work. Change the number of KV heads from 8 to 32 and watch the same requests exceed a 3 GiB budget.
+
+{{< kv-calculator >}}
+
+**Try sharing a prompt.** Reset the example and set the shared prefix to `1024`. The four requests now need only 1.625 GiB. One copy of the prefix replaces four copies, saving `3 × 1024 × 128 KiB = 384 MiB`. Try `1030` instead. The extra six tokens don’t fill another 16-token block, so the savings stay the same.
+
+Start with the raw payload, subtract the shared savings and add unused space to get the block allocation. The estimate assumes equal lengths, uniform full-attention layers and a common prefix that all requests are allowed to reuse. It rounds each sequence up to whole blocks and shares only complete prefix blocks. Set the block size to `1` for a slot-by-slot estimate. Cache formats count payload bytes only. Quantization scales, block metadata and reserved spare capacity cost extra. The next lesson explains [how a block table works](/courses/llm-inference/systems/kv-cache-management/#build-a-block-table).
+
 ## Logical contents versus physical allocation
 
 Our six processed tokens need `6 × 128 KiB = 768 KiB` of KV data. If the server hands out space in groups of four tokens, it must reserve eight slots, or 1 MiB. The two spare slots explain the gap. We’ll see how the server uses them in [KV Cache Management](/courses/llm-inference/systems/kv-cache-management/).

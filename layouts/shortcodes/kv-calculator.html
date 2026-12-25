@@ -1,0 +1,40 @@
+<noscript>The calculator needs JavaScript. You can still use the formula and worked example above.</noscript>
+<form class="kv-estimator not-prose" aria-label="KV cache calculator" data-pagefind-ignore hidden>
+  <div class="kv-settings">
+    <div class="kv-row">
+      <label>Tokens per sequence<input name="tokens" type="number" min="1" step="1" required value="4096"></label>
+      <label>Live sequences<input name="sequences" type="number" min="1" step="1" required value="4"></label>
+      <label>KV budget (GiB)<input name="budget" type="number" min="0.001" step="any" required value="3"></label>
+    </div>
+    <details open>
+      <summary>Model and sharing settings</summary>
+      <div class="kv-row">
+        <label>Layers<input name="layers" type="number" min="1" step="1" required value="32"></label>
+        <label>KV heads per layer<input name="heads" type="number" min="1" step="1" required value="8"></label>
+        <label>Head dimension<input name="dimension" type="number" min="1" step="1" required value="128"></label>
+        <label>Cache format<select name="bytes"><option value="2">FP16 / BF16</option><option value="1">FP8 / INT8</option><option value="4">FP32</option></select></label>
+        <label>Tokens per block<input name="block" type="number" min="1" step="1" required value="16"></label>
+        <label>Shared prefix tokens<input name="prefix" type="number" min="0" step="1" required value="0"></label>
+      </div>
+    </details>
+    <button type="reset">Reset to the worked example</button>
+  </div>
+  <div class="kv-reading" role="status" aria-live="polite" aria-atomic="true">
+    <p data-kv-error hidden></p>
+    <div data-kv-results>
+      <span>Estimated block allocation</span>
+      <div class="kv-total" data-kv-total></div>
+      <div class="kv-meter" aria-hidden="true"><span></span></div>
+      <p data-kv-balance></p>
+      <dl>
+        <div><dt>Per token</dt><dd data-kv-token></dd></div>
+        <div><dt>Raw payload</dt><dd data-kv-raw></dd></div>
+        <div><dt>Shared savings</dt><dd data-kv-savings></dd></div>
+        <div><dt>Unused space</dt><dd data-kv-waste></dd></div>
+      </dl>
+      <p class="kv-note" data-kv-note></p>
+    </div>
+  </div>
+</form>
+{{ $script := resources.Get "js/kv-calculator.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>

@@ -2,6 +2,7 @@
 title: "Chapter 5: Models and Tokenizers"
 linkTitle: "Models and Tokenizers"
 type: docs
+summary: "Load a checkpoint with its tokenizer and check what changes when you add a token."
 weight: 5
 toc: true
 show_date: false
@@ -11,13 +12,11 @@ authors:
   - me
 ---
 
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html).
+A **tokenizer** turns text into IDs. A **model** turns those IDs into predictions. Using the tokenizer that belongs to the model matters because the same ID can stand for different pieces of text in two vocabularies.
 
 ![Model input passes through embeddings and Transformer layers to hidden states, then a task head produces the output](transformer_and_head.png)
 
 *Transformer models and task heads. [Source](https://www.cs.umb.edu/~doggo/images/transformer_and_head.png).*
-
-A **tokenizer** turns text into IDs. A **model** turns those IDs into predictions. Using the tokenizer that belongs to the model matters because the same ID can stand for different pieces of text in two vocabularies.
 
 ---
 
@@ -31,11 +30,11 @@ from transformers import BertModel
 model = BertModel.from_pretrained("bert-base-cased")
 ```
 
-**Note: In most cases, we should use `AutoModel` to load models.** This way, if we want to use another model (such as switching from BERT to RoBERTa), we only need to modify the checkpoint, and other code can remain unchanged.
+`AutoModel` is handy when you’re comparing checkpoints. To switch from BERT to RoBERTa, change the checkpoint and load the corresponding tokenizer too.
 
 ### Loading Models
 
-All models stored on the HuggingFace [Model Hub](https://huggingface.co/models) can be loaded through `Model.from_pretrained()`. The parameter can be a checkpoint name as shown above, or a local path (pre-downloaded model directory), for example:
+`from_pretrained()` accepts a compatible checkpoint name from the Hugging Face [Model Hub](https://huggingface.co/models) or the path to a local model directory:
 
 ```python
 from transformers import BertModel
@@ -43,17 +42,15 @@ from transformers import BertModel
 model = BertModel.from_pretrained("./models/bert/")
 ```
 
-`Model.from_pretrained()` automatically caches downloaded model weights, defaulting to save them at *~/.cache/huggingface/transformers*. We can also customize the cache directory through the HF\_HOME environment variable.
+The library caches downloaded files. Set `HF_HOME` to choose where Hugging Face stores its local data.
 
-> **Tip:** Since checkpoint name loading requires network connection, in most cases we use the local path method to load models.
+> **Working offline?** Save the checkpoint and its tokenizer locally while you have a connection.
 >
->
->
-> Some models' Hub pages contain many files, but we typically only need to download the model's corresponding *config.json* and *pytorch\_model.bin*, as well as the tokenizer's corresponding *tokenizer.json*, *tokenizer\_config.json*, and *vocab.txt*.
+> The files depend on the model. Look for its configuration, weights and tokenizer files. Some checkpoints split the weights across several files.
 
 ### Saving Models
 
-Saving models is accomplished by calling the `Model.save_pretrained()` function. For example, to save a loaded BERT model:
+Use `save_pretrained()` to save the model:
 
 ```python
 from transformers import AutoModel
@@ -62,25 +59,25 @@ model = AutoModel.from_pretrained("bert-base-cased")
 model.save_pretrained("./models/bert-base-cased/")
 ```
 
-This creates two files in the save path:
+The directory contains the model configuration and weights:
 
-- *config.json*: Model configuration file that stores model structure parameters, such as the number of Transformer layers, feature space dimensions, etc.
-- *pytorch\_model.bin*: Also called the state dictionary, stores the model's weights.
+- `config.json` describes the architecture, including dimensions and layer counts.
+- The weights may be in `model.safetensors`, `pytorch_model.bin` or a set of shards.
 
-Simply put, the configuration file records the model's **structure**, while the model weights record the model's **parameters**. Both files are indispensable. Models we save ourselves can also be loaded through `Model.from_pretrained()` by passing the path to the save directory.
+To reload the model, pass the directory to `from_pretrained()`. Save the tokenizer separately if you changed it.
 
 ---
 
 ## 5.2 Tokenizers
 
-Since neural network models cannot directly process text, we need to first convert text to numbers. This process is called **encoding**, which includes two steps:
+A model takes numbers as input. **Encoding** the text has two steps:
 
 1. Split the text into words, subwords or characters using the tokenizer.
 2. Map all tokens to their corresponding token IDs.
 
 ### Tokenization Strategies
 
-Based on different granularities of segmentation, tokenization strategies can be divided into the following types:
+Compare three ways to split the same text.
 
 #### Word-based Tokenization
 
@@ -88,7 +85,7 @@ Based on different granularities of segmentation, tokenization strategies can be
 
 *Word-based tokenization illustration. [Source](https://www.cs.umb.edu/~doggo/images/full_nlp_pipeline.png).*
 
-For example, directly using Python's `split()` function to tokenize by spaces:
+Start with Python’s `split()` method, which splits on whitespace by default:
 
 ```python
 tokenized_text = "Jim Henson was a puppeteer".split()
@@ -99,25 +96,25 @@ print(tokenized_text)
 ['Jim', 'Henson', 'was', 'a', 'puppeteer']
 ```
 
-The problem with this strategy is that it treats all independent segments that appear in the text as different tokens, resulting in a huge vocabulary. In reality, many words are related, such as "dog" and "dogs", "run" and "running". If we assign them different IDs, we cannot represent this correlation.
+“Dog” and “dogs” get separate entries. A word-level vocabulary grows quickly when it has to store every form of every word.
 
-> **Note:** A vocabulary is a mapping dictionary that maps tokens to corresponding IDs (starting from 0). Neural network models distinguish each token through these token IDs.
+> The vocabulary maps each token to an integer ID. The model uses that ID to look up an embedding.
 
-When encountering words not in the vocabulary, the tokenizer uses a special `[UNK]` token to indicate that it is unknown. Obviously, if the tokenization results contain many `[UNK]` tokens, it means a lot of text information is lost. Therefore, a good tokenization strategy should minimize the occurrence of unknown tokens.
+A tokenizer that maps unfamiliar words to `[UNK]` loses the distinction between them. If you see many unknown tokens, check which parts of your text the vocabulary misses.
 
 #### Character-based Tokenization
 
-This strategy splits text into characters rather than words, producing a very small vocabulary with few out-of-vocabulary tokens.
+A character tokenizer uses a small vocabulary, but it usually needs more tokens to represent the same sentence.
 
 A character tokenizer needs ten positions for a ten-letter word. That can make a sentence much longer than a subword tokenizer would. The size of the difference depends on the writing system and the vocabulary.
 
-Therefore, a widely adopted approach now combines both word-based and character-based tokenization: **subword tokenization**.
+Subwords offer a compromise.
 
 #### Subword Tokenization
 
-Subword tokenization strategies are based on the principle that frequently used words should not be split into smaller subwords, while rare words should be decomposed into meaningful subwords.
+A subword tokenizer can keep a frequent word intact and split a less familiar one into pieces that appear elsewhere.
 
-For example, "annoyingly" might be considered a rare word and could be decomposed into "annoying" and "ly". Both "annoying" and "ly" appear more frequently as standalone subwords while providing semantic meaning.
+For example, one vocabulary might split “annoyingly” into “annoying” and “ly.” Another might keep the whole word.
 
 Here's an example showing how subword tokenization handles "Let's do tokenization!":
 
@@ -125,7 +122,7 @@ Here's an example showing how subword tokenization handles "Let's do tokenizatio
 ['Let', "'", 's', 'do', 'token', 'ization', '!']
 ```
 
-We can see that the semantically meaningful word "tokenization" is split into two tokens: "token" and "ization", while preserving the meaning of the original word. This approach allows us to have relatively good coverage with small vocabularies, while rarely encountering unknown tokens.
+Here “tokenization” becomes “token” and “ization.” The tokenizer can represent a word even if the whole word has no entry of its own.
 
 ---
 
@@ -134,7 +131,7 @@ We can see that the semantically meaningful word "tokenization" is split into tw
 Many NLP tasks require processing pairs or multiple sequences of text. For example:
 
 - **Text Classification:** Is this review positive or negative?
-- **Natural Language Inference:** Does hypothesis follow logically from premise?
+- **Natural language inference:** Does a hypothesis follow from a premise?
 - **Question Answering:** Does this context contain the answer to the question?
 
 For such tasks, we need to process multiple text segments simultaneously. This is handled by separating different segments with special tokens.
@@ -195,21 +192,21 @@ tokenizer.add_special_tokens({"additional_special_tokens": special_tokens})
 model.resize_token_embeddings(len(tokenizer))
 ```
 
-After adding new tokens, it's important to resize the model's token embeddings to accommodate the new vocabulary size.
+After adding tokens, resize the model’s embedding table so every new ID has a row.
 
 ---
 
 ## 5.5 Token Embedding Initialization
 
-When we add new tokens to a pre-trained model, these tokens don't have pre-trained embeddings. The model initializes their embeddings randomly, which may not be optimal.
+A new token has no pretrained row of its own. The initialization method gives it a starting point before training.
 
 ### Strategies for Initialization
 
 There are several strategies for initializing new token embeddings:
 
-1. **Random Initialization:** The default approach where new embeddings are initialized randomly
-2. **Mean Initialization:** Initialize new embeddings as the mean of existing embeddings
-3. **Similar Token Initialization:** Initialize based on semantically similar existing tokens
+1. **Random:** Draw new values from a distribution.
+2. **Mean:** Start from the mean of existing rows.
+3. **Similar tokens:** Use rows for tokens that play a related role.
 
 ### Custom Initialization Example
 
@@ -225,7 +222,7 @@ with torch.no_grad():
     embeddings.weight[new_token_id] = embeddings.weight[:-len(special_tokens)].mean(dim=0)
 ```
 
-This approach often leads to better performance compared to random initialization, especially when fine-tuning on domain-specific tasks.
+To see whether this helps, compare the initializations on held-out examples that actually contain the new tokens.
 
 ---
 
@@ -233,12 +230,10 @@ This approach often leads to better performance compared to random initializatio
 
 When you switch checkpoints, check these parts of the input pipeline:
 
-- **Models:** How to load, save, and manage transformer models
-- **Tokenizers:** Different tokenization strategies and their trade-offs
-- **Multiple Text Processing:** Handling sequence pairs and multiple segments
-- **Vocabulary Extension:** Adding new tokens and initializing their embeddings
-
-Understanding these concepts is crucial for effectively working with transformer models and adapting them to specific tasks and domains.
+- Did you load the model and tokenizer from compatible checkpoints?
+- How does the tokenizer split a word it hasn’t seen?
+- Which tokens separate the two parts of a sequence pair?
+- Does every ID have a row in the embedding table?
 
 ---
 

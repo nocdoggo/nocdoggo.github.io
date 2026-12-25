@@ -13,9 +13,9 @@ sidebar:
 summary: "Trace the KV cache from a single reply to a busy server, then measure how scheduling and decoding affect latency and cost."
 ---
 
-A model fits on your GPU. One conversation works. A few more arrive and suddenly the server runs out of memory. What changed?
+Your GPU has enough memory for a model and one conversation. Why does it run out when a few more people start typing?
 
-The weights stayed the same. Each conversation added its own history, and the server needs room for the next token of every active reply. The first three lessons follow those histories from a single attention head to a pool of shared blocks. Next, we schedule requests, compute FlashAttention by hand and test what affects the time a reader waits.
+The weights haven’t changed. Each conversation adds its own history, and the server needs room for every reply to grow. The first three lessons follow those histories from a single attention head to a pool of shared blocks. Next, we schedule requests, compute FlashAttention by hand and test what affects the time a reader waits.
 
 ## Before you begin
 

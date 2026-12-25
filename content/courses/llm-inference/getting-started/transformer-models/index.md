@@ -2,6 +2,7 @@
 title: "Chapter 2: Transformer Models"
 linkTitle: "Transformer Models"
 type: docs
+summary: "Compare how BERT fills a gap, GPT continues a sentence and an encoder and decoder translate it."
 weight: 2
 toc: true
 show_date: false
@@ -11,13 +12,11 @@ authors:
   - me
 ---
 
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html).
+BERT can read both sides of a missing word. GPT generates a continuation using only what it has seen so far. Both use the Transformer architecture.
 
 ![An Introduction to the Transformer Model, illustrated with a glowing brain and network connections](transformer-cover.png)
 
 *An Introduction to the Transformer Model. [Source](https://www.cs.umb.edu/~doggo/images/transformer-cover.png).*
-
-BERT can read both sides of a missing word. GPT generates a continuation using only what it has seen so far. Both use the Transformer architecture.
 
 The difference comes down to which positions each token can attend to and what the model learns to predict.
 
@@ -32,99 +31,93 @@ Two influential models from 2018 combined pretraining with different parts of th
 - **[GPT](https://openai.com/blog/language-unsupervised/)** (the Generative Pretrained Transformer).
 - **[BERT](https://arxiv.org/abs/1810.04805)** (Bidirectional Encoder Representations from Transformers).
 
-By combining the Transformer architecture with unsupervised learning, we no longer need to train models from scratch for each task, and achieve far superior performance compared to previous best benchmarks on almost all NLP tasks.
+Both models can reuse what they learned from unlabeled text. A new task no longer has to start with randomly initialized weights.
 
-After GPT and BERT were proposed, more and more Transformer-based models appeared in the NLP field, including notable ones shown in this timeline:
+This timeline puts GPT and BERT alongside some of the models that followed.
 
 ![Transformer models timeline](transformers-chrono.svg)
 
 *Transformer models timeline. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_chrono.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_chrono.svg).*
 
-Although new Transformer models continue to emerge, trained with different pre-training objectives on different datasets, they can still be roughly categorized into three types based on model architecture:
+A useful way to compare the models is to look at which parts of the original Transformer they use:
 
-- **Encoder-only models** such as BERT, often called autoencoders.
+- **Encoder-only models** such as BERT build a representation of the input.
 - **Decoder-only models** such as GPT, which generate tokens autoregressively.
-- **Encoder-Decoder models** (e.g., BART, T5), also known as Seq2Seq (sequence-to-sequence) Transformer models.
-
-This chapter will provide more detailed introductions to these three model frameworks below.
+- **Encoder-decoder models** such as BART and T5 read one sequence and generate another.
 
 ---
 
-## What is Transformer
+## How does a Transformer learn from text? {#what-is-transformer}
 
 ### Language Models
 
-Transformer models are essentially pre-trained language models, mostly trained using self-supervised learning on large amounts of raw text, meaning that training these Transformer models requires no manual data annotation.
+A sentence can supply its own training examples. Cover up one word, or stop reading halfway through, and you already know what the model should predict.
 
-> Self-supervised learning is a training method where the training objective can be automatically computed from the model's input.
+> In **self-supervised learning**, the training target comes from the input itself.
 
-For example, the following two common pre-training tasks:
+The difference between two common objectives is what the model gets to see:
 
-- Predicting the next word based on the first n words in a sentence. Since the output depends on past and current inputs, this task is called **causal language modeling**.
+- In **causal language modeling**, the model predicts the next token from the tokens so far.
 
   ![Causal language modeling](causal-modeling.svg)
 
   *Causal language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/causal_modeling.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/causal_modeling.svg).*
 
-- Predicting masked words in a sentence based on context (surrounding words). This task is called **masked language modeling**.
+- In **masked language modeling**, the model uses the surrounding text to predict a hidden token.
 
   ![Masked language modeling](masked-modeling.svg)
 
   *Masked language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/masked_modeling.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/masked_modeling.svg).*
 
-Although these language models can develop a statistical understanding of the trained language, such as predicting masked words based on context, their direct performance on specific tasks is often not good.
+Predicting a hidden word is useful practice, but it doesn’t directly teach a model to classify a review or answer a question.
 
 > A causal model predicts the next token from earlier tokens. A masked model can use context on both sides of a hidden token. The latter resembles the context prediction task in Word2Vec’s CBOW, though the architectures and objectives differ.
 
-Therefore, we usually employ transfer learning methods, using task-specific labeled data to fine-tune pre-trained model parameters in a supervised manner to achieve better performance.
+To teach that task, we can start with the pretrained weights and fine-tune them on labeled examples.
 
 ### Large Models and Carbon Emissions
 
-Except for a few models like DistilBERT, most Transformer models continuously increase model size (parameter count) and pre-training data to achieve better performance. The following figure shows the trend of model size changes in recent years:
+Many Transformer models grew in parameter count and training data over the period shown below. Others, such as DistilBERT, were designed to be smaller.
 
 ![NLP model parameter counts from 2018 to 2020, contrasting compact DistilBERT with models up to 17-billion-parameter Turing-NLG](nlp_models_size.png)
 
 *NLP model size trends. [Source](https://www.cs.umb.edu/~doggo/images/nlp_models_size.png).*
 
-However, training a pre-trained language model from scratch, especially large models, requires massive amounts of data, not only with very high time and computational costs but also significant environmental impact:
+Training consumes electricity. The emissions depend on the hardware, the length of the run and how the electricity is generated. The estimates below are for specific training runs.
 
 ![Carbon footprint of different models](carbon-footprint.svg)
 
 *Carbon footprint of different models. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/carbon_footprint.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/carbon_footprint.svg).*
 
-Imagine if every researcher or company wanting to use language models had to train from scratch based on massive data, it would consume enormous and unnecessary global costs. Therefore, sharing language models is very important. Building models on pre-trained model weights can significantly reduce computational costs and carbon emissions.
+Sharing trained weights lets other teams adapt a model without repeating the original training run.
 
-> There are now some works dedicated to significantly reducing parameter count while maintaining model performance as much as possible, achieving "small model" effects comparable to "large models" (e.g., model distillation).
+> **Distillation** trains a smaller model to match some of a larger model’s behavior. Whether the smaller model is good enough depends on what you need it to do.
 
 ---
 
 ### Transfer Learning
 
-As mentioned earlier, pre-training is a way of training models from scratch: all model weights are randomly initialized, and training begins without any prior knowledge:
+In the example below, pretraining starts with random weights and a large collection of text.
 
 ![Pre-training process](pretraining.svg)
 
 *Pre-training process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/pretraining.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/pretraining.svg).*
 
-This process not only requires massive training data but also has very high time and economic costs.
+**Transfer learning** starts from a model that has already learned something useful. In fine-tuning, you update its weights with examples of the new task.
 
-Therefore, in most cases, we don't train models from scratch, but apply pre-trained model weights from others to our own models through transfer learning, using our task-specific data to "re-train" the model, fine-tuning parameters to make the model suitable for new tasks.
-
-The benefits of this transfer learning approach are:
+What can you reuse?
 
 - Pretraining exposes the model to patterns it can reuse on a new task.
 - Fine-tuning can require fewer labeled examples than training from scratch.
 - The time and compute saved depend on how closely the new task matches what the model learned during pretraining.
 
-For example, we can choose a model pre-trained on large-scale English corpora and fine-tune it using arXiv data to generate a model for the academic/research domain. This fine-tuning process requires very little data: we essentially "transfer" the knowledge already acquired by the pre-trained model to a new domain, hence called **transfer learning**.
+For example, you could adapt an English language model to scientific writing using papers from arXiv. To check whether the extra training helped, compare the two models on papers you left out.
 
 ![Fine-tuning process](finetuning.svg)
 
 *Fine-tuning process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/finetuning.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/finetuning.svg).*
 
-Compared to training from scratch, fine-tuning requires much lower time, data, economic, and environmental costs. Fine-tuning has fewer constraints compared to full pre-training, making iterative attempts at different fine-tuning schemes faster and easier. Practice shows that even for custom tasks, unless you have large amounts of data, fine-tuning based on pre-trained models is a better choice than training a specialized model.
-
-**In most cases, we should try to find a pre-trained model as close as possible to our task and then fine-tune it**, which is the so-called "standing on the shoulders of giants."
+Before you choose a checkpoint, try it on a few examples from your task. How well does it handle the vocabulary and the kind of answer you need?
 
 ## Transformer Structure
 
@@ -143,53 +136,49 @@ These two modules can be used independently according to task requirements:
 - **Decoder-only models:** Commonly used to generate text.
 - **Encoder-decoder models:** Often used to translate or summarize input text.
 
-This chapter will specifically introduce each framework later.
-
 ---
 
 ### Attention Layers
 
-The hallmark of Transformer models is the adoption of **attention layers**. As mentioned earlier, the paper proposing the Transformer architecture is called ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762). As the name suggests, the role of attention layers is to let the model focus attention only on certain words when processing text.
+An **attention layer** assigns weights to the positions a token can use. The weights depend on the input, as described in [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762).
 
-For example, when translating the English "You like this course" into French, since the conjugation of "like" in French varies with the subject, it's necessary to pay attention to the adjacent word "You". Similarly, when translating "this", attention to "course" is needed because the French translation of "this" changes according to the gender of the related noun. For complex sentences, correctly translating a word may even require attention to words very far from it.
+Take “You like this course.” To translate “like” into French, the verb form depends on whether “you” means *tu* or *vous*. To translate “this,” the model needs the gender of the noun that follows. Here, *cours* is masculine, so the phrase is *ce cours*.
 
-The same concept applies to other NLP tasks: although words have inherent semantics, they are greatly influenced by context. The same word appearing in different contexts may have completely different meanings (e.g., "apple" in "I bought an apple" vs. "I bought an Apple phone").
+The relevant clue may be a neighbor or a word much further away.
 
-> We discussed the polysemy problem in the previous chapter, which static models like Word2Vec cannot solve.
+> Recall “apple” from the previous chapter. A static Word2Vec lookup gives the same vector in each sentence. Attention can change its representation using the other words.
 
 ### Original Structure
 
-The Transformer model was originally designed for translation tasks. During training, the Encoder receives sentences in the source language as input, while the Decoder receives translations in the target language as input. In the Encoder, since translating a word depends on context, attention layers can access all words in the sentence. The Decoder decodes sequentially, and when generating each word, attention layers can only access previously generated words.
+In the original translation model, the encoder reads the source sentence. The decoder uses that representation and the translation so far to predict the next token.
 
-For example, suppose the translation model has currently predicted three words. We feed these three words as input to the Decoder, which then combines all the Encoder's source language inputs to predict the fourth word.
+After three target tokens, for example, the decoder can use all three to predict the fourth.
 
-> In actual training, for speed, the entire target sequence is fed to the Decoder, then attention layers use masks to hide future words to prevent information leakage. For example, when predicting the third word, we should only access the first two generated words. If the Decoder could access the third (or later) words in the sequence, it would be cheating.
+> During training we already know the translation, so we can process many positions at once. The targets are shifted by one position, and a causal mask keeps each prediction from seeing the answer or any later token.
 
-The original Transformer model structure is shown below, with Encoder on the left and Decoder on the right:
+The encoder is on the left and the decoder is on the right.
 
 ![Original Transformer architecture](transformers.svg)
 
 *Original Transformer architecture. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/transformers.svg).*
 
-The first attention layer in the Decoder focuses on all past inputs of the Decoder, while the second attention layer uses the Encoder's output, allowing the Decoder to predict the current word based on the entire input sentence. This is very useful for translation tasks because word order may not be consistent across different languages (cannot translate word by word), so words appearing later in the source language sentence may be very important for predicting words earlier in the target language sentence.
+The decoder first uses masked self-attention over the target tokens. Cross-attention then lets it draw on the entire source sentence. This matters when a word near the end of the source determines a word near the start of the translation.
 
-> In Encoder/Decoder attention layers, we also use Attention Masks to hide certain words to prevent the model from focusing on them, such as padding characters added to sequences to process data of the same length.
+> A padding mask serves a different purpose. It keeps the model from using filler positions added to make sequences the same length.
 
 ## Transformer Family
 
-Although new Transformer models continue to emerge, they can still be categorized into the following three architectures:
+The three architectures differ in what the model reads and what it predicts.
 
 ![Transformer family tree groups BERT variants as encoders, GPT variants as decoders, and T5 and BART as encoder-decoder models](main_transformer_architectures.png)
 
 *Main Transformer architectures. [Source](https://www.cs.umb.edu/~doggo/images/main_transformer_architectures.png).*
 
-The chapter will cover these three model frameworks in detail, but due to length constraints, please refer to the full tutorial for comprehensive coverage of Encoder, Decoder, and Encoder-Decoder architectures with their respective model examples.
-
 ## Summary
 
-Through this chapter, you should now have a general understanding of the definition and development of Transformer models. You can now explore Transformer models of interest in greater depth according to your needs.
+For a classification task, try an encoder first. For a continuation, a causal decoder is a natural starting point. When you have a separate source and target, an encoder-decoder model can read the full source before it writes.
 
-Fortunately, [Hugging Face](https://huggingface.co/) has written a specialized [Transformers library](https://huggingface.co/docs/transformers/index) for using Transformer models. All the Transformer models introduced in this chapter can be found and loaded for use in the [Hugging Face Hub](https://huggingface.co/models).
+[Hugging Face](https://huggingface.co/) maintains the [Transformers library](https://huggingface.co/docs/transformers/index). You can find checkpoints for these architectures on the [Hugging Face Hub](https://huggingface.co/models).
 
 The [attention chapter](/courses/llm-inference/getting-started/attention/) works through the calculation inside each block.
 

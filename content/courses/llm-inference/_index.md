@@ -12,20 +12,20 @@ sidebar:
 tags:
   - Tutorial
   - LLM Inference
-summary: "Start with plain-language inference lessons, then explore model foundations, serving systems, and practical trade-offs."
+summary: "Follow a chatbot reply from the first token to a busy server. Work out how much memory it needs and what makes a reader wait."
 ---
 
-What happens between pressing Send and seeing an answer? Why do long conversations need more memory? And why can a model that starts quickly still take a long time to finish?
+Why does a chatbot sometimes answer right away and then slow down halfway through a sentence?
 
-I’m Noctis Zhang, a PhD student at the University of Massachusetts. I started the LLM Inference Wiki to work through questions like these. You can now follow a reply from the first token to the server that schedules it alongside hundreds of others.
+I’m Noctis Zhang, a PhD student at the University of Massachusetts. I started the LLM Inference Wiki to work through questions like this one. In these lessons, we’ll follow a reply from your first message to the server that handles it alongside other requests.
 
-**New to the topic? [Start with Inference, Step by Step](/courses/llm-inference/first-steps/).** You do not need a GPU, an API account, or knowledge of neural-network mathematics. The first six lessons need no coding.
+**New to the topic? [Start with Inference, Step by Step](/courses/llm-inference/first-steps/).** The first six lessons need no coding. You can do the seventh on paper or with Python, without a GPU or an API account.
 
 ## Pick a reading path
 
 ### 1. Get the big picture
 
-The [beginner path](/courses/llm-inference/first-steps/) builds one idea at a time, using short explanations, diagrams, hypothetical examples, and questions with answers.
+In the [beginner lessons](/courses/llm-inference/first-steps/), you’ll count tokens, compare two models and time a reply.
 
 1. [How a Reply Is Made](/courses/llm-inference/first-steps/how-a-reply-is-made/): follow a question through prompt processing and generation.
 2. [Tokens and Context](/courses/llm-inference/first-steps/tokens-and-context/): understand length limits and conversation memory.
@@ -59,11 +59,11 @@ The [serving systems series](/courses/llm-inference/systems/) starts with three 
 
 ### 4. Make operational decisions
 
-The [inference overview](/courses/llm-inference/overview/) connects latency, cost, quality, and safety. Use the [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) guides as practical checklists, not universal performance promises.
+The [inference overview](/courses/llm-inference/overview/) connects latency, cost, quality, and safety. Use the [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) guides to choose measurements for your own workload.
 
 ## How to use the tutorials
 
-Start with the short explanation, then work through the example. If a term is unfamiliar, use the [beginner glossary](/courses/llm-inference/first-steps/#keep-these-words-nearby). A quick-check answer is there to help you reason, not to test whether you memorized jargon.
+Start with the short explanation, then work through the example. If a term is unfamiliar, use the [beginner glossary](/courses/llm-inference/first-steps/#keep-these-words-nearby). Try each question before reading the answer.
 
 Numbers in hypothetical examples illustrate calculations, not measured model performance or results from my research. Follow the primary references when choosing an implementation: serving libraries and hardware change faster than the underlying trade-offs.
 
@@ -71,6 +71,6 @@ Each article has a table of contents, reading progress, and a copy-link button. 
 
 ## Sources and figure credits
 
-The foundations and operational guides adapt nine articles from the [original LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). The beginner and serving-systems chapters are new educational writing, not previously published research. The beginner and KV cache diagrams were created for these lessons.
+The foundations and operational guides adapt nine articles from the [original LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). I wrote the beginner and serving lessons for this site, including the examples and diagrams for the KV cache and FlashAttention.
 
-The original Getting Started tutorial declares the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). Original figures are hosted locally where available and retain their source credits. Third-party rights are not reassigned by this site's license. Unavailable source figures are identified on the relevant page.
+The original Getting Started tutorial declares the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). Original figures are hosted locally where available and retain their source credits. Third-party rights are not reassigned by this site's license.

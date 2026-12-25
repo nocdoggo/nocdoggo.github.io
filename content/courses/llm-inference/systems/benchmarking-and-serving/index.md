@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Define streaming latency precisely, analyze synthetic traces offline, and report sustainable throughput, memory, and cost."
+summary: "Read a timing log and estimate how many requests a server can handle within a latency target."
 ---
 
 A server streams four tokens in 300 milliseconds. How fast was the reply? We still need to know when the user sent the request, how long the first token took and when the stream closed. You can work through those differences with the timestamps below.

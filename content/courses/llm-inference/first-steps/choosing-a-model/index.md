@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Choose a model by testing your task, checking privacy and licensing, and budgeting memory beyond the advertised weight size."
+summary: "Test a few real tasks, check the license and work out what else must fit in memory besides the weights."
 ---
 
 A larger model costs more to store, but will it do a better job on your task? Pick a few examples you can score and decide how long a user can wait. Then compare the smallest models that might meet both targets.

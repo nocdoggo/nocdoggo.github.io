@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Follow a chatbot reply from formatted messages through token prediction, incremental generation, streaming, and stopping."
+summary: "Trace a message from the moment you press Send until the model stops writing."
 ---
 
 A chatbot builds a reply one **token** at a time. A token might be a word, a fragment or a special marker. The model reads your input, called a **prompt**, and predicts what could come next. Once it picks a token, that choice becomes part of the input for the next prediction.

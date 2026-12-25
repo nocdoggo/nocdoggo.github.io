@@ -9,17 +9,16 @@ show_date_updated: false
 show_read_time: false
 authors:
   - me
+summary: "Track the wait for the first token and the pauses that follow."
 ---
 
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/latency.html).
-
-A long wait for the first token points to different problems than a pause in the middle of a reply. Record both before tuning the server.
+If the first word takes too long to appear, check the queue and prompt processing. If the reply stalls halfway through, look at the gaps between tokens. Measure both before you change the server.
 
 Compare the same requests at the same arrival rate. Otherwise a shorter prompt or a quieter queue can look like a faster model.
 
 ---
 
-## Key Metrics to Watch
+## What to time {#key-metrics-to-watch}
 
 - **Time to first token (TTFT):** Measure from submission to the first output token. Separate queueing, prompt processing and model warmup where possible.
 - **Time between tokens:** Check typical gaps and the longest pauses. Measure aggregate tokens per second separately.
@@ -27,7 +26,7 @@ Compare the same requests at the same arrival rate. Otherwise a shorter prompt o
 
 ---
 
-## Optimization Playbook
+## What to try first {#optimization-playbook}
 
 1. **Repeated prompts:** Measure how much input actually matches an authorized [cached prefix](/courses/llm-inference/systems/kv-cache-graphs/).
 2. **Queue delays:** Shorten the batching window and see how much throughput you lose. Test interactive and background traffic together.
@@ -36,9 +35,7 @@ Compare the same requests at the same arrival rate. Otherwise a shorter prompt o
 
 ---
 
-## Monitoring Checklist
-
-Before shipping changes, verify:
+## Before you ship a change {#monitoring-checklist}
 
 - Dashboards break down latency by stage (gateway, batcher, model, post-processing).
 - Alerts cover first-token latency, gaps and queue depth at the thresholds you tested.
@@ -49,4 +46,4 @@ The [overview](/courses/llm-inference/overview/) compares workloads. [Cost Manag
 
 ---
 
-*Migration note: Adapted from the original HTML article with revised examples and local course links. Shared navigation and decorative placeholders are omitted.*
+*Adapted from my [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/latency.html).*

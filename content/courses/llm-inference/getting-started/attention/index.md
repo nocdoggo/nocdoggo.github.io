@@ -2,6 +2,7 @@
 title: "Chapter 3: Attention Mechanisms"
 linkTitle: "Attention Mechanisms"
 type: docs
+summary: "Calculate the attention weights for one head, then combine several heads in PyTorch."
 weight: 3
 toc: true
 show_date: false
@@ -11,15 +12,11 @@ authors:
   - me
 ---
 
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html).
+The Transformer introduced in [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762) uses attention in both its encoder and decoder. [GPT](https://openai.com/blog/language-unsupervised/) and [BERT](https://aclanthology.org/N19-1423/) differ in which positions their attention layers can see.
 
 ![Queries and keys are multiplied, scaled, optionally masked and normalized with softmax before weighting the values](attention.png)
 
 *Attention conceptual diagram. [Source](https://www.cs.umb.edu/~doggo/images/attentions/attention.png).*
-
-The Transformer introduced in [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762) uses attention in both its encoder and decoder. [GPT](https://openai.com/blog/language-unsupervised/) and [BERT](https://aclanthology.org/N19-1423/) differ in which positions their attention layers can see.
-
-*The original timeline image (`transformers_timeline.png`) is unavailable (HTTP 404).*
 
 A Transformer uses attention to let each position draw information from other positions. In a language model, this lets the representation of a word depend on the words around it.
 
@@ -38,33 +35,33 @@ In “The bird spread its wings,” the representation of *its* can draw on *bir
 
 ### Note
 
-If you are not familiar with PyTorch, you can skip the code sections of this chapter. Later, with the help of the Transformers library, we can conveniently call any Transformer model without having to write code by hand as in this chapter.
+If you’re new to PyTorch, follow the diagrams first. In the [models and tokenizers lesson](/courses/llm-inference/getting-started/models-and-tokenizers/), we’ll load an existing model without writing each layer ourselves.
 
 ---
 
 ## Attention {#attention}
 
-The essence of neural NLP models is to encode input text. The conventional approach is to first tokenize the sentence, then convert each token into corresponding token embeddings, thus transforming the text into a matrix composed of token vectors \( \mathbf{X} = (x_1, x_2, \ldots, x_n) \), where \( x_i \) represents the token vector of the \( i \)-th token with dimension \( d \), so \( \mathbf{X} \in \mathbb{R}^{n \times d} \).
+After tokenization, we look up a vector for each token. Stack the vectors as rows to get \(\mathbf{X} \in \mathbb{R}^{n \times d}\), with one row \(\mathbf{x}_i\) for each of the \(n\) positions and \(d\) features per row.
 
-Before the Transformer model was proposed, the conventional encoding methods for token sequences \( \mathbf{X} \) were through Recurrent Neural Networks (RNNs) and Convolutional Neural Networks (CNNs).
+How can a token use information from its neighbors? Compare two approaches that were common before the Transformer.
 
-- **RNN (e.g., LSTM)**: The approach is simple - the encoding result \( \mathbf{y}_t \) corresponding to each token \( \mathbf{x}_t \) is computed recursively:
+- **Recurrent neural network (RNN):** An RNN such as an LSTM updates its state using the current input and the previous state. In simplified notation:
 
   \[
   \mathbf{y}_t = f(\mathbf{y}_{t-1}, \mathbf{x}_t)
   \]
 
-  Although RNN's sequential modeling approach is similar to human reading, the recursive structure makes it impossible to compute in parallel, resulting in slower speed. Moreover, RNN is essentially a Markov decision process, making it difficult to learn global structural information.
+  Each step needs the state from the previous step. That dependency limits how much work we can do in parallel along a single sequence.
 
-- **CNN**: Uses sliding windows based on local context to encode text. For example, a convolution operation with kernel size 3 uses each word itself along with the previous and next words to generate embeddings:
+- **Convolutional neural network (CNN):** A convolution with a window of three can combine the current token with its two immediate neighbors:
 
   \[
   \mathbf{y}_t = f(\mathbf{x}_{t-1}, \mathbf{x}_t, \mathbf{x}_{t+1})
   \]
 
-  CNN can compute in parallel, so it's fast, but because it encodes through windows, it focuses more on capturing local information and has difficulty modeling long-distance semantic dependencies.
+  The windows can run in parallel. To connect more distant tokens with a fixed local window, we can stack layers.
 
-Google's "Attention is All You Need" provided a third solution: **directly using Attention mechanisms to encode the entire text**. Compared to RNNs that need gradual recursion to obtain global information (thus generally using bidirectional RNNs), and CNNs that can only capture local information and need stacking to increase receptive field, Attention mechanisms obtain global information in one step:
+A self-attention layer can connect two distant positions in one step, provided the mask allows it. We can write the operation as:
 
 \[
 \mathbf{y}_t = f(\mathbf{x}_t, \mathbf{A}, \mathbf{B})
@@ -384,7 +381,7 @@ Without scaling, dot products grow with the key dimensionality \(d_k\). The soft
 
 ### Complexity note
 
-Self-attention over a length-\(T\) sequence costs \(\mathcal{O}(T^2 d)\) in compute/memory. Multi-head splits the feature dimension but not the \(T^2\) term. Encoder–decoder attention is \(\mathcal{O}(T_{src} T_{tgt} d)\). These costs drive many inference optimizations.
+For \(T\) tokens and total head width \(d\), dense self-attention takes \(\mathcal{O}(T^2 d)\) arithmetic operations. Storing all scores takes \(\mathcal{O}(T^2)\) space per head. [FlashAttention](/courses/llm-inference/systems/flashattention/) computes the same result in tiles without storing that full matrix. For cross-attention, the corresponding compute cost is \(\mathcal{O}(T_{src} T_{tgt} d)\).
 
 ---
 

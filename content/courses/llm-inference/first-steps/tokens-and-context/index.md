@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Count the whole input, leave room for a reply, and distinguish a model's current context from learned weights and saved conversations."
+summary: "Count the instructions, conversation history and space you need for a reply."
 ---
 
 Why does a short question sometimes fill a model’s context window? The service may also send instructions, earlier messages and retrieved documents. They all take up space, and the model still needs room for its answer.

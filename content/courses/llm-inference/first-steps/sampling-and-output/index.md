@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Understand how token selection and stopping rules shape a reply without confusing likely text with verified facts."
+summary: "Try two ways to pick the next token and see why the same question can get different answers."
 ---
 
 ## How the model picks a token {#your-first-minute-takeaways}

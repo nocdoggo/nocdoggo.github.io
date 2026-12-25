@@ -9,17 +9,16 @@ show_date_updated: false
 show_read_time: false
 authors:
   - me
+summary: "Estimate the cost of a completed reply, including retries and idle time."
 ---
-
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/cost.html).
 
 What did it cost to finish a request? For a rented server, divide the bill for a time interval by the number of successful replies in that interval. Include the idle time and retries you paid for.
 
-For example, a hypothetical server costing \$2 per hour that finishes 1,000 requests in an hour costs \$0.002 per successful reply. If traffic halves and the server keeps running, that figure doubles.
+Suppose you rent a server for 2 US dollars an hour. At 1,000 successful replies per hour, each reply costs 0.2 cents. If traffic falls to 500 replies and you keep the server running, each reply costs 0.4 cents.
 
 ---
 
-## Key Metrics to Watch
+## What to track {#key-metrics-to-watch}
 
 - **Cost per 1,000 tokens:** Report input and output separately when the provider charges different rates.
 - **Utilization:** Check compute activity and free KV blocks. An idle GPU and a full cache call for different fixes.
@@ -27,7 +26,7 @@ For example, a hypothetical server costing \$2 per hour that finishes 1,000 requ
 
 ---
 
-## Optimization Playbook
+## Where to look for savings {#optimization-playbook}
 
 1. **Compare hardware:** Price the same workload on each candidate at a latency you can accept.
 2. **Test smaller models or lower precision:** Check answer quality and total cost on the same tasks.
@@ -36,9 +35,7 @@ For example, a hypothetical server costing \$2 per hour that finishes 1,000 requ
 
 ---
 
-## Monitoring Checklist
-
-Check these items after a pricing or traffic change:
+## After a price or traffic change {#monitoring-checklist}
 
 - Compare cost per 1,000 tokens with utilization over the same period.
 - Alert the team when spending exceeds the agreed budget.
@@ -49,4 +46,4 @@ Use [Latency Tuning](/courses/llm-inference/overview/latency/) to check whether 
 
 ---
 
-*Migration note: Adapted from the original HTML article with revised examples and local course links. Shared navigation and decorative placeholders are omitted.*
+*Adapted from my [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/cost.html).*

@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Read three fictional request logs, calculate waiting time and throughput, and learn which conclusions the numbers cannot support."
+summary: "Compare three sample logs. Which service starts sooner and which finishes more requests?"
 ---
 
 One service starts replying sooner. Another finishes more replies per minute. Which would you use for a chat window? What if you had a thousand documents to summarize overnight?

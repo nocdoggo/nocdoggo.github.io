@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Learn how retrieved documents can support an answer without changing model weights, and how to check the evidence safely."
+summary: "Give the model a document and check whether the answer follows from the evidence."
 ---
 
 ## When an answer needs a source {#your-first-minute-takeaways}

@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Understand continuous batching, chunked prefill, paged KV storage, and the latency tradeoffs behind a serving scheduler."
+summary: "When one reply finishes, can the server start a new request without making everyone else wait?"
 ---
 
 Request C is waiting for a block. B has just finished, but A still has three tokens to go. Does C start now or wait for A? The answer depends on how the server forms batches and whether it has enough [cache space](/courses/llm-inference/systems/kv-cache-management/).

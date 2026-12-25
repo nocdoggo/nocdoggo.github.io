@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Separate weight and KV quantization, derive exact speculative sampling, and evaluate acceptance against real overhead."
+summary: "Compare smaller weights, a smaller KV cache and a draft model. When does each save time?"
 ---
 
 Imagine the model fits in memory but replies arrive too slowly. **Quantization** stores selected tensors with fewer bits. **Speculative decoding** asks a cheaper model to propose several tokens, then checks them together with the target model. To choose between them, first find out whether you’re waiting on memory traffic or computation.

@@ -1,5 +1,5 @@
 ---
-title: "Getting Started"
+title: "Model Foundations"
 type: docs
 weight: 10
 toc: true
@@ -11,8 +11,6 @@ authors:
 sidebar:
   open: true
 ---
-
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html).
 
 Take the sentence “The dog is asleep.” A tokenizer turns it into a sequence of IDs. How does a model get from those numbers to a prediction about the next word?
 
@@ -54,4 +52,4 @@ Can you explain why two models might count the same sentence differently? Which 
 
 For practical decisions, see the [overview](/courses/llm-inference/overview/), [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/).
 
-*Adapted from the original HTML guide with revised examples, local links and [figure credits](#license).*
+*Adapted from my [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). See the [figure credits](#license).*

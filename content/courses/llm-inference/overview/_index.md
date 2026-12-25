@@ -1,5 +1,5 @@
 ---
-title: "Overview"
+title: "Latency and Cost"
 type: docs
 weight: 40
 toc: true
@@ -12,13 +12,9 @@ sidebar:
   open: true
 ---
 
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview.html).
-
 Start with the task. A customer waiting for a chat reply cares about the first visible word. A team summarizing thousands of reports may care more about finishing the batch before morning.
 
 Both teams need accurate answers and a plan for handling sensitive data. Those requirements determine which shortcuts are acceptable.
-
-Use the table below to choose what to measure before changing the model or server.
 
 ---
 
@@ -33,7 +29,7 @@ Run the same set of representative requests before and after each change.
 
 ---
 
-## Decision Matrix
+## Match the server to the task {#decision-matrix}
 
 These are starting points for an experiment. The right choice depends on your data, hardware and response targets.
 
@@ -46,10 +42,10 @@ These are starting points for an experiment. The right choice depends on your da
 
 ---
 
-## Where to Go Next
+## Where to go next {#where-to-go-next}
 
-If a reply takes too long, start with [Latency Tuning](/courses/llm-inference/overview/latency/). If a bill surprises you, use [Cost Management](/courses/llm-inference/overview/cost/). For the model behind those numbers, see [Getting Started](/courses/llm-inference/getting-started/).
+If a reply takes too long, start with [Latency Tuning](/courses/llm-inference/overview/latency/). If a bill surprises you, use [Cost Management](/courses/llm-inference/overview/cost/). For the model behind those numbers, see [Model Foundations](/courses/llm-inference/getting-started/).
 
 ---
 
-*Migration note: Adapted from the original HTML article with revised examples and local course links. Shared navigation and decorative placeholders are omitted.*
+*Adapted from my [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview.html).*

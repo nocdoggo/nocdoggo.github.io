@@ -13,7 +13,7 @@ sidebar:
 summary: "A beginner's route from pressing Send to understanding tokens, model size, speed, retrieval, and a simple measurement exercise."
 ---
 
-You type a question. A short pause follows. Then an answer appears, a little at a time. **Inference** is the work a trained model does to turn that input into an output.
+When you ask a chatbot a question, the reply usually appears a few words at a time. The work the trained model does to produce that reply is called **inference**.
 
 If you’ve used a chatbot, you have enough background to begin. You can do all seven lessons on paper. The last one includes optional Python, with no GPU or API account required.
 
@@ -33,7 +33,7 @@ Three questions will guide the series:
 | --- | --- | --- |
 | 1. [How a Reply Is Made](/courses/llm-inference/first-steps/how-a-reply-is-made/) | What happens after I press Send? | Training versus inference, prompt processing, and the generation loop. |
 | 2. [Tokens and Context](/courses/llm-inference/first-steps/tokens-and-context/) | Why does a conversation have a length limit? | Token budgets, conversation history, and what “memory” means. |
-| 3. [Choosing a Model](/courses/llm-inference/first-steps/choosing-a-model/) | Do I need a large model or an expensive GPU? | Task-based model choice and an honest first memory estimate. |
+| 3. [Choosing a Model](/courses/llm-inference/first-steps/choosing-a-model/) | Do I need a large model or an expensive GPU? | How to choose a model for a task and estimate the memory it needs. |
 | 4. [Sampling and Output Length](/courses/llm-inference/first-steps/sampling-and-output/) | Why can the same question get different answers? | Token selection, temperature, and stopping limits. |
 | 5. [Why Replies Are Slow](/courses/llm-inference/first-steps/why-replies-are-slow/) | Why does one answer start late and another stream slowly? | First-token delay, generation speed, and shared-service capacity. |
 | 6. [Retrieval Without Retraining](/courses/llm-inference/first-steps/retrieval-and-rag/) | How can a model answer questions about my documents? | Retrieval-augmented generation, evidence, and its limits. |
@@ -58,9 +58,9 @@ Three questions will guide the series:
 
 The lessons introduce these terms again where you need them. You do not need to memorize the table.
 
-## Learn the trade-off, not a magic setting
+## How to read the examples {#learn-the-trade-off-not-a-magic-setting}
 
-Worked numbers are **hypothetical teaching examples**, not measurements of a particular model or claims from my research. A setting that helps one task can hurt another. Each lesson explains what an approach changes, what it cannot fix, and a small question you can use to check your understanding.
+I made up the numbers in the exercises so you can check the arithmetic by hand. They aren’t benchmarks. Try changing one number at a time and see how it affects the answer.
 
 After this path, choose the [model foundations](/courses/llm-inference/getting-started/) for more detail about attention and embeddings, or the [serving-systems series](/courses/llm-inference/systems/) for cache memory, scheduling, quantization, and benchmarking.
 

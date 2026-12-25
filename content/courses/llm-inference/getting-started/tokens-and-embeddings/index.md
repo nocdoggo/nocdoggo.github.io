@@ -2,6 +2,7 @@
 title: "Chapter 4: Tokens and Embeddings"
 linkTitle: "Tokens and Embeddings"
 type: docs
+summary: "Look up a token ID in an embedding table and see how the model keeps track of position."
 weight: 4
 toc: true
 show_date: false
@@ -11,17 +12,15 @@ authors:
   - me
 ---
 
-Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html).
+The model receives an integer for each token. How does that integer become something an attention head can compare with another token? Follow one ID through the embedding table, add its position and trace the result into attention.
 
 ![Vocabulary mapping, one-hot encoding and embedding-matrix lookup produce a dense vector for the token sat](token_embeddings.png)
 
 *Token embedding process visualization. [Source](https://www.cs.umb.edu/~doggo/images/token_embeddings.png).*
 
-The model receives an integer for each token. How does that integer become something an attention head can compare with another token? Follow one ID through the embedding table, add its position and trace the result into attention.
-
 ---
 
-## 4.1 What is a Token? Mathematical Perspective
+## 4.1 What is a token? {#41-what-is-a-token-mathematical-perspective}
 
 A token is one item in the vocabulary. Its ID lets the model look up a vector without treating the numerical distance between two IDs as a measure of meaning.
 
@@ -47,13 +46,13 @@ Consider the sentence: *"The cat sat"*
 | `sat` | 2938 | Word |
 | `[SEP]` | 102 | Special Token |
 
-This discrete representation allows computers to process language, but neural networks require continuous representations. This is where embeddings come in.
+The ID tells us which row to look up. The values in that row are the embedding.
 
 ---
 
 ## 4.2 Tokenization Algorithms: Building Vocabularies
 
-Before we can embed tokens, we need to understand how text is broken down into tokens. Modern transformer models use sophisticated subword tokenization algorithms that balance vocabulary size with representation quality.
+Subword tokenizers have a trade-off to make. A larger vocabulary can shorten the input, but each new entry needs a row in the embedding table.
 
 ### 4.2.1 Byte Pair Encoding (BPE)
 
@@ -272,7 +271,7 @@ $$
 
 ## 4.4 Positional Encodings: Adding Temporal Order
 
-Unlike RNNs that process sequences sequentially, transformers process all tokens in parallel. This efficiency comes at a cost: the model has no inherent understanding of token order. Positional encodings solve this problem.
+During prefill, a Transformer can process many positions at once. The embedding for a token alone doesn’t tell the model where it appears. We’ll work through one way to add that information.
 
 ### The Problem: Order Matters
 
@@ -303,7 +302,7 @@ Where:
 
 #### Step-by-Step Construction
 
-Let's understand how this encoding is constructed with a concrete example for $d = 4$:
+For $d = 4$, there are two sine and cosine pairs:
 
 **Step 1:** Define the wavelength for each dimension pair:
 
@@ -407,7 +406,7 @@ A natural question: why add positional encodings to token embeddings instead of 
 - **Parameter efficiency**: No additional linear transformations needed
 - **Information mixing**: Forces interaction between content and position
 
-#### Concatenation: $\mathbf{x}_i = [\mathbf{e}_{t_i}; \mathbf{p}_i]$
+#### Concatenation: $\mathbf{x}_i = \operatorname{concat}(\mathbf{e}_{t_i}, \mathbf{p}_i)$
 
 - **Information preservation**: Content and position remain separate
 - **Dimension increase**: Output dimension becomes $2d$
@@ -466,7 +465,7 @@ class PositionalEncoding(nn.Module):
 
 #### Mathematical Verification
 
-Let's verify our implementation with concrete numbers for $d=4$, $pos=1$:
+Check the implementation at $d=4$ and $pos=1$:
 
 ```python
 # For d=4, position=1:
@@ -488,7 +487,7 @@ print(result)  # tensor([0.8415, 0.5403, 0.0100, 0.9999])
 
 ## 4.5 Token Flow Through Transformer Architecture
 
-Now that we understand how tokens are represented, let's trace their journey through a transformer layer.
+Follow one row of the input through a Transformer layer.
 
 ### Mathematical Flow
 
@@ -562,7 +561,7 @@ $$
 \text{similarity}(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}||\mathbf{v}|} = \cos(\theta)
 $$
 
-**Concrete Example:** Let's compute similarity between word embeddings:
+How similar are two word embeddings? We can check with cosine similarity:
 
 - $\vec{cat} = [0.2, -0.1, 0.8]$, $|\vec{cat}| = \sqrt{0.04 + 0.01 + 0.64} = 0.831$
 - $\vec{dog} = [0.1, -0.3, 0.7]$, $|\vec{dog}| = \sqrt{0.01 + 0.09 + 0.49} = 0.767$
@@ -647,12 +646,9 @@ However, practical constraints limit this:
 
 #### Dimension-Performance Trade-offs
 
-Empirical studies show diminishing returns beyond certain dimensions:
+A wider embedding table stores more values for every token. How much that helps depends on the model, data and task.
 
-- **d = 50-100**: Captures basic semantic relationships
-- **d = 200-500**: Good for most NLP tasks
-- **d = 768-1024**: Standard for large models
-- **d &gt; 2048**: Marginal improvements, high computational cost
+For a vocabulary of 50,000 tokens, increasing the width from 256 to 512 adds 12.8 million parameters to the table. Compare that memory cost with the change in validation performance before choosing a width.
 
 ---
 
@@ -818,13 +814,13 @@ The model predicts the masked token based on context.
 
 ---
 
-## 4.8 Bridging to Practical Implementation
+## 4.8 From embeddings to attention {#48-bridging-to-practical-implementation}
 
-This chapter provides the mathematical foundation that bridges our conceptual understanding from previous chapters to practical implementation details.
+We can now connect the embedding lookup to the attention calculation from Chapter 3.
 
 ### Connection to Attention Mechanisms (Chapter 3)
 
-The attention patterns we studied in Chapter 3 operate on the token representations we've explored here:
+Each attention head projects the input vectors into queries, keys and values:
 
 - **Query vectors** come from token embeddings: $\mathbf{q}_i = \mathbf{x}_i \mathbf{W}^Q$
 - **Key vectors** determine what to attend to: $\mathbf{k}_j = \mathbf{x}_j \mathbf{W}^K$
@@ -853,13 +849,13 @@ The complete flow from text to transformer output:
 
 ## Key Mathematical Insights
 
-This chapter revealed several crucial insights about token representation:
+If you trace one token through the example, five details are worth keeping straight:
 
-1. **Discrete to Continuous**: Embeddings transform discrete symbols into continuous vectors that neural networks can process
-2. **Geometry Encodes Semantics**: Vector relationships in embedding space reflect linguistic relationships
-3. **Position is Learned Additively**: Positional encodings are added to token embeddings, allowing both content and position information
-4. **Special Tokens Enable Architecture**: Tokens like [CLS] and [SEP] serve specific computational purposes
-5. **Attention Operates on Representations**: The attention mechanisms from Chapter 3 work on the combined token + position representations
+1. An ID selects a row from the embedding table.
+2. Similar vectors can reflect similar uses of words, but the geometry depends on the training task.
+3. This example adds a position vector to each token embedding. Other architectures encode position differently.
+4. Special tokens such as `[CLS]` and `[SEP]` have roles defined by the model and tokenizer.
+5. Attention lets a token’s representation change with its context.
 
 ### Mathematical Formulas Summary
 
@@ -873,9 +869,9 @@ This chapter revealed several crucial insights about token representation:
 
 **Attention:** $\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}(\mathbf{Q}\mathbf{K}^T/\sqrt{d_k})\mathbf{V}$
 
-**Layer Output:** $\mathbf{X}_{out} = \text{LayerNorm}(\mathbf{X} + \text{FFN}(\text{LayerNorm}(\mathbf{X} + \text{Attention}(\mathbf{X}))))$
+**Layer output (post-norm):** First compute $\mathbf{H} = \text{LayerNorm}(\mathbf{X} + \text{Attention}(\mathbf{X}))$. Then compute $\mathbf{X}_{out} = \text{LayerNorm}(\mathbf{H} + \text{FFN}(\mathbf{H}))$.
 
-With this mathematical foundation, you're now ready to understand how these concepts are implemented in practice with real models and tokenizers in Chapter 5.
+In [Models and Tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/), we’ll check what happens to those rows when you add a token to a vocabulary.
 
 ---
 

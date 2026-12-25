@@ -8,7 +8,7 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Separate the wait for a reply, the pace of its stream, and occasional stalls so you can measure the right problem."
+summary: "Tell a slow start from a slow stream by measuring the gaps between tokens."
 ---
 
 ## Where did the time go? {#your-first-minute-takeaways}

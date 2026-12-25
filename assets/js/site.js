@@ -14,6 +14,32 @@ document.querySelectorAll('[data-paper-browser]').forEach(browser => {
   });
 });
 
+const journey = document.querySelector('.journey-track');
+if (journey) {
+  const controls = document.querySelector('.journey-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const syncButtons = () => {
+    const limit = journey.scrollWidth - journey.clientWidth;
+    controls.hidden = limit <= 1;
+    previous.disabled = journey.scrollLeft <= 1;
+    next.disabled = journey.scrollLeft >= limit - 1;
+  };
+  const advance = direction => {
+    const step = journey.children[1].offsetLeft - journey.children[0].offsetLeft;
+    journey.scrollBy({ left: direction * step });
+  };
+  previous.addEventListener('click', () => advance(-1));
+  next.addEventListener('click', () => advance(1));
+  journey.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    advance(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  journey.addEventListener('scroll', syncButtons, { passive: true });
+  new ResizeObserver(syncButtons).observe(journey);
+  syncButtons();
+}
+
 const readerTools = document.querySelector('.reader-tools');
 if (readerTools) {
   readerTools.hidden = false;

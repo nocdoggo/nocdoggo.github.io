@@ -5,6 +5,9 @@ main:
   - name: Research
     url: /#research
     weight: 20
+  - name: News
+    url: news/
+    weight: 25
   - name: Publications
     url: publications/
     weight: 30
@@ -14,6 +17,9 @@ main:
   - name: Experience
     url: experience/
     weight: 50
+  - name: Service
+    url: service/
+    weight: 55
   - name: CV
     url: cv/
     weight: 60

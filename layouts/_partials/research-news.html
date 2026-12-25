@@ -1,0 +1,19 @@
+<ol class="news-list">
+  {{ range . }}
+    <li>
+      <time datetime="{{ .month }}">{{ time.Format "Jan 2006" (printf "%s-01" .month) }}</time>
+      <div>
+        <p class="news-title">{{ .title }}</p>
+        <div class="news-copy">{{ .text | markdownify }}</div>
+        {{ with .links }}
+          <div class="news-links">
+            {{ range . }}
+              {{ $paper := site.GetPage (printf "/publications/%s" (index . 0)) }}
+              <a href="{{ $paper.RelPermalink }}">{{ index . 1 }} <span aria-hidden="true">↗</span></a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ol>

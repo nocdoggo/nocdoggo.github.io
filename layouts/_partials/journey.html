@@ -1,0 +1,26 @@
+{{ $career := hugo.Data.career }}
+{{ $entries := $career.education | append $career.experience }}
+<section class="journey" id="journey" aria-labelledby="journey-title">
+  <div class="journey-header">
+    <div><p class="eyebrow">Education & work</p><h2 id="journey-title">My journey</h2></div>
+    <div class="journey-controls" hidden>
+      <button type="button" aria-label="Earlier milestones" aria-controls="journey-track" disabled>←</button>
+      <button type="button" aria-label="Later milestones" aria-controls="journey-track">→</button>
+    </div>
+  </div>
+  <ol id="journey-track" class="journey-track" tabindex="0" aria-label="Career milestones in chronological order">
+    {{ range $career.journey }}
+      {{ $entry := index (where $entries "id" .id) 0 }}
+      <li>
+        <p class="journey-date">{{ $entry.period }}</p>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text | markdownify }}</p>
+        {{ if $entry.degree }}
+          <a href="/cv/#{{ .id }}">{{ $entry.institution }} <span aria-hidden="true">↗</span></a>
+        {{ else }}
+          <a href="/experience/#{{ $entry.case_study | default .id }}">{{ $entry.org }} <span aria-hidden="true">↗</span></a>
+        {{ end }}
+      </li>
+    {{ end }}
+  </ol>
+</section>

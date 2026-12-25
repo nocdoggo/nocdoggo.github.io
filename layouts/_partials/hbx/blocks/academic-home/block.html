@@ -21,6 +21,13 @@
     </figure>
   </section>
 
+  {{ with site.GetPage "/news" }}
+    <section class="news-preview editorial-wrap" id="news" aria-labelledby="news-heading">
+      <div><h2 id="news-heading">Research news</h2><a href="{{ .RelPermalink }}">All updates <span aria-hidden="true">↗</span></a></div>
+      {{ partial "research-news.html" (first 2 .Params.updates) }}
+    </section>
+  {{ end }}
+
   <section class="research-band" id="research" aria-labelledby="research-heading">
     <div class="editorial-wrap research-layout">
       <div class="research-intro"><p class="eyebrow">Research directions</p><h2 id="research-heading">What happens<br>at inference time?</h2><p>I study how models use context, how much work a response takes and what happens when agents can act on a user’s behalf.</p><a class="light-link" href="#papers">Read the selected papers <span aria-hidden="true">↗</span></a></div>
@@ -37,18 +44,10 @@
     {{ partial "research-papers.html" (dict "featured" true) }}
   </section>
 
-  <section class="experience-preview" id="background" aria-labelledby="background-heading">
-    <div class="editorial-wrap">
-      <div class="section-heading"><div><p class="eyebrow">Beyond the papers</p><h2 id="background-heading">From schools<br>to weather stations.</h2></div><p>My earlier work in public education and scientific computing.<br><a href="/experience/">Explore my experience <span aria-hidden="true">↗</span></a></p></div>
-      <div class="experience-teasers">
-        {{ range first 2 hugo.Data.career.case_studies }}
-          {{ $role := index (where hugo.Data.career.experience "id" .role_id) 0 }}
-          <article><p class="small-label">{{ $role.org }}</p><h3><a href="/experience/#{{ .id }}">{{ .title }}</a></h3><p>{{ .teaser }}</p><a class="teaser-link" href="/experience/#{{ .id }}">Read the project story <span aria-hidden="true">↗</span></a></article>
-        {{ end }}
-      </div>
-      <p class="career-preview-note">Alongside research, I’ve been a <a href="/cv/#teaching">teaching assistant in AI, programming, algorithms, and security</a> and contributed <a href="/cv/#service">peer review for journals and conferences</a>.</p>
-    </div>
-  </section>
+  <div class="experience-preview editorial-wrap" id="background">
+    {{ partial "journey.html" . }}
+    <p class="career-preview-note">Read the <a href="/experience/">project stories</a>, see the <a href="/cv/#teaching">courses I’ve helped teach</a> or browse my <a href="/service/">peer review service</a>.</p>
+  </div>
 
   <section class="tutorial-preview" id="tutorials" aria-labelledby="tutorials-heading">
     <div class="editorial-wrap">

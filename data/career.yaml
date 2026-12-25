@@ -163,6 +163,35 @@ skills:
       - Git
       - SQL Server
 
+journey:
+  - id: illinois-bs
+    title: Electrical engineering
+    text: I studied signal processing, multimedia and computer vision at Illinois.
+  - id: tmobile
+    title: Testing mobile networks
+    text: As an intern, I worked on LTE field tests and software for managing cell towers.
+  - id: isws
+    title: Weather and soil
+    text: I wrote software for atmospheric research and built N-Track to model soil nitrogen in Illinois cornfields.
+  - id: nasa-funded-research
+    title: Snow clouds from space
+    text: I worked with NASA scientists and university researchers on a cloud classifier, including time on site in Merritt Island, Florida.
+  - id: iecam
+    title: Mapping access
+    text: I used broadband records and maps to locate gaps in connectivity across Illinois.
+  - id: isbe
+    title: Education data
+    text: I led projects that helped analysts compare districts and identify gaps in early childhood services.
+  - id: northeastern-ms
+    title: Forecasting over Lake Michigan
+    text: My master’s thesis brought me back to satellite imagery, this time to forecast lake-effect precipitation.
+  - id: umass-ece
+    title: Doctoral studies in engineering
+    text: I studied electrical and computer engineering and taught programming and network security as a teaching assistant.
+  - id: umass-cs
+    title: Language model systems
+    text: 'I now study efficient inference and agent security with [Prof. Shichao Pei](https://scpei.github.io/).'
+
 case_studies:
   - id: education-data
     role_id: isbe

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<main class="editorial-wrap news-page" data-pagefind-body>
+  <header class="library-header">
+    <p class="eyebrow">Noctis Zhang / Updates</p>
+    <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+    <p>My latest papers and research milestones. Dates refer to the month of each update, which can differ from the conference year.</p>
+  </header>
+  {{ partial "research-news.html" .Params.updates }}
+  <div class="closing-note" data-pagefind-ignore>
+    <p>I publish as Wuyang Zhang.</p>
+    <a class="editorial-button button-outline" href="/publications/">All publications <span aria-hidden="true">↗</span></a>
+  </div>
+</main>
+{{ end }}

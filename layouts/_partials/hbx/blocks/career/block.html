@@ -10,7 +10,7 @@
       <div class="career-bio">{{ index (split $profile.bio "\n\n") 0 | markdownify }}</div>
       <p class="career-publishing-name">I publish as <strong>Wuyang Zhang</strong>.</p>
     {{ else }}
-      <p>Before starting my PhD, I built tools to study broadband access, plan early childhood services and model soil nitrogen in Illinois. Here’s how the data shaped each project.</p>
+      <p>I studied lake-effect snow clouds with NASA scientists and researchers from several universities. In Illinois, I also built software for agriculture, broadband mapping and public education.</p>
     {{ end }}
     <div class="career-contact">{{ range $profile.links }}<a href="{{ .url }}">{{ .label }}{{ if hasPrefix .url "mailto:" }} · {{ strings.TrimPrefix "mailto:" .url }}{{ end }}</a>{{ end }}</div>
     <div class="career-actions" data-pagefind-ignore>
@@ -23,7 +23,7 @@
     {{ if $isCV }}
       <a href="#education">Education</a><a href="#experience">Experience</a><a href="#teaching">Teaching</a><a href="#service">Service</a><a href="#skills">Skills</a><a href="#publications">Publications</a>
     {{ else }}
-      <a href="#roles">Roles & background</a>{{ range $career.case_studies }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+      <a href="#journey">My journey</a><a href="#roles">Roles & background</a>{{ range $career.case_studies }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
     {{ end }}
   </div></nav>
   <div class="editorial-wrap career-content">
@@ -45,7 +45,7 @@
         {{ end }}</div>
       </section>
       <section class="career-section" id="service" aria-labelledby="service-heading">
-        <div class="career-section-heading"><p class="eyebrow">04 / Professional service</p><h2 id="service-heading">Peer review</h2><p>Reviewer for the following journals and conferences.</p></div>
+        <div class="career-section-heading"><p class="eyebrow">04 / Professional service</p><h2 id="service-heading">Peer review</h2><p>See my <a class="career-story-link" href="/service/">academic service</a> by venue.</p></div>
         <div class="service-groups"><div><h3>Journals</h3><ul>{{ range $career.service.journals }}<li>{{ . }}</li>{{ end }}</ul></div><div><h3>Conferences</h3><ul>{{ range $career.service.conferences }}<li>{{ . }}</li>{{ end }}</ul></div></div>
       </section>
       <section class="career-section" id="skills" aria-labelledby="skills-heading">
@@ -65,6 +65,7 @@
         </div>
       </section>
     {{ else }}
+      {{ partial "journey.html" . }}
       <section class="career-section" id="roles" aria-labelledby="roles-heading">
         <div class="career-section-heading"><p class="eyebrow">Background</p><h2 id="roles-heading">Roles & responsibilities</h2><p>Public-sector analytics, environmental research, and software engineering.</p></div>
         <div class="career-entries">{{ range $career.experience }}{{ partial "career-entry.html" (dict "entry" . "compact" false) }}{{ end }}</div>

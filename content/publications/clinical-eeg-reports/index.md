@@ -16,14 +16,10 @@ publication:
 featured: false
 research_topic: other
 summary: >-
-  Clinical report generation can lose measurement precision when signals are
-  compressed. This hybrid architecture extracts measurements with signal
-  processing before compression, then separates those fixed values from prose
-  generation through a crossmodal bridge and constrained decoding. Multirate
-  sampling balances long-range context with local signal detail while frozen
-  measurement slots preserve extracted values. Evaluations on TUH and CHB-MIT
-  examine seizure detection and report fidelity, focusing on the relationship
-  between compressed representations and measurement accuracy.
+  A short EEG representation can lose a measurement that belongs in the
+  clinical report. We extract measurements before compressing the signal and
+  keep those values fixed while the model writes the text. We evaluate seizure
+  detection and report fidelity on TUH and CHB-MIT.
 hugoblox:
   ids:
     doi: '10.1145/3789537.3789570'

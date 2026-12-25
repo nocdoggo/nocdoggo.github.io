@@ -15,16 +15,14 @@ publication:
   name: '2024 7th International Conference on Universal Village (UV), IEEE'
   short_name: 'IEEE Universal Village 2024'
 featured: true
-feature_order: 6
+feature_order: 8
 research_topic: learning
 summary: >-
-  Hallucination is not one failure with one fix. This survey connects four kinds
-  of observable errors and emergent behaviors to three underlying sources:
-  data artifacts, training biases, and inference failures. It proposes seven
-  mechanism-aware frameworks spanning diagnosis, intervention, adaptive
-  generation, benchmarking, verification, and human–AI collaboration, reframing
-  the challenge as balancing factual reliability with creative capability
-  rather than simply suppressing every unexpected output.
+  An error in a generated answer can originate in the data, training or
+  inference. We trace four kinds of observed behavior to these sources and
+  propose seven ways to diagnose and address them. One question runs through
+  the survey: when should a system verify a claim, and when is invention part
+  of the task?
 hugoblox:
   ids:
     doi: 10.1109/uv63228.2024.11189226
@@ -42,6 +40,6 @@ links:
 
 Published in *2024 7th International Conference on Universal Village (UV)*, IEEE, pages 1–36.
 
-The publication date, October 19, 2024, follows the publisher-supplied Crossref metadata; it is not the later date on which the DOI record was registered.
+The publication date, October 19, 2024, comes from the publisher’s Crossref metadata. The DOI was registered later.
 
 [Read the paper's publisher record](https://doi.org/10.1109/uv63228.2024.11189226) or [inspect the bibliographic metadata](https://api.crossref.org/works/10.1109/UV63228.2024.11189226).

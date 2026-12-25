@@ -10,14 +10,10 @@ publication:
 featured: false
 research_topic: other
 summary: >-
-  Lake-effect precipitation demands forecasts that connect short warning
-  windows with planning over the next three days. This thesis develops a
-  Lake Michigan data pipeline combining two-dimensional satellite imagery
-  and one-dimensional meteorological observations despite mismatched
-  sampling frequencies and availability. CNN and LSTM models emphasize
-  training and computational practicality. Held-out evaluation examines
-  forecasting for severe weather and urban preparedness, grounding the
-  modeling choices in the constraints of the available observations.
+  My thesis examines how to forecast lake-effect precipitation over Lake
+  Michigan when satellite images and weather observations arrive at different
+  intervals. I built a pipeline to align the two sources and evaluated CNN and
+  LSTM forecasts on held-out data.
 hugoblox:
   ids:
     doi: '10.17760/d20618648'

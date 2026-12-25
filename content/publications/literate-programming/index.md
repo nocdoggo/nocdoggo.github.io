@@ -18,14 +18,10 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  Code generation in large projects depends on relationships that isolated
-  snippets cannot explain. Interoperable Literate Programming couples
-  natural-language logic and intent with program structure to connect
-  documentation and project context. Concise literate-programming prompts
-  carry that context into language-model generation, with Scheme and Python
-  generation evaluated using RepoBench. The work explores how explicit
-  explanations of code and its interdependencies can support project-scale
-  generation rather than relying on local code alone.
+  A function can depend on code several files away. Interoperable Literate
+  Programming pairs program structure with short explanations of intent and
+  dependencies. We use RepoBench to study how including that context in a
+  prompt affects Scheme and Python generation.
 hugoblox:
   ids:
     arxiv: '2502.17441'

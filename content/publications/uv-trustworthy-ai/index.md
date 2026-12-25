@@ -27,14 +27,10 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  Hallucination symptoms alone do not explain which intervention a deployment
-  needs. This survey connects factual, faithfulness, logical, and multimodal
-  failures to causes in data, training, and inference, organizing detection
-  and mitigation by mechanism and deployment tradeoffs. Its proposed
-  Universal Village framework links sensing, communication, decision, action,
-  and evaluation in a feedback loop. Domain-specific error tolerances guide
-  how that loop should operate, connecting technical diagnosis with the
-  requirements of the setting where AI is used.
+  A factual mistake and a contradiction of the supplied evidence call for
+  different checks. We survey how errors arise in the data, training and
+  inference. Our Universal Village framework uses feedback from evaluation to
+  adjust checks to the cost of an error in each setting.
 hugoblox:
   ids:
     doi: '10.1109/UV63228.2024.11189137'

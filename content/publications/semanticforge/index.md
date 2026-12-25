@@ -14,16 +14,14 @@ publication:
   name: 'INNO-PRESS: Journal of Emerging Applied AI, 1(7)'
   short_name: 'Journal of Emerging Applied AI, 1(7)'
 featured: true
-feature_order: 5
+feature_order: 7
 research_topic: learning
 summary: >-
-  Code that looks right can still violate the rest of a repository. SemanticForge
-  makes repository-wide semantics explicit by reconciling static and runtime
-  knowledge graphs, translating natural-language requests into graph queries,
-  and checking constraints during generation with an SMT-integrated beam search.
-  Incremental graph maintenance keeps that context current as code changes,
-  targeting both broken program logic and mismatched types, signatures, or
-  architectural assumptions.
+  A generated function may pass a local check but call a method whose
+  signature changed elsewhere. SemanticForge combines static analysis and
+  runtime observations in a graph of the repository. It translates requests
+  into graph queries and checks candidate code against constraints during
+  generation.
 hugoblox:
   ids:
     doi: 10.65563/jeaai.v1i7.65

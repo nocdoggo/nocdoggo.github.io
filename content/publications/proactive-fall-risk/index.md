@@ -12,14 +12,10 @@ publication:
 featured: false
 research_topic: other
 summary: >-
-  Detecting a fall after it happens leaves little room for prevention. This
-  framework combines wearable inertial sensors, millimeter-wave radar, and
-  pressure sensors with temporal deep learning, self-supervised pretraining,
-  and personal adaptation. It converts gait instability, postural
-  transitions, and near-fall signals into risk scores across forecast
-  horizons. Attention-based interpretations highlight potential precursors,
-  making the model's warning signals more inspectable for individualized
-  monitoring rather than limiting analysis to completed falls.
+  Can changes in a person’s gait give an early warning of a fall? We combine
+  wearable motion sensors, radar and pressure measurements to estimate risk
+  over several time horizons. The model adapts to the individual and
+  highlights transitions and near falls that informed its estimate.
 hugoblox:
   ids:
     doi: '10.65563/jeaai.v1i6.66'
@@ -37,6 +33,6 @@ links:
 
 Published in *INNO-PRESS: Journal of Emerging Applied AI*, volume 1, issue 6.
 
-The publisher record is dated September 30, 2025; this is publication metadata, not an acceptance date.
+The publisher dates the article to September 30, 2025.
 
 [Read the published paper](https://doi.org/10.65563/jeaai.v1i6.66) or [view the publisher record](https://www.inno-press.com/index.php/JAAI/article/view/66).

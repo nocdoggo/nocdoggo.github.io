@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="mx-auto flex max-w-screen-xl">
+  {{ partial "components/sidebar.html" (dict "context" . "no_sidebar" true) }}
+  {{ partial "components/toc.html" . }}
+  <article class="w-full break-words flex min-h-[calc(100vh-var(--navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+    <main class="w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>{{ .Title }}</h1>
+      <div class="mt-4 mb-16">
+        <p class="text-gray-500 dark:text-gray-300 text-sm">
+          {{ if .Params.publication.preprint_date }}Preprint {{ end }}{{ .Date.Format "2006" }} ·
+          {{ partial "page_metadata_authors.html" . }} · {{ .ReadingTime }} {{ i18n "minute_read" }}
+        </p>
+        <div class="mt-3">{{ partial "page_links_div.html" . }}</div>
+      </div>
+      {{ $pub := partial "functions/resolve_publication.html" . }}
+      <dl class="max-w-prose grid grid-cols-1 md:grid-cols-[200px_auto] gap-4 my-6">
+        {{ $type := index .Params.publication_types 0 }}
+        {{ range first 1 (.GetTerms "publication_types") }}
+          <dt class="font-bold text-2xl">{{ i18n "publication_type" }}</dt>
+          <dd><a href="{{ .RelPermalink }}">{{ i18n (printf "pub_%s" (replace $type "-" "_")) | default (title $type) }}</a></dd>
+        {{ end }}
+        <dt class="font-bold text-2xl">{{ i18n "publication" }}</dt>
+        <dd>{{ $pub.display | markdownify }}{{ with $pub.publisher }}. {{ . | markdownify }}{{ end }}</dd>
+      </dl>
+      <div class="prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
+        <span data-pagefind-filter="type" hidden>{{ .Section }}</span>
+        {{ .Content }}
+      </div>
+      {{ partial "components/last-edited.html" . }}
+      <div class="container mx-auto prose prose-slate lg:prose-xl dark:prose-invert mt-5">
+        {{ .Scratch.Set "invert_pager" true }}
+        {{ partial "page_footer" . }}
+      </div>
+    </main>
+  </article>
+</div>
+{{ end }}

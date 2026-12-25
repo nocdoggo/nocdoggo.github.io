@@ -12,14 +12,10 @@ publication:
 featured: false
 research_topic: other
 summary: >-
-  Lake-effect precipitation leaves weather services little time to warn nearby
-  communities. This pipeline combines 72 hours of observations with visible,
-  near-infrared, and infrared satellite imagery, using a GAN to synthesize
-  nighttime imagery and ConvLSTM–transformer integration to connect their
-  features. Evaluations use Lake Michigan data from 2006–2017 at forecast
-  horizons extending toward 72 hours. The work centers practical forecasting
-  for resource-limited weather services rather than treating computation as
-  an unlimited resource.
+  Visible satellite images disappear at night, but lake-effect precipitation
+  continues. We use a generative model to fill those gaps and combine the
+  imagery with 72 hours of weather observations. We evaluate forecasts up to
+  three days ahead using Lake Michigan data from 2006 to 2017.
 hugoblox:
   ids:
     doi: '10.1109/UV63228.2024.11189165'

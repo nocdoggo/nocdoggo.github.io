@@ -10,7 +10,7 @@
       <div class="career-bio">{{ index (split $profile.bio "\n\n") 0 | markdownify }}</div>
       <p class="career-publishing-name">I publish as <strong>Wuyang Zhang</strong>.</p>
     {{ else }}
-      <p>Before my current doctoral research, I worked on scientific-computing tools, geospatial analysis, and public-sector data platforms. These projects connected messy source data to questions people needed to answer.</p>
+      <p>Before starting my PhD, I built tools to study broadband access, plan early childhood services and model soil nitrogen in Illinois. Here’s how the data shaped each project.</p>
     {{ end }}
     <div class="career-contact">{{ range $profile.links }}<a href="{{ .url }}">{{ .label }}{{ if hasPrefix .url "mailto:" }} · {{ strings.TrimPrefix "mailto:" .url }}{{ end }}</a>{{ end }}</div>
     <div class="career-actions" data-pagefind-ignore>
@@ -49,15 +49,15 @@
         <div class="service-groups"><div><h3>Journals</h3><ul>{{ range $career.service.journals }}<li>{{ . }}</li>{{ end }}</ul></div><div><h3>Conferences</h3><ul>{{ range $career.service.conferences }}<li>{{ . }}</li>{{ end }}</ul></div></div>
       </section>
       <section class="career-section" id="skills" aria-labelledby="skills-heading">
-        <div class="career-section-heading"><p class="eyebrow">05 / Technical background</p><h2 id="skills-heading">Tools of the work</h2></div>
+        <div class="career-section-heading"><p class="eyebrow">05 / Technical background</p><h2 id="skills-heading">Tools and languages</h2></div>
         <dl class="skill-groups">{{ range $career.skills }}<div><dt>{{ .name }}</dt><dd>{{ delimit .items ", " }}</dd></div>{{ end }}</dl>
       </section>
       <section class="career-section career-publications" id="publications" aria-labelledby="publications-heading">
         <div class="career-section-heading"><p class="eyebrow">06 / Research</p><h2 id="publications-heading">Publications</h2></div>
         <div>
-          <p>I publish as <strong>Wuyang Zhang</strong>. The publication archive brings together {{ len (where site.RegularPages "Section" "publications") }} works, with summaries, paper links, and topic filters.</p>
+          <p>My <a href="/publications/">publication list</a> includes {{ len (where site.RegularPages "Section" "publications") }} works. ICLR 2027 accepted the first two papers below.</p>
           <ul class="career-highlights">
-            {{ range slice "swarm-shepherd" "decompose-distillation" }}
+            {{ range slice "ngram-context-control" "acumen" "swarm-shepherd" "decompose-distillation" }}
               {{ with site.GetPage (printf "/publications/%s" .) }}<li><strong>{{ .Params.publication.short_name }}</strong> · <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
             {{ end }}
           </ul>
@@ -69,7 +69,7 @@
         <div class="career-section-heading"><p class="eyebrow">Background</p><h2 id="roles-heading">Roles & responsibilities</h2><p>Public-sector analytics, environmental research, and software engineering.</p></div>
         <div class="career-entries">{{ range $career.experience }}{{ partial "career-entry.html" (dict "entry" . "compact" false) }}{{ end }}</div>
       </section>
-      <div class="case-study-intro"><p class="eyebrow">A closer look</p><h2>Three case studies,<br>from problem to practice.</h2></div>
+      <div class="case-study-intro"><p class="eyebrow">A closer look</p><h2>Three projects<br>in Illinois.</h2></div>
       {{ range $i, $case := $career.case_studies }}
         {{ $role := index (where $career.experience "id" $case.role_id) 0 }}
         <article class="case-study" id="{{ $case.id }}" aria-labelledby="{{ $case.id }}-heading">

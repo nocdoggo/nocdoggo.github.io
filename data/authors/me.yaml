@@ -8,14 +8,12 @@ name:
 role: PhD student · ML systems & security
 bio: |
   I’m a PhD student in computer science at the University of Massachusetts,
-  advised by Shichao Pei. I work on efficient language-model systems and the
-  security of tool-using agents: how to make models less expensive to run
-  and more trustworthy in practice.
+  advised by [Prof. Shichao Pei](https://scpei.github.io/).
+  I study how to run language models more efficiently
+  and how to protect private data when AI agents use tools.
 
-  Before my current research, I built scientific-computing tools, geospatial
-  applications, and public-sector data platforms. That experience shapes the
-  questions I ask about ML systems—what they cost, how people use them, and
-  where they fail.
+  Before my PhD, I built software to track soil nitrogen in Illinois cornfields,
+  map gaps in broadband access and help education agencies work with district data.
 
 affiliations:
   - name: University of Massachusetts

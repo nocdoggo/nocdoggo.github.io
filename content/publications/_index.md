@@ -1,6 +1,6 @@
 ---
 title: Publications
-summary: 'Publications by Wuyang Zhang (Noctis Zhang), with research summaries and paper links across ML systems, agent security, learning and generation, and other fields.'
+summary: 'Papers by Wuyang Zhang (Noctis Zhang), including two ICLR 2027 papers on N-gram Transformers and adaptive cognitive assessment.'
 type: landing
 sidebar:
   hidden: true

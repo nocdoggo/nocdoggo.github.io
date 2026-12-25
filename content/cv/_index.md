@@ -1,6 +1,6 @@
 ---
 title: Curriculum vitae
-summary: 'Noctis Zhang’s education, engineering experience, teaching, peer review, and technical background.'
+summary: 'Noctis Zhang’s academic CV, including papers accepted at ICLR 2027, education, engineering experience, teaching and peer review.'
 type: landing
 outputs: [HTML]
 sections:

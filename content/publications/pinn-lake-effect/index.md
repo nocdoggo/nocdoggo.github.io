@@ -15,15 +15,11 @@ publication:
 featured: false
 research_topic: other
 summary: >-
-  Nighttime gaps in visible satellite imagery complicate forecasts of
-  lake-effect precipitation. This pipeline uses PatchGAN to synthesize
-  missing visible and near-infrared observations from continuous infrared
-  data, then feeds completed sequences into a physics-informed MetNet-3
-  architecture. Atmospheric conservation constraints and adaptive-resolution
-  station data connect learned patterns with physical structure and local
-  observations. Evaluation on eleven years of Great Lakes data spans
-  24–72-hour horizons, examining the combined role of imagery completion
-  and physically informed forecasting.
+  We use infrared data to reconstruct the visible and near-infrared imagery
+  missing at night. A physics-informed version of MetNet-3 combines those
+  sequences with station data and atmospheric conservation constraints. We
+  evaluate forecasts one to three days ahead on eleven years of Great Lakes
+  data.
 hugoblox:
   ids:
     doi: '10.65563/jeaai.v1i3.26'
@@ -41,6 +37,6 @@ links:
 
 Published in *INNO-PRESS: Journal of Emerging Applied AI*, volume 1, issue 3.
 
-The publisher record is dated June 30, 2025; this is publication metadata, not an acceptance date.
+The publisher dates the article to June 30, 2025.
 
 [Read the published paper](https://doi.org/10.65563/jeaai.v1i3.26) or [view the publisher record](https://inno-press.com/index.php/JAAI/article/view/26).

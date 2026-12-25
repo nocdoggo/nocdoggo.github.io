@@ -11,14 +11,10 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  Image captions need contextual detail, not just lists of objects that a
-  detector recognizes. This work combines grid- and region-based
-  image-captioning transformers with ResNet visual representations and
-  BART-based language refinement to enrich descriptions. The approach
-  considers computational demands alongside the relationship between visual
-  features and generated language. By applying these existing components
-  together, it explores a route beyond detector-heavy captioning toward
-  descriptions that carry more of an image's context.
+  A list of objects rarely tells you what is happening in a photograph. We
+  combine features from image regions and a regular grid with ResNet
+  representations, then use BART to refine the caption. We examine how much
+  visual context the description retains and what it costs to compute.
 hugoblox:
   ids:
     doi: '10.1109/UV56588.2022.10185494'

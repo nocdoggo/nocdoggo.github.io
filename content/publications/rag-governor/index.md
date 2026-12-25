@@ -15,15 +15,10 @@ publication:
 featured: false
 research_topic: systems
 summary: >-
-  Retrieval-augmented generation must manage stale evidence and retrieval cost
-  alongside hallucination risk. RAG-Governor treats governance as continuous
-  monitoring, combining entity extraction and entropy-based uncertainty
-  validation with source-trust cross-verification. Hierarchical memory joins
-  knowledge graphs and semantic caching to coordinate evidence reuse and
-  retrieval under latency objectives. Evaluations on four factual and
-  temporal question-answering benchmarks examine how these components
-  balance answer trustworthiness, freshness, and cost rather than
-  optimizing retrieval in isolation.
+  When does a cached answer need fresh evidence? RAG-Governor checks entities,
+  uncertainty and source agreement before deciding what to retrieve or reuse.
+  We evaluate answer reliability, freshness and retrieval cost on four
+  question answering benchmarks.
 hugoblox:
   ids:
     doi: '10.1145/3808707.3808839'

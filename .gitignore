@@ -28,6 +28,7 @@ hugo_stats.json
 # Dependencies
 node_modules/
 .qoder/
+/op-tools/
 
 # ============================================================================
 # Environment & Configuration

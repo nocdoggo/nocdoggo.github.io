@@ -14,14 +14,10 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  Fluent language generation does not ensure consistent reasoning over entities
-  and relations. This method encodes knowledge graphs with a graph neural
-  network and uses gated fusion to balance structural information against
-  contextual language features. Task and structural-alignment losses jointly
-  encourage consistency between the two representations. Experiments span
-  entity recognition, question answering, and generation, with graph-coverage
-  and perturbation analyses probing how the availability and reliability of
-  structured knowledge affect fine-tuning.
+  How much should a language model rely on a knowledge graph when some
+  relationships are missing? We train a gate to mix graph features with the
+  surrounding text. We vary graph coverage and perturb the graph to test
+  entity recognition, question answering and generation.
 hugoblox:
   ids:
     doi: '10.1109/IoTAIMA66468.2025.11212725'
@@ -36,6 +32,6 @@ hugoblox:
 
 Published in *2025 6th International Conference on Internet of Things, Artificial Intelligence and Mechanical Automation (IoTAIMA)*, pp. 485–489.
 
-The proceedings record is dated August 22, 2025; this is publisher metadata, not an acceptance date. The arXiv preprint was first submitted on August 20, 2025.
+The publisher dates the proceedings to August 22, 2025. The arXiv preprint was first submitted on August 20, 2025.
 
 [Read the published paper](https://doi.org/10.1109/IoTAIMA66468.2025.11212725) or [read the arXiv preprint](https://arxiv.org/abs/2508.14427).

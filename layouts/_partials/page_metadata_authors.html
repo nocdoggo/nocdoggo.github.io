@@ -12,16 +12,16 @@
     {{- $profile := partial "functions/get_author_profile" (dict "slug" $slug "title" $raw) -}}
     {{- $termPage := site.GetPage (printf "/authors/%s" $slug) -}}
     {{- $display := $profile.title | default $raw -}}
-    {{- $highlight_name := false -}}
-
     {{- if gt $index 0 }}, {{ end -}}
-    <span {{ if $highlight_name }}class="font-bold"{{end}}>
-      {{- if and $termPage $termPage.RelPermalink -}}
-        <a href="{{ $termPage.RelPermalink }}">{{ $display }}</a>
-      {{- else -}}
-        {{ $display }}
-      {{- end -}}
-    </span>
+    {{- if eq $raw "Shichao Pei" -}}
+      <a href="https://scpei.github.io/" class="underline">Prof. Shichao Pei</a>
+    {{- else if eq $raw "Wuyang Zhang" -}}
+      <strong>{{ $display }}</strong>
+    {{- else if and $termPage $termPage.RelPermalink -}}
+      <a href="{{ $termPage.RelPermalink }}">{{ $display }}</a>
+    {{- else -}}
+      {{- $display -}}
+    {{- end -}}
     {{- if isset $.Params "author_notes" -}}
       {{- with (index $.Params.author_notes $index) -}}
         <span class="relative inline-block ml-1" x-data="{ tooltip: false }">

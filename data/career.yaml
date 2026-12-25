@@ -3,12 +3,12 @@ education:
     degree: PhD student in Computer Science
     institution: University of Massachusetts
     period: September 2025–present
-    summary: Research interests include machine learning systems, agentic AI security, large language models, and multimodal machine learning.
+    summary: I study the cost of running language models, security for AI agents and learning from multiple types of data.
   - id: umass-ece
     degree: Doctoral studies in Electrical and Computer Engineering
     institution: University of Massachusetts Amherst
     period: September 2023–August 2025
-    summary: Prior doctoral study in electrical and computer engineering.
+    summary: Studied electrical and computer engineering before moving to computer science.
   - id: northeastern-ms
     degree: MS in Computer Systems Engineering
     institution: Northeastern University
@@ -31,7 +31,7 @@ experience:
     period: August 2021–August 2022
     summary: Built education data tools for the Illinois Regional Snapshot and Illinois Longitudinal Data System.
     highlights:
-      - Built and deployed a Python/ArcGIS web platform for district data access and developed demographic analyses with Python and R.
+      - Built a district reporting platform with Python and ArcGIS. Used Python and R to identify gaps in early childhood services.
       - Led a cross-functional team working on Early Intervention Program expansion.
       - Developed an IBM Cloud Pak data warehouse and automated ETL pipeline integrating state-agency datasets for early childhood education reporting.
     case_study: education-data
@@ -41,7 +41,7 @@ experience:
     period: April 2020–August 2021
     summary: Worked on the Illinois Broadband Availability Study and Illinois Risk & Reach 2020 Report.
     highlights:
-      - Analyzed broadband availability data and built interactive ArcGIS visualizations of connectivity patterns.
+      - Mapped broadband coverage in ArcGIS to identify gaps in access.
       - Developed data validation and database structures for geospatial analysis of agency and survey datasets.
       - Automated ArcGIS risk maps covering family stability, health, and early care and education.
     case_study: geospatial-analysis
@@ -52,7 +52,7 @@ experience:
     summary: Researched lake-effect snow cloud detection and classification alongside researchers from multiple universities and NASA scientists, including on-site work at a NASA facility in Merritt Island, Florida.
     highlights:
       - Built cloud-processing infrastructure for GOES satellite imagery.
-      - Developed an unsupervised machine-learning classifier for snow cloud detection and a custom bootloader to support lidar data availability.
+      - Developed a classifier that groups snow clouds without labeled examples and a custom bootloader for lidar equipment.
       - Developed multi-spectral analysis of cloud motion and thickness using visible, near-infrared, and infrared satellite imagery.
   - id: isws
     role: Academic Researcher
@@ -168,38 +168,38 @@ case_studies:
     role_id: isbe
     title: Education data access and reporting
     teaser: >-
-      Built education data tools that brought district information, demographic analysis, and state-agency reporting into platforms supporting early childhood program planning and research in Illinois.
+      I built reporting tools for Illinois school districts and combined records from several agencies to study gaps in early childhood services.
     problem: >-
-      Education planning in Illinois draws on district information, demographic patterns, and datasets held by different state agencies. The Illinois Regional Snapshot and Illinois Longitudinal Data System addressed access to these sources for early childhood program analysis, research, and grant applications.
+      To plan early childhood services, analysts needed to compare district data with demographic records held by several state agencies.
     contribution: >-
-      As project manager, I built and deployed data tools for both projects and developed demographic analyses in Python and R. I also led a cross-functional team working on Early Intervention Program expansion, alongside my work on data integration and reporting.
+      I managed the Illinois Regional Snapshot and Illinois Longitudinal Data System projects. I built the reporting tools, analyzed demographic data in Python and R, and led a team working on the expansion of the Early Intervention Program.
     approach: >-
-      The Regional Snapshot used a Python and ArcGIS web platform for district data access. For the longitudinal system, I developed a data warehouse on IBM Cloud Pak and an automated ETL pipeline integrating state-agency datasets for early childhood education reporting.
+      The Regional Snapshot used Python and ArcGIS to display district data. For the longitudinal system, I built an IBM Cloud Pak warehouse and automated the extraction, transformation and loading of agency records.
     outcome: >-
-      The work provided district data access, demographic analysis of service gaps, and integrated early childhood education reporting. These capabilities supported early childhood resource planning while making agency datasets available in a unified analytics platform for research and grant applications.
+      Analysts could compare districts, identify gaps in early childhood services and use the combined records for research and grant applications.
   - id: geospatial-analysis
     role_id: iecam
     title: Geospatial analysis of access and community needs
     teaser: >-
-      Developed data validation and ArcGIS mapping tools to examine broadband access, family stability, health, and early childhood education indicators across Illinois communities.
+      I mapped broadband availability and built tools for the Illinois Risk & Reach report to show how community needs vary by location.
     problem: >-
-      The Illinois Broadband Availability Study examined gaps in connectivity, while the Illinois Risk & Reach report brought together indicators of family stability, health, and early care and education. Both involved geographically organized data, with the report drawing on multiple agency and survey sources.
+      The Illinois Broadband Availability Study examined gaps in connectivity. The Illinois Risk & Reach report tracked family stability, health and early childhood services. Both projects needed maps that let readers compare communities.
     contribution: >-
-      As a data analyst and backend engineer, I analyzed broadband availability data and built interactive ArcGIS visualizations. For the Risk & Reach report, I developed data validation and database structures and automated the generation of maps across Illinois administrative areas.
+      I analyzed broadband records, built interactive maps and automated map production for the Risk & Reach report.
     approach: >-
-      ArcGIS supported interactive views of broadband connectivity and automated risk-map generation for the report. I combined data validation across agency and survey sources with database work for geospatial queries, covering counties, municipalities, townships, and school districts in Illinois.
+      I checked records from agencies and surveys, designed tables for geographic queries and used ArcGIS to draw maps at the county, municipality, township and school district levels.
     outcome: >-
-      The projects produced interactive views of connectivity and repeatable generation of community risk maps. The resulting tools supported examination of broadband gaps and social indicators at different geographic levels, bringing validated data into the report's mapping and analysis work.
+      Readers could explore gaps in broadband access. The reporting team could regenerate maps for each geographic area as the underlying data changed.
   - id: ntrack
     role_id: isws
     title: 'N-Track: soil nitrogen tracking for Illinois cornfields'
     teaser: >-
-      Implemented a web-based nitrogen tracking tool that connected crop simulations with soil and weather data, supporting exploration of fertilizer management in Illinois cornfields.
+      I built N-Track so Illinois farmers could compare soil nitrogen estimates under different planting and fertilizer schedules.
     problem: >-
-      Tracking soil nitrogen in Illinois cornfields involves soil and weather conditions alongside planting dates and fertilizer applications. N-Track addressed this work by connecting crop simulations with location-specific environmental data, making nitrogen modeling available through a web-based tool for farmers.
+      The same fertilizer application can produce different results depending on the soil, weather and planting date. A useful simulation needs local data for each field.
     contribution: >-
-      As an academic researcher at the Illinois State Water Survey, I implemented the N-Track Online Tool's full-stack software and modular simulation code. My contribution covered geospatial data processing, configurable simulation parameters, and an automated queue for handling concurrent user requests.
+      At the Illinois State Water Survey, I wrote the web interface and simulation software. I processed geographic data and built a queue so several people could submit simulations at once.
     approach: >-
-      The tool integrated DSSAT simulations with gSSURGO soil data and NOAA weather data, using MATLAB, R, and PHP. A first-in, first-out queue organized concurrent requests, while the modular code supported changes to planting dates, fertilizer applications, and soil conditions.
+      I connected DSSAT crop simulations to gSSURGO soil records and NOAA weather data using MATLAB, R and PHP. The queue processed requests in arrival order.
     outcome: >-
-      N-Track made soil nitrogen tracking accessible through a web interface and supported simulations reflecting different field conditions and management choices. The platform offered Illinois farmers a way to examine nitrogen concentration estimates when considering fertilizer application, with soil and weather data informing the simulations.
+      Farmers could change the planting date, soil conditions or fertilizer application in a browser and compare the resulting nitrogen estimates.

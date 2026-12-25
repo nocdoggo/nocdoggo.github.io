@@ -15,13 +15,10 @@ publication:
 featured: false
 research_topic: systems
 summary: >-
-  Fixed resource assignments struggle when microservice workloads change. This
-  work uses reinforcement learning to adapt compute, memory, and storage
-  allocations through interaction with the operating environment. Its
-  evaluation examines response time, throughput, utilization, and cost across
-  changing loads and resource conditions. The contribution is an allocation
-  strategy that balances competing operational objectives instead of assuming
-  one static assignment can serve every workload.
+  A burst of requests can leave one microservice short of memory while another
+  holds idle resources. We train a reinforcement learning agent to adjust
+  compute, memory and storage as demand changes. We track the effects on
+  response time, throughput, utilization and cost.
 hugoblox:
   ids:
     doi: '10.1109/CISAT66811.2025.11181794'
@@ -36,6 +33,6 @@ hugoblox:
 
 Published in *2025 8th International Conference on Computer Information Science and Application Technology (CISAT)*, pp. 991–995.
 
-The proceedings record is dated July 11, 2025; this is publisher metadata, not an acceptance date. The arXiv preprint was first submitted on July 17, 2025.
+The publisher dates the proceedings to July 11, 2025. The arXiv preprint was first submitted on July 17, 2025.
 
 [Read the published paper](https://doi.org/10.1109/CISAT66811.2025.11181794) or [read the arXiv preprint](https://arxiv.org/abs/2507.12879).

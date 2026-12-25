@@ -9,15 +9,13 @@ publication:
   name: 'Neural Information Processing Systems (NeurIPS 2026), poster'
   short_name: 'NeurIPS 2026'
 featured: true
-feature_order: 1
+feature_order: 3
 research_topic: security
 summary: >-
-  A compromised agent can keep doing useful work while quietly spreading trouble
-  across sessions and collaborators. Swarm Shepherd tackles this blind spot with
-  an inference filter for early warning and backward trace-back to locate where
-  compromise entered. Evaluated across LangGraph, CrewAI, and AutoGen, it shifts
-  defense from judging isolated responses to tracking how risk accumulates
-  throughout an agent ecosystem.
+  A compromised agent can still complete its assigned work. Swarm Shepherd
+  watches for warning signs across sessions and traces interactions back to a
+  possible source. We evaluated it in multi-agent systems built with
+  LangGraph, CrewAI and AutoGen.
 hugoblox:
   ids:
     arxiv: '2611.18693'
@@ -33,8 +31,8 @@ links:
 
 ## Publication
 
-**Wuyang Zhang and Shichao Pei.** Listed as a **NeurIPS 2026 poster** in the official conference program.
+**Wuyang Zhang and [Prof. Shichao Pei](https://scpei.github.io/).** Listed as a **NeurIPS 2026 poster** in the official conference program.
 
-The date of this record is the preprint's first submission, November 4, 2026—not a separate proceedings-publication date. No public implementation repository is linked because one has not been verified.
+We first posted the preprint on November 4, 2026.
 
 [Read the paper](https://arxiv.org/abs/2611.18693) · [Conference entry](https://neurips.cc/virtual/2026/poster/153934)

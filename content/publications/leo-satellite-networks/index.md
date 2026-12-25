@@ -12,14 +12,10 @@ publication:
 featured: false
 research_topic: other
 summary: >-
-  Moving satellites and frequent handoffs force routing decisions to chase
-  changing connectivity. This software-defined networking controller uses
-  predictable satellite trajectories to calculate paths ahead of time
-  through three-phase traffic engineering. Simulations compare the approach
-  with reactive routing, examining residual bandwidth and proximity to
-  optimal assignments. The design aims to shorten control-loop delays
-  without sacrificing routing quality by planning for topology changes
-  instead of waiting to react to them.
+  Satellite orbits give a routing controller advance notice of changes in
+  connectivity. We use those trajectories to plan paths before a handoff. In
+  simulation we compare the remaining bandwidth and the quality of the
+  assignments with a controller that reacts after the network changes.
 hugoblox:
   ids:
     doi: '10.1109/ICCCN65249.2025.11133958'

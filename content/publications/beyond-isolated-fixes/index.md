@@ -21,15 +21,11 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  Isolated hallucination fixes leave gaps between stages of a language model's
-  workflow. This survey organizes mitigation along three dimensions:
-  mechanisms, lifecycle phases, and integration across phases. Its proposed
-  framework uses detection to guide adaptive combinations of prompting,
-  knowledge enhancement, and system design before, during, and after
-  generation. The resulting taxonomy helps researchers and practitioners
-  connect complementary interventions into coherent workflows, treating
-  hallucination management as a coordinated process rather than a collection
-  of disconnected patches.
+  When a model invents a fact, should the system retrieve more evidence,
+  change the prompt or check the answer? We survey how these choices depend on
+  the source of the error and when it appears. We propose using detection
+  results to decide which interventions to combine across stages of
+  generation.
 hugoblox:
   ids:
     doi: '10.1109/UV63228.2024.11189154'

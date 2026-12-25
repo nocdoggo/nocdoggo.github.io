@@ -9,16 +9,13 @@ publication:
   name: 'Neural Information Processing Systems (NeurIPS 2026), poster'
   short_name: 'NeurIPS 2026'
 featured: true
-feature_order: 4
+feature_order: 6
 research_topic: learning
 summary: >-
-  Faster diffusion guidance should not mean giving up control. CtrlFlow uses two
-  lightweight adapters on a shared frozen backbone to predict the base flow and
-  guidance direction in a single forward pass, keeping guidance strength
-  adjustable at inference time. A multi-scale distillation objective and
-  scale-aware sampling corrections address the errors that strong guidance can
-  amplify, preserving a useful control interface instead of collapsing it into
-  one opaque prediction.
+  CtrlFlow lets you adjust the strength of diffusion guidance after training.
+  Two small adapters on the same frozen model predict the base flow and the
+  guidance direction in a single pass. We correct for prediction errors that
+  grow as the user turns up guidance.
 hugoblox:
   ids:
     arxiv: '2611.05755'
@@ -36,6 +33,6 @@ links:
 
 **Wuyang Zhang and Xiaolin Xu.** Listed as a NeurIPS 2026 poster in the official conference program.
 
-The date of this record is the preprint's first submission, November 3, 2026. No separate proceedings publication date is asserted here.
+We first posted the preprint on November 3, 2026.
 
 [Read the arXiv preprint](https://arxiv.org/abs/2611.05755) or [view the official conference entry](https://neurips.cc/virtual/2026/poster/152875).

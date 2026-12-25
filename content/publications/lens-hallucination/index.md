@@ -29,13 +29,10 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  A single correctness score cannot explain where a generative system loses its
-  grip on evidence. LENS surveys more than a hundred evaluation methods and
-  connects hierarchical query decomposition, tool-augmented execution,
-  multidimensional scoring, and trace analysis. It examines when to seek external
-  evidence, how evolving organizational knowledge can supply benchmarks, and
-  where individual reasoning steps fail. The result is an auditable connection
-  between model comparisons and actionable failure diagnosis.
+  Two models can receive the same score and fail at different steps. LENS
+  reviews more than a hundred evaluation methods and shows how to break a
+  query into smaller questions, trace tool calls and check intermediate
+  answers against evidence that may change over time.
 hugoblox:
   ids:
     doi: '10.1109/UV63228.2024.11189150'

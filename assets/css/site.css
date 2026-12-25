@@ -324,11 +324,13 @@ html.dark .editorial-button:not(.button-outline):hover { background: #f2c9a8; bo
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media print {
+  body.page-wrapper, .page-body { display: block; }
   .reader-tools, .reading-progress, .paper-filters, .page-header { display: none; }
   .paper-grid { display: block; }
-  .paper-card { break-inside: avoid; }
+  .paper-card, .career-publications { break-inside: avoid; }
   body:has(.career-page) { background: #fff; color: #000; }
-  body:has(.career-page) .page-footer, .career-nav, .career-actions, .career-print-hint { display: none; }
+  .career-nav, .career-actions, .career-print-hint { display: none; }
+  body:has(.career-page) .page-footer { display: none; }
   .career-page { --paper: #fff; --panel: #fff; --card: #fff; --ink: #000; --muted: #222; --accent: #000; --rule: #bbb; font-size: 10pt; line-height: 1.45; }
   .career-page .editorial-wrap { width: 100%; }
   .career-page .library-header { padding-block: 0 16pt; }
@@ -340,7 +342,7 @@ html.dark .editorial-button:not(.button-outline):hover { background: #f2c9a8; bo
   .career-contact a:not([href^="mailto:"])::after { content: " (" attr(href) ")"; }
   .career-content { padding-bottom: 0; }
   .career-section { display: block; padding-block: 16pt; }
-  .career-section-heading { margin-bottom: 12pt; }
+  .career-section-heading { margin-bottom: 12pt; break-inside: avoid; break-after: avoid; }
   .career-section-heading h2 { font-size: 18pt; }
   .career-section-heading > p:not(.eyebrow) { margin-top: 5pt; font-size: 9pt; }
   .career-entry { display: grid; grid-template-columns: 100pt minmax(0, 1fr); gap: 12pt; padding-block: 10pt; break-inside: avoid; }

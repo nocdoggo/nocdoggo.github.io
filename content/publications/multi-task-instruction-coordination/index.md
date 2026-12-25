@@ -15,15 +15,10 @@ publication:
 featured: false
 research_topic: learning
 summary: >-
-  Multi-task language models face conflicts in both their representations and
-  their training gradients. This framework combines aligned instruction
-  embeddings, task-similarity regularization, gradient projection, and dynamic
-  weighting to coordinate learning across tasks. A generalization bound
-  connects Rademacher complexity with distribution shift, while
-  Super-NaturalInstructions experiments examine varied instruction formulations,
-  unseen tasks, and heterogeneous task mixtures. The work treats instruction
-  alignment and optimization interference as coupled problems rather than
-  separate tuning choices.
+  An update that helps one task can hurt another. We align instruction
+  embeddings and adjust the direction and weight of conflicting gradients. We
+  derive a generalization bound under distribution shift and test changes in
+  task mix and wording on Super-NaturalInstructions.
 hugoblox:
   ids:
     doi: '10.1109/NNNLP68229.2025.00013'

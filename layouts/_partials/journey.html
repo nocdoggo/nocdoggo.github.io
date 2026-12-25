@@ -2,8 +2,19 @@
 {{ $entries := $career.education | append $career.experience }}
 <section class="journey" id="journey" aria-labelledby="journey-title">
   <div class="journey-header">
-    <div><p class="eyebrow">Education & work</p><h2 id="journey-title">My journey</h2></div>
+    <div>
+      <p class="eyebrow">Education & work</p>
+      <h2 id="journey-title">{{ if .wcPage.IsHome }}From high school to my PhD{{ else }}My journey{{ end }}</h2>
+    </div>
     <div class="journey-controls" hidden>
+      {{ if .wcPage.IsHome }}
+        <button class="journey-playback" type="button" aria-label="Pause timeline" aria-controls="journey-track">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path class="pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+            <path class="play-icon" d="M4 1l10 7-10 7z"/>
+          </svg>
+        </button>
+      {{ end }}
       <button type="button" aria-label="Earlier milestones" aria-controls="journey-track" disabled>←</button>
       <button type="button" aria-label="Later milestones" aria-controls="journey-track">→</button>
     </div>

@@ -263,6 +263,16 @@ a:is([href="https://scpei.github.io/"], [href="https://www.xiaolinxu.com/"], [hr
   .journey-track li, .news-list li, .venue-section li { break-inside: avoid; }
 }
 .experience-preview { padding-block: 76px; border-top: 1px solid var(--rule); }
+.experience-preview .journey-header h2 { text-wrap: balance; }
+.experience-preview .journey-track li:first-child::before { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--accent); }
+.journey-playback { display: grid; place-items: center; }
+.journey-playback:not(.paused) .play-icon, .journey-playback.paused .pause-icon { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .experience-preview .journey-track { scroll-snap-type: none; }
+}
+@media (max-width: 600px) {
+  .experience-preview .journey-header { align-items: flex-start; flex-direction: column; gap: 20px; }
+}
 .career-preview-note { max-width: 80ch; font-size: 13px; color: var(--muted); line-height: 1.9; margin-top: 25px; }
 .career-preview-note a { color: var(--accent); text-decoration: underline; }
 .career-page { font-size: 16px; line-height: 1.75; }

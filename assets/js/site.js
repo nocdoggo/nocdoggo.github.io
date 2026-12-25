@@ -17,7 +17,8 @@ document.querySelectorAll('[data-paper-browser]').forEach(browser => {
 const journey = document.querySelector('.journey-track');
 if (journey) {
   const controls = document.querySelector('.journey-controls');
-  const [previous, next] = controls.querySelectorAll('button');
+  const playback = controls.querySelector('.journey-playback');
+  const [previous, next] = controls.querySelectorAll('button:not(.journey-playback)');
   const syncButtons = () => {
     const limit = journey.scrollWidth - journey.clientWidth;
     controls.hidden = limit <= 1;
@@ -25,8 +26,10 @@ if (journey) {
     next.disabled = journey.scrollLeft >= limit - 1;
   };
   const advance = direction => {
-    const step = journey.children[1].offsetLeft - journey.children[0].offsetLeft;
-    journey.scrollBy({ left: direction * step });
+    const step = journey.firstElementChild.getBoundingClientRect().width;
+    const index = (journey.scrollLeft + direction) / step;
+    const target = direction > 0 ? Math.floor(index) + 1 : Math.ceil(index) - 1;
+    journey.scrollTo({ left: target * step });
   };
   previous.addEventListener('click', () => advance(-1));
   next.addEventListener('click', () => advance(1));
@@ -38,6 +41,77 @@ if (journey) {
   journey.addEventListener('scroll', syncButtons, { passive: true });
   new ResizeObserver(syncButtons).observe(journey);
   syncButtons();
+
+  if (playback) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const endPause = 3000;
+    let playing = true;
+    let inView = false;
+    let hovering = false;
+    let direction = 1;
+    let frame;
+
+    const syncPlayback = () => {
+      cancelAnimationFrame(frame);
+      playback.hidden = reducedMotion.matches;
+      playback.classList.toggle('paused', !playing);
+      playback.setAttribute('aria-label', playing ? 'Pause timeline' : 'Play timeline');
+      if (!playing || reducedMotion.matches || !inView || hovering || document.hidden) return;
+
+      const pixelsPerSecond = Math.min(42, journey.firstElementChild.offsetWidth / 8);
+      let position = journey.scrollLeft;
+      let last = performance.now();
+      if (position <= 0 || position >= journey.scrollWidth - journey.clientWidth) {
+        direction = position <= 0 ? 1 : -1;
+        last += endPause;
+      }
+      const roll = now => {
+        if (now > last) {
+          const limit = journey.scrollWidth - journey.clientWidth;
+          const distance = pixelsPerSecond * Math.min(now - last, 64) / 1000;
+          position = Math.max(0, Math.min(limit, position + direction * distance));
+          journey.scrollTo({ left: position, behavior: 'instant' });
+          last = now;
+          if (position === 0 || position === limit) {
+            direction *= -1;
+            last += endPause;
+          }
+        }
+        frame = requestAnimationFrame(roll);
+      };
+      frame = requestAnimationFrame(roll);
+    };
+
+    const pause = () => {
+      playing = false;
+      syncPlayback();
+    };
+    playback.addEventListener('click', () => {
+      playing = !playing;
+      syncPlayback();
+    });
+    previous.addEventListener('click', pause);
+    next.addEventListener('click', pause);
+    journey.addEventListener('focusin', pause);
+    journey.addEventListener('pointerdown', pause);
+    journey.addEventListener('wheel', event => {
+      if (event.deltaX || event.shiftKey) pause();
+    }, { passive: true });
+    journey.addEventListener('pointerenter', event => {
+      hovering = event.pointerType === 'mouse';
+      syncPlayback();
+    });
+    journey.addEventListener('pointerleave', () => {
+      hovering = false;
+      syncPlayback();
+    });
+    reducedMotion.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.35;
+      syncPlayback();
+    }, { threshold: 0.35 }).observe(journey);
+  }
 }
 
 const readerTools = document.querySelector('.reader-tools');

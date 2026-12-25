@@ -12,15 +12,19 @@ authors:
   - me
 ---
 
-The Transformer introduced in [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762) uses attention in both its encoder and decoder. [GPT](https://openai.com/blog/language-unsupervised/) and [BERT](https://aclanthology.org/N19-1423/) differ in which positions their attention layers can see.
+In the [translation example](/courses/llm-inference/getting-started/transformer-models/#attention-layers), we wanted to say “You like this course” in French. To choose *ce* rather than *cette*, it helps to know that the noun will be *cours*. The clue comes **after** “this” in the English sentence. How can a decoder use it before it has written the noun?
 
-![Queries and keys are multiplied, scaled, optionally masked and normalized with softmax before weighting the values](attention.png)
+## Why keep more than one vector?
 
-*Attention conceptual diagram. [Source](https://www.cs.umb.edu/~doggo/images/attentions/attention.png).*
+An early approach to translation was to read the whole sentence into one fixed-size vector. The decoder could use that vector to start writing, but it had no direct way to revisit “course.” The longer the sentence, the more details had to survive the same handoff.
 
-A Transformer uses attention to let each position draw information from other positions. In a language model, this lets the representation of a word depend on the words around it.
+[Bahdanau, Cho and Bengio](https://arxiv.org/abs/1409.0473) proposed keeping a representation for each source position. At each step, the decoder scores those representations and takes a weighted average. When it moves on to the next word, it can ask a different question of the same sentence. This is **soft alignment**. Training on translations lets the model learn the weights without a person labeling every word pair.
 
-We’ll calculate attention for one head, then combine several heads in a PyTorch Transformer block. To see how the same calculation fits on a GPU, try [FlashAttention from Scratch](/courses/llm-inference/systems/flashattention/).
+![The same source sentence feeds one fixed summary in the first model. In the second, the decoder can weight the four source positions differently at each step.](alignment.svg)
+
+*The decoder can reread a different mix of source positions for each prediction. The weights are illustrative, not a trace from a trained model.*
+
+This example uses **cross-attention**. The query comes from the decoder and the information comes from the encoder. The [Transformer](https://arxiv.org/abs/1706.03762) also uses **self-attention** within a sequence. In [BERT](https://aclanthology.org/N19-1423/), a position can use ordinary input tokens on either side. In a causal [GPT](https://openai.com/blog/language-unsupervised/) decoder, it can use the current token and earlier ones.
 
 ### Plain-language intuition
 
@@ -28,9 +32,9 @@ In “The bird spread its wings,” the representation of *its* can draw on *bir
 
 ### Quick glossary
 
-- **Q/K/V**: queries, keys, values (learned projections of token embeddings).
+- **Q/K/V**: queries, keys and values. A query describes what to look for. Keys are what it checks. Values are what it reads. The model learns separate projections from the input to this layer.
 - **Head**: one set of attention calculations. Different heads can learn different relationships.
-- **Causal mask**: lower-triangular matrix that hides future tokens during generation.
+- **Causal mask**: a rule that hides future tokens. It forms a lower triangle when the query and key positions start together.
 - **FFN**: position-wise feed-forward network mixing features after attention.
 
 ### Note
@@ -61,114 +65,110 @@ How can a token use information from its neighbors? Compare two approaches that 
 
   The windows can run in parallel. To connect more distant tokens with a fixed local window, we can stack layers.
 
-A self-attention layer can connect two distant positions in one step, provided the mask allows it. We can write the operation as:
+Dense self-attention gives any two allowed positions a direct connection in one layer. A longer sequence now costs more comparisons. Before counting them, we need to decide what makes a good match.
 
-\[
-\mathbf{y}_t = f(\mathbf{x}_t, \mathbf{A}, \mathbf{B})
-\]
+### How to score a match
 
-Where \( \mathbf{A}, \mathbf{B} \) are other token sequences (matrices). If we set \( \mathbf{A} = \mathbf{B} = \mathbf{X} \), this is called Self-Attention, which directly compares \( \mathbf{x}_t \) with each token in its own sequence to compute \( \mathbf{y}_t \).
+Call the current query \(q\) and a source key \(k\). We need one number per pair. These are common choices, with biases omitted. Here the vectors are columns.
+
+| Score | Calculation | What the model compares |
+| --- | --- | --- |
+| Additive | \(u^\top \tanh(Aq + Bk)\) | Project both vectors into the same space, then let a small neural network score the pair. |
+| Dot product | \(q^\top k\) | Multiply matching coordinates and add. The widths must agree. |
+| Bilinear | \(q^\top Wk\) | Learn how coordinates on one side correspond to the other. |
+| Scaled dot product | \(q^\top k / \sqrt{d_k}\) | Control how widely the scores spread as the head gets wider. |
+
+The first row follows the alignment network of Bahdanau and colleagues. [Luong, Pham and Manning](https://aclanthology.org/D15-1166/) compared dot and bilinear scores, among others, and studied whether to search globally or locally. These are separate decisions. You can use the same scoring rule over four nearby positions or a whole sentence.
+
+For a dot product, a large vector norm can increase the score even if the angle stays the same. A high weight alone doesn’t establish which word caused the model’s final prediction.
 
 ### Scaled Dot-Product Attention {#scaled-dot-product-attention}
 
-Although there are many implementations of Attention, the most common is still Scaled Dot-Product Attention.
+Stack the projected vectors as rows. For one head, \(Q\) has shape \(m \times d_k\), \(K\) has shape \(n \times d_k\) and \(V\) has shape \(n \times d_v\). Each of the \(m\) queries gets its own row of \(n\) scores and returns \(d_v\) numbers.
 
 ![Scaled dot-product attention applies scaling, optional masking and softmax to query-key scores before multiplying by values](attention.png)
 
-*Scaled dot-product attention. [Source](https://www.cs.umb.edu/~doggo/images/attention.png).*
+*Scaled dot-product attention. [Source](https://www.cs.umb.edu/~doggo/images/attention.png) and [original chapter copy](https://www.cs.umb.edu/~doggo/images/attentions/attention.png).*
 
-Scaled Dot-Product Attention consists of 2 main steps:
-
-1. **Compute attention weights**: Use some similarity function to measure the correlation between each query vector and all key vectors. For a Query sequence of length \( m \) and a Key sequence of length \( n \), this step generates an attention score matrix of size \( m \times n \).
-
-   Specifically, Scaled Dot-Product Attention uses dot product as the similarity function, so similar queries and keys will have larger dot products.
-
-   Since dot products can produce arbitrarily large numbers, which would disrupt training stability, attention scores also need to be multiplied by a scaling factor to normalize their variance, then normalized with softmax. This gives us the final attention weights \( w_{ij} \), representing the correlation between the \( i \)-th query vector and the \( j \)-th key vector.
-
-2. **Update token embeddings**: Multiply the weights \( w_{ij} \) with corresponding value vectors \( \mathbf{v}_1, \ldots, \mathbf{v}_n \) to obtain the updated semantic representation \( \mathbf{x}'_i = \sum_j w_{ij} \mathbf{v}_j \) for the \( i \)-th query vector.
-
-The formal representation is:
+For allowed pairs set \(M_{ij}=0\). For every other pair set it to negative infinity. Softmax runs **across the keys** of each row:
 
 \[
-\mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \mathrm{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}}\right) \mathbf{V}
+S = QK^\top / \sqrt{d_k} + M, \qquad O = \mathrm{softmax}(S)V.
 \]
 
-1. Compute scores: `scores = (Q @ K^T) / sqrt(d)`
-2. Apply masks: padding masks and, in decoders, a causal lower-triangular mask
-3. Softmax to weights over keys
-4. Weighted sum: `output = weights @ V`
+Try one query `[√2, 0]` and four keys `[1, 0]`, `[2, 0]`, `[4, 0]`, `[3, 0]`. Scaling cancels the factor of √2. For now, all four positions are visible. Subtract the largest score before exponentiating so the largest exponential is 1. We’ve divided every term by the same constant, so the normalized weights don’t change.
+
+| Score | Exponential after shifting | Weight | Value |
+| ---: | ---: | ---: | ---: |
+| 1 | 0.0498 | 0.0321 | 2 |
+| 2 | 0.1353 | 0.0871 | 4 |
+| 4 | 1.0000 | 0.6439 | 8 |
+| 3 | 0.3679 | 0.2369 | 6 |
+
+Divide each exponential by their sum, about 1.5530. Multiply each weight by its value and add. With unrounded weights the result is **6.985305** to six places. If only the first two keys are visible, their weights become 0.2689 and 0.7311. The answer is now **3.462117**. Just setting the last two weights to zero after softmax would leave the first two with only about 12% of the weight.
+
+[FlashAttention from Scratch](/courses/llm-inference/systems/flashattention/) uses the same four scores. Its challenge is to get 6.985305 even when the computer only holds two scores at a time.
 
 #### Reference implementation
+
+Run the Python blocks in order with PyTorch. Each batch item has a query mask of length `m` and a key mask of length `n` if padding is present. The pair mask has shape `[1, m, n]` or `[batch, m, n]`. All three are boolean, with `True` meaning allowed.
+
+A row with no keys has no softmax distribution. Here we return zero for these rows so a padded query never sends a row of infinities through softmax. If a real token has no keys, check the mask before accepting that result.
 
 ```python
 import math
 import torch
-import torch.nn.functional as F
+import torch.nn as nn
 
-def scaled_dot_product_attention(query, key, value, query_mask=None, key_mask=None, mask=None):
-    dim_k = query.size(-1)
-    scores = torch.bmm(query, key.transpose(1, 2)) / math.sqrt(dim_k)
-    # Build mask from query/key padding if provided
-    if query_mask is not None and key_mask is not None:
-        mask = torch.bmm(query_mask.unsqueeze(-1), key_mask.unsqueeze(1))
+def scaled_dot_product_attention(query, key, value,
+                                 query_mask=None, key_mask=None, mask=None):
+    scores = torch.bmm(query, key.transpose(1, 2)) / math.sqrt(query.size(-1))
+    keep = torch.ones_like(scores, dtype=torch.bool)
     if mask is not None:
-        scores = scores.masked_fill(mask == 0, float('-inf'))
-    weights = F.softmax(scores, dim=-1)
-    return torch.bmm(weights, value)
+        keep &= mask
+    if key_mask is not None:
+        keep &= key_mask[:, None, :]
+    if query_mask is not None:
+        keep &= query_mask[:, :, None]
+    valid = keep.any(dim=-1, keepdim=True)
+    scores = scores.masked_fill(~keep, -torch.inf)
+    weights = scores.masked_fill(~valid, 0).softmax(dim=-1)
+    return torch.bmm(weights.masked_fill(~keep, 0), value)
+
+q = torch.tensor([[[math.sqrt(2), 0.]]])
+k = torch.tensor([[[1., 0.], [2., 0.], [4., 0.], [3., 0.]]])
+v = torch.tensor([[[2.], [4.], [8.], [6.]]])
+answer = scaled_dot_product_attention(q, k, v)
+torch.testing.assert_close(answer, torch.tensor([[[6.985305]]]))
 ```
 
 #### Decoder causal mask
 
-```python
-import torch
-
-seq_len = inputs.input_ids.size(-1)
-mask = torch.tril(torch.ones(seq_len, seq_len)).unsqueeze(0)  # [1, T, T]
-scores = scores.masked_fill(mask == 0, float('-inf'))
-```
-
-Example causal mask for a sequence of length 5:
-
-\[
-\begin{bmatrix}
-1 & 0 & 0 & 0 & 0 \\
-1 & 1 & 0 & 0 & 0 \\
-1 & 1 & 1 & 0 & 0 \\
-1 & 1 & 1 & 1 & 0 \\
-1 & 1 & 1 & 1 & 1
-\end{bmatrix}
-\]
-
-```text
-tensor([[1., 0., 0., 0., 0.],
-        [1., 1., 0., 0., 0.],
-        [1., 1., 1., 0., 0.],
-        [1., 1., 1., 1., 0.],
-        [1., 1., 1., 1., 1.]])
-```
-
-Applying the mask via `masked_fill` prevents attention from “peeking” ahead:
+For five tokens, each query can see its own position and all earlier ones. With the last token padded, the final row should return zero. Use equal scores so the first four outputs are just running averages. If the first output changes from 2 to 5, padding has accidentally replaced the causal mask.
 
 ```python
-scores = scores.masked_fill(mask == 0, float('-inf'))
-print(scores)
+causal = torch.ones(5, 5, dtype=torch.bool).tril()[None]
+valid = torch.tensor([[True, True, True, True, False]])
+x = torch.zeros(1, 5, 2)
+y = torch.tensor([2., 4., 8., 6., 100.]).view(1, 5, 1)
+out = scaled_dot_product_attention(x, x, y, valid, valid, causal)
+torch.testing.assert_close(out.flatten(), torch.tensor([2., 3., 14/3, 5., 0.]))
+print(causal[0].int())
 ```
 
 ```text
-tensor([[[26.8082,    -inf,    -inf,    -inf,    -inf],
-         [-0.6981, 26.9043,    -inf,    -inf,    -inf],
-         [-2.3190,  1.2928, 27.8710,    -inf,    -inf],
-         [-0.5897,  0.3497, -0.3807, 27.5488,    -inf],
-         [ 0.5275,  2.0493, -0.4869,  1.6100, 29.0893]]],
-       grad_fn=<MaskedFillBackward0>)
+tensor([[1, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0],
+        [1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1]], dtype=torch.int32)
 ```
 
-- Masking prevents information leakage, e.g., a lower-triangular mask in decoders hides future tokens.
-- Scaling by √d stabilizes gradients when dimensions are large.
+The triangle above shows causality before padding. Once you introduce a cache, the query rows may start partway through the key sequence. Number positions before drawing the triangle.
 
 ### Multi-head Attention {#multi-head-attention}
 
-Instead of a single attention map, Transformers split the embedding dimension into multiple heads. Each head projects its own Q, K, V and focuses on different relationships (syntax, coreference, etc.). Head outputs are concatenated and linearly projected back to the model dimension.
+Each head learns its own projections. Two heads can read the same sentence and give different weights to “this” and “course.” We concatenate their outputs and project the result back to the model width. In the next equation, Q, K and V denote the inputs before projection.
 
 Formally, for head \(i\): \( \mathrm{head}_i = \mathrm{Attention}(QW_i^Q, KW_i^K, VW_i^V) \). Then \( \mathrm{MHA}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_h) W^O \).
 
@@ -183,11 +183,6 @@ Choose `head_dim` as a divisor of `embed_dim`. For example, BERT-base has 12 hea
 #### PyTorch implementation
 
 ```python
-import math
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
-
 class AttentionHead(nn.Module):
     def __init__(self, embed_dim, head_dim):
         super().__init__()
@@ -196,16 +191,9 @@ class AttentionHead(nn.Module):
         self.v = nn.Linear(embed_dim, head_dim)
 
     def forward(self, query, key, value, query_mask=None, key_mask=None, mask=None):
-        Q = self.q(query)
-        K = self.k(key)
-        V = self.v(value)
-        scores = torch.bmm(Q, K.transpose(1, 2)) / math.sqrt(Q.size(-1))
-        if query_mask is not None and key_mask is not None:
-            mask = torch.bmm(query_mask.unsqueeze(-1), key_mask.unsqueeze(1))
-        if mask is not None:
-            scores = scores.masked_fill(mask == 0, float('-inf'))
-        weights = F.softmax(scores, dim=-1)
-        return torch.bmm(weights, V)
+        return scaled_dot_product_attention(
+            self.q(query), self.k(key), self.v(value), query_mask, key_mask, mask
+        )
 
 class MultiHeadAttention(nn.Module):
     def __init__(self, embed_dim, num_heads):
@@ -215,7 +203,7 @@ class MultiHeadAttention(nn.Module):
         self.heads = nn.ModuleList([
             AttentionHead(embed_dim, head_dim) for _ in range(num_heads)
         ])
-        self.out = nn.Linear(embed_dim, embed_dim)
+        self.out = nn.Linear(embed_dim, embed_dim, bias=False)
 
     def forward(self, query, key, value, query_mask=None, key_mask=None, mask=None):
         x = torch.cat([
@@ -228,22 +216,14 @@ class MultiHeadAttention(nn.Module):
 
 #### Minimal usage with a BERT config
 
+Use BERT-base dimensions with five example IDs. These are random weights, so we can check shapes offline without downloading a checkpoint. The output projection has no bias here so an empty row stays zero. Residual connections later on can still carry information at padded positions. Exclude those positions from the loss.
+
 ```python
-from transformers import AutoConfig, AutoTokenizer
-import torch.nn as nn
-
-model_ckpt = "bert-base-uncased"
-tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
-config = AutoConfig.from_pretrained(model_ckpt)
-
-text = "time flies like an arrow"
-inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False)
-token_emb = nn.Embedding(config.vocab_size, config.hidden_size)
-inputs_embeds = token_emb(inputs.input_ids)
-
-attn = MultiHeadAttention(config.hidden_size, config.num_attention_heads)
-out = attn(inputs_embeds, inputs_embeds, inputs_embeds)
-print(out.size())  # torch.Size([1, T, 768])
+ids = torch.tensor([[2051, 10029, 2066, 2019, 8612]])
+token_emb = nn.Embedding(30522, 768)
+x = token_emb(ids)
+attn = MultiHeadAttention(embed_dim=768, num_heads=12)
+print(attn(x, x, x).size())
 ```
 
 ```text
@@ -296,7 +276,7 @@ The original Transformer applies LayerNorm after each residual addition (post-no
 
 ### Positional Embeddings {#positional-embeddings}
 
-Because attention is order-agnostic, Transformers add position information:
+With no positional signals or mask, shuffling key and value rows together leaves a query’s output unchanged. The original Transformer adds information about order:
 
 - **Absolute positions**: sinusoidal or learned embeddings added to token embeddings.
 - **Relative positions**: modify attention to encode distances directly (e.g., in DeBERTa).
@@ -309,6 +289,8 @@ For sinusoidal encodings (from the original paper):
 \mathrm{PE}(pos, 2i+1) &= \cos\!\left( pos / 10000^{\frac{2i}{d_{\text{model}}}} \right).
 \end{aligned}
 \]
+
+The code below uses a learned position table instead of the fixed sine and cosine functions.
 
 ```python
 class Embeddings(nn.Module):
@@ -363,12 +345,9 @@ class TransformerEncoder(nn.Module):
 #### Quick sanity check
 
 ```python
-from transformers import AutoConfig, AutoTokenizer
-config = AutoConfig.from_pretrained("bert-base-uncased")
-tok = AutoTokenizer.from_pretrained("bert-base-uncased")
-inputs = tok("time flies like an arrow", return_tensors="pt", add_special_tokens=False)
-enc = TransformerEncoder(config.vocab_size, config.hidden_size, config.num_attention_heads, config.num_hidden_layers, config.intermediate_size)
-print(enc(inputs.input_ids).size())  # [1, T, hidden]
+enc = TransformerEncoder(vocab_size=30522, hidden=768, heads=12,
+                         layers=1, intermediate=3072)
+print(enc(ids).size())
 ```
 
 ```text
@@ -377,7 +356,7 @@ torch.Size([1, 5, 768])
 
 ### Why scale by \(\sqrt{d_k}\)?
 
-Without scaling, dot products grow with the key dimensionality \(d_k\). The softmax then saturates, producing very peaky distributions and small gradients. Dividing by \(\sqrt{d_k}\) keeps scores in a numerically stable range so training converges reliably.
+Suppose the query and key coordinates are independent, with zero mean and unit variance. Each product has variance one. Summing \(d_k\) such products gives variance \(d_k\), so the standard deviation is \(\sqrt{d_k}\). At width 64 that’s 8. Dividing by 8 brings it back to one under these assumptions. This helps avoid a nearly one-hot softmax with tiny gradients. Subtracting the row maximum addresses a different problem, overflow, and leaves the weights unchanged.
 
 ### Complexity note
 
@@ -387,9 +366,9 @@ For \(T\) tokens and total head width \(d\), dense self-attention takes \(\mathc
 
 ## Transformer Decoder {#transformer-decoder}
 
-The decoder stacks two attention sublayers per block:
+The original translation decoder has two attention sublayers per block. A decoder-only language model typically omits the second one.
 
-- **Masked self-attention**: future tokens are masked so each step only sees past outputs.
+- **Masked self-attention**: each step sees its current input and earlier inputs, with the targets shifted one place ahead.
 - **Encoder–decoder attention**: decoder queries attend to the encoder’s keys and values to align source and target tokens.
 
 ![A Transformer decoder combines masked self-attention, encoder-decoder attention and feed-forward layers to predict the next token](transformer_decoder.png)
@@ -401,6 +380,8 @@ The decoder stacks two attention sublayers per block:
 Imagine covering the right-hand side of a sentence with paper. At time t, the model can only “peek” at tokens up to t and must guess the next one without seeing the future.
 
 ---
+
+Next, [Tokens and Embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/) explains where the input vectors come from and how positions enter the calculation.
 
 ## References
 

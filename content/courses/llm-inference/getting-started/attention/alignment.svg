@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="398" viewBox="0 0 520 398" role="img" aria-labelledby="title desc">
+  <title id="title">What reaches the translation decoder?</title>
+  <desc id="desc">A fixed summary passes one vector to the decoder. Soft alignment keeps four source states. The example decoder uses weights 0.05, 0.05, 0.35 and 0.55 when predicting ce, and 0.02, 0.03, 0.05 and 0.90 for cours.</desc>
+  <rect width="520" height="398" rx="10" fill="#f4f1e7"/>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#213e34">
+    <text x="22" y="38" font-weight="bold">One summary for the whole sentence</text>
+    <g stroke="#61746a" stroke-width="2" fill="none">
+      <path d="M54 95 V111 H284 V95 M130 95 V111 M204 95 V111 M169 111 V128 M240 149 H340"/>
+      <path d="M332 142 L341 149 L332 156"/>
+    </g>
+    <g text-anchor="middle">
+      <rect x="20" y="57" width="298" height="40" rx="5" fill="#d8e3d7"/>
+      <text y="84"><tspan x="54">You</tspan><tspan x="130">like</tspan><tspan x="204">this</tspan><tspan x="280">course</tspan></text>
+      <rect x="98" y="128" width="142" height="42" rx="5" fill="#213e34"/>
+      <text x="169" y="156" fill="#fcfbf6">one vector</text>
+      <rect x="351" y="128" width="145" height="42" rx="5" fill="#ecd6bf"/>
+      <text x="423" y="156">decoder</text>
+    </g>
+    <path stroke="#b8bdae" d="M22 193 H498"/>
+    <text x="22" y="228" font-weight="bold">A new mix for each prediction</text>
+    <g text-anchor="middle">
+      <g fill="#d8e3d7"><rect x="122" y="248" width="88" height="38" rx="4"/><rect x="216" y="248" width="88" height="38" rx="4"/><rect x="310" y="248" width="88" height="38" rx="4"/><rect x="404" y="248" width="94" height="38" rx="4"/></g>
+      <text y="274"><tspan x="166">You</tspan><tspan x="260">like</tspan><tspan x="354">this</tspan><tspan x="451">course</tspan></text>
+      <rect x="310" y="293" width="88" height="38" rx="4" fill="#ecd6bf"/>
+      <rect x="404" y="293" width="94" height="38" rx="4" fill="#bcd0b9"/>
+      <rect x="404" y="338" width="94" height="38" rx="4" fill="#213e34"/>
+      <text y="319"><tspan x="64" font-style="italic">ce</tspan><tspan x="166">0.05</tspan><tspan x="260">0.05</tspan><tspan x="354">0.35</tspan><tspan x="451">0.55</tspan></text>
+      <text y="364"><tspan x="64" font-style="italic">cours</tspan><tspan x="166">0.02</tspan><tspan x="260">0.03</tspan><tspan x="354">0.05</tspan><tspan x="451" fill="#fcfbf6">0.90</tspan></text>
+    </g>
+  </g>
+</svg>

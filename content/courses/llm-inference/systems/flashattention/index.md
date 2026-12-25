@@ -239,6 +239,10 @@ The versions of FlashAttention make different decisions about this work:
 * **FlashAttention-2** reorganizes the work to give more thread blocks independent query rows. It also reduces operations outside the matrix multiplications and communication between groups of threads. Our example follows the convenient convention of delaying division until the end.[^fa2]
 * **FlashAttention-3** uses features of Hopper GPUs to overlap data movement, matrix multiplication and softmax work. It also studies lower-precision computation. The numerical effects of lower precision are separate from the exact softmax identity above.[^fa3]
 
+* [**FlashAttention-4**](https://arxiv.org/abs/2603.05451) targets Blackwell GPUs. Matrix multiplication got faster relative to exponentials and shared memory transfers. The authors overlap larger matrix operations with other work, approximate some exponentials in software and rescale the accumulator only when needed. When they keep the old reference maximum, they also compute the new weights relative to that same reference. That’s different from dropping `alpha` while changing the reference in our exercise.
+
+The tiled identity still targets dense softmax. A kernel’s arithmetic can introduce additional error. For example, the separate [FP4 study](https://arxiv.org/html/2609.04105v1) quantizes probabilities in one inference path. The authors also report divergence in their distributed training runs with MXFP4 probabilities and values. A fast forward pass doesn’t establish that a precision choice works for training.
+
 ### What about the backward pass?
 
 Training needs the attention probabilities again to compute gradients. Keeping every probability would bring back the large matrix. Instead, save the output and a small amount of information per row, such as the log of the softmax denominator `L = m + log(z)`. During the backward pass, recompute the scores for one tile and recover its probabilities as `exp(score − L)` for allowed entries.

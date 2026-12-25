@@ -1,6 +1,11 @@
 {{/* Display author list. */}}
 
 {{- $authors := .Params.authors -}}
+{{- $professors := dict
+  "Shichao Pei" (dict "url" "https://scpei.github.io/")
+  "Xiaolin Xu" (dict "url" "https://www.xiaolinxu.com/" "affiliation" "Northeastern University")
+  "Yue Guo" (dict "url" "https://yueguo-50.github.io/" "affiliation" "University of Illinois Urbana-Champaign")
+-}}
 
 {{ if $authors }}
   {{- if not (reflect.IsSlice $authors) -}}
@@ -13,8 +18,9 @@
     {{- $termPage := site.GetPage (printf "/authors/%s" $slug) -}}
     {{- $display := $profile.title | default $raw -}}
     {{- if gt $index 0 }}, {{ end -}}
-    {{- if eq $raw "Shichao Pei" -}}
-      <a href="https://scpei.github.io/" class="underline">Prof. Shichao Pei</a>
+    {{- $professor := index $professors $raw -}}
+    {{- if $professor -}}
+      <a href="{{ $professor.url }}" class="faculty-link">Prof. {{ $raw }}</a>{{ with $professor.affiliation }} ({{ . }}){{ end }}
     {{- else if eq $raw "Wuyang Zhang" -}}
       <strong>{{ $display }}</strong>
     {{- else if and $termPage $termPage.RelPermalink -}}

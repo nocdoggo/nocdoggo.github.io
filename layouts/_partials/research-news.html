@@ -1,9 +1,12 @@
 <ol class="news-list">
-  {{ range . }}
-    <li>
+  {{ $year := "" }}
+  {{ range .updates }}
+    {{ $current := substr .month 0 4 }}
+    <li{{ if and $.archive (ne $year $current) }} id="year-{{ $current }}"{{ end }}>
+      {{ $year = $current }}
       <time datetime="{{ .month }}">{{ time.Format "Jan 2006" (printf "%s-01" .month) }}</time>
       <div>
-        <p class="news-title">{{ .title }}</p>
+        {{ if $.archive }}<h2 class="news-title">{{ .title }}</h2>{{ else }}<h3 class="news-title">{{ .title }}</h3>{{ end }}
         <div class="news-copy">{{ .text | markdownify }}</div>
         {{ with .links }}
           <div class="news-links">

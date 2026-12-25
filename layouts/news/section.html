@@ -3,9 +3,18 @@
   <header class="library-header">
     <p class="eyebrow">Noctis Zhang / Updates</p>
     <h1 data-pagefind-meta="title">{{ .Title }}</h1>
-    <p>My latest papers and research milestones. Dates refer to the month of each update, which can differ from the conference year.</p>
+    <p>Notes on my papers and the people I’ve worked with, by month of update.</p>
+    <nav class="news-years" aria-label="Jump to a year">
+      <span>Jump to</span>
+      {{ $year := "" }}
+      {{ range .Params.updates }}
+        {{ $current := substr .month 0 4 }}
+        {{ if ne $year $current }}<a href="#year-{{ $current }}">{{ $current }}</a>{{ end }}
+        {{ $year = $current }}
+      {{ end }}
+    </nav>
   </header>
-  {{ partial "research-news.html" .Params.updates }}
+  {{ partial "research-news.html" (dict "updates" .Params.updates "archive" true) }}
   <div class="closing-note" data-pagefind-ignore>
     <p>I publish as Wuyang Zhang.</p>
     <a class="editorial-button button-outline" href="/publications/">All publications <span aria-hidden="true">↗</span></a>

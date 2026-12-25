@@ -1,42 +1,44 @@
 ---
 title: Research news
-summary: 'Recent papers and milestones in my research, from lake-effect precipitation to efficient inference and agent security.'
+summary: 'Papers and milestones, from forecasting snow over Lake Michigan to studying how language models use context.'
 outputs: [HTML]
 updates:
   - month: '2026-12'
     title: 'Two papers accepted at ICLR 2027'
     text: >-
-      We posted two preprints in December. One studies how a language model can decide when to look farther back in a sequence. The other asks which cognitive test to choose next when a patient’s record is incomplete.
+      How far back should a language model look? We studied how nearby words can help it decide.
+      In a separate project, [Prof. Yue Guo](https://yueguo-50.github.io/) of the University of Illinois Urbana-Champaign and I explored how to choose the next cognitive test when a patient’s record is incomplete.
     links:
       - [ngram-context-control, N-gram Transformers]
       - [acumen, ACUMEN]
   - month: '2026-11'
-    title: 'Two NeurIPS 2026 posters'
+    title: 'Two posters at NeurIPS 2026'
     text: >-
-      [Prof. Shichao Pei](https://scpei.github.io/) and I studied how a compromised agent can affect other agents across sessions. In a separate paper, Xiaolin Xu and I studied how to adjust diffusion guidance in a single forward pass.
+      [Prof. Shichao Pei](https://scpei.github.io/) and I traced how a compromised agent can affect others across sessions.
+      My work with [Prof. Xiaolin Xu](https://www.xiaolinxu.com/) of Northeastern University focused on a different question: can we adjust the strength of diffusion guidance without a second model pass?
     links:
       - [swarm-shepherd, Swarm Shepherd]
       - [decompose-distillation, Decompose the Distillation]
   - month: '2026-07'
-    title: 'When tool calls reveal more than the answer'
+    title: 'A correct reply can still leak data'
     text: >-
-      Our paper in Findings of ACL 2026 examines how a tool call can disclose private data even when the final reply looks correct.
+      Our paper in Findings of ACL 2026 looks at what an agent sends to its tools. A private detail can leave the system without ever appearing in the answer.
     links:
-      - [tool-use-data-exfiltration, Read the ACL paper]
+      - [tool-use-data-exfiltration, Tool use and data leakage]
   - month: '2026-05'
-    title: 'Starting retrieval before a model has to wait'
+    title: 'Looking up evidence while a model writes'
     text: >-
-      We posted the preprint of our ICML 2026 paper on predicting when a model will need outside evidence and what to look up while it is still generating text.
+      We shared our ICML 2026 paper on predicting what a model will need to look up. Starting the search early can shorten the wait for an answer.
     links:
       - [predictive-prefetching, Predictive Prefetching for RAG]
   - month: '2025-09'
-    title: 'Doctoral research in computer science'
+    title: 'Starting a PhD in computer science'
     text: >-
-      I began my PhD in computer science at the University of Massachusetts, advised by [Prof. Shichao Pei](https://scpei.github.io/). My research focuses on efficient language models and the security of agents that use tools.
+      I joined the University of Massachusetts to study efficient inference and agent security with my advisor, [Prof. Shichao Pei](https://scpei.github.io/).
   - month: '2023-11'
-    title: 'Forecasting lake-effect precipitation'
+    title: 'Forecasting precipitation over Lake Michigan'
     text: >-
-      My master’s thesis at Northeastern University examines how to combine satellite images with weather observations taken at different intervals over Lake Michigan.
+      Satellite images and weather stations report on different schedules. For my master’s thesis at Northeastern University, I worked on bringing those observations together to forecast lake-effect precipitation.
     links:
-      - [meteorological-forecasting-thesis, Read the thesis record]
+      - [meteorological-forecasting-thesis, Master’s thesis]
 ---

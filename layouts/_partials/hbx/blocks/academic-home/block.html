@@ -24,7 +24,7 @@
   {{ with site.GetPage "/news" }}
     <section class="news-preview editorial-wrap" id="news" aria-labelledby="news-heading">
       <div><h2 id="news-heading">Research news</h2><a href="{{ .RelPermalink }}">All updates <span aria-hidden="true">↗</span></a></div>
-      {{ partial "research-news.html" (first 2 .Params.updates) }}
+      {{ partial "research-news.html" (dict "updates" (first 2 .Params.updates) "archive" false) }}
     </section>
   {{ end }}
 

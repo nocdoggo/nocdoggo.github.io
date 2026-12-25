@@ -32,7 +32,7 @@ updates:
     links:
       - [predictive-prefetching, Predictive Prefetching for RAG]
   - month: '2025-09'
-    title: 'Starting a PhD in computer science'
+    title: 'Starting a PhD in Computer Science'
     text: >-
       I joined the University of Massachusetts to study efficient inference and agent security with my advisor, [Prof. Shichao Pei](https://scpei.github.io/).
   - month: '2023-11'

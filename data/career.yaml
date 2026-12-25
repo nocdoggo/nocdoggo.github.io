@@ -8,7 +8,7 @@ education:
     degree: Doctoral studies in Electrical and Computer Engineering
     institution: University of Massachusetts Amherst
     period: September 2023–August 2025
-    summary: Studied electrical and computer engineering before moving to computer science.
+    summary: Studied Electrical and Computer Engineering before moving to Computer Science.
   - id: northeastern-ms
     degree: MS in Computer Systems Engineering
     institution: Northeastern University
@@ -23,6 +23,15 @@ education:
     institution: University of Illinois at Urbana-Champaign
     period: August 2013–May 2018
     summary: Concentrations in digital signal processing, multimedia processing, and computer vision.
+  - id: shibuya-high-school
+    degree: High school
+    institution: Shibuya Junior & Senior High School
+    period: April 2010–March 2013
+    summary: Tokyo, Japan
+    link:
+      kind: institution
+      label: School website
+      url: https://www.shibushibu.jp/
 
 experience:
   - id: isbe
@@ -164,6 +173,9 @@ skills:
       - SQL Server
 
 journey:
+  - id: shibuya-high-school
+    title: High school in Tokyo
+    text: I spent three years in Shibuya before heading to Illinois to study engineering.
   - id: illinois-bs
     title: Electrical engineering
     text: I studied signal processing, multimedia and computer vision at Illinois.

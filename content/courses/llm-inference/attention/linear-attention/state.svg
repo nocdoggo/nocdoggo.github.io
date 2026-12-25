@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="336" viewBox="0 0 500 336" role="img" aria-labelledby="title desc">
+  <title id="title">Keep two sums instead of four pairs</title>
+  <desc id="desc">Starting at zero, each input adds the key times the value to S, and the key to z. The final ratio for query one is 60 divided by 10.</desc>
+  <rect width="500" height="336" rx="10" fill="#f4f1e7"/>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#213e34" text-anchor="middle">
+    <text x="250" y="36" font-weight="bold">Start with S = 0 and z = 0</text>
+    <rect x="18" y="55" width="155" height="194" rx="6" fill="#ecd6bf"/>
+    <rect x="186" y="55" width="296" height="194" rx="6" fill="#d8e3d7"/>
+    <text y="86"><tspan x="95">Key, value</tspan><tspan x="262">S + key × value</tspan><tspan x="412">z + key</tspan></text>
+    <path d="M30 100 H161 M198 100 H470" stroke="#9b9f90"/>
+    <text y="130"><tspan x="95">1, 2</tspan><tspan x="262">0 + 2 = 2</tspan><tspan x="412">0 + 1 = 1</tspan></text>
+    <text y="164"><tspan x="95">2, 4</tspan><tspan x="262">2 + 8 = 10</tspan><tspan x="412">1 + 2 = 3</tspan></text>
+    <text y="198"><tspan x="95">4, 8</tspan><tspan x="262">10 + 32 = 42</tspan><tspan x="412">3 + 4 = 7</tspan></text>
+    <text y="232"><tspan x="95">3, 6</tspan><tspan x="262">42 + 18 = 60</tspan><tspan x="412">7 + 3 = 10</tspan></text>
+    <rect x="18" y="265" width="464" height="53" rx="6" fill="#213e34"/>
+    <text x="250" y="299" fill="#fcfbf6">Query = 1. Read S / z = 60 / 10 = 6</text>
+  </g>
+</svg>

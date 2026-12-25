@@ -1,6 +1,6 @@
 ---
 title: Tutorials
-summary: 'Learn how a language model generates a reply, how servers share a KV cache and how to measure latency. Try the Python exercises without a GPU.'
+summary: 'Follow a chatbot reply, compare attention designs and see how servers use a KV cache. Test a layer in Python or measure a whole request.'
 type: landing
 cascade:
   - target:

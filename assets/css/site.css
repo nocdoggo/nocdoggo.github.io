@@ -252,6 +252,9 @@ a.archive-nav, .archive-nav a, .archive-list a:hover { color: var(--accent); tex
 .lesson .content :is(th, td):first-child { padding-left: .75em; }
 .lesson .content thead { background: var(--panel); }
 .lesson .content table { font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .lesson .content table :is(td, th) { padding-inline: .45em; hyphens: auto; }
+}
 .lesson .content :is(thead, tr) { border-color: var(--rule); }
 .lesson .content .katex { font-size: 1.05em; }
 .lesson .content .katex-display .katex { font-size: 1.1em; }

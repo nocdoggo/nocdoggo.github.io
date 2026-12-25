@@ -131,4 +131,4 @@ Use a single monotonic clock such as Python’s `time.perf_counter()` and subtra
 
 For percentiles, open versus closed load, and reproducibility, continue to [Benchmarking and Serving](/courses/llm-inference/systems/benchmarking-and-serving/). It develops the same timing definitions into a more complete experiment.
 
-**Previous:** [Retrieval Without Retraining](/courses/llm-inference/first-steps/retrieval-and-rag/) · **Next:** [Choose your serving-systems chapter](/courses/llm-inference/systems/).
+**Previous:** [Retrieval Without Retraining](/courses/llm-inference/first-steps/retrieval-and-rag/) · **Next:** [Model Foundations](/courses/llm-inference/getting-started/) explains what the model did between those timestamps. If you’re more interested in the server, [start with the KV cache](/courses/llm-inference/systems/).

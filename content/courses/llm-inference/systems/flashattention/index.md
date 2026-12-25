@@ -43,12 +43,14 @@ Focus on one coordinate of the value vectors: `[2, 4, 8, 6]`. We’ll start by c
 
 Softmax exponentiates each score and divides by the sum of those exponentials. To avoid overflow, subtract the largest score first. This multiplies the numerator and denominator by the same positive constant, so their ratio stays the same. Here the maximum is `4`.
 
-| Score | Value | exp(score − 4) | Weight | Weight × value |
-| ---: | ---: | ---: | ---: | ---: |
-| 1 | 2 | 0.049787 | 0.032059 | 0.064117 |
-| 2 | 4 | 0.135335 | 0.087144 | 0.348577 |
-| 4 | 8 | 1.000000 | 0.643914 | 5.151314 |
-| 3 | 6 | 0.367879 | 0.236883 | 1.421297 |
+The first column pairs each score `s` with its value `v`.
+
+| (s, v) | exp(s − 4) | Weight | Weight × v |
+| ---: | ---: | ---: | ---: |
+| (1, 2) | 0.049787 | 0.032059 | 0.064117 |
+| (2, 4) | 0.135335 | 0.087144 | 0.348577 |
+| (4, 8) | 1.000000 | 0.643914 | 5.151314 |
+| (3, 6) | 0.367879 | 0.236883 | 1.421297 |
 
 The third position receives about 64% of the weight. Sum the last column to get **6.985305**. We rounded only for display. The same weights apply to every other coordinate of the value vectors.
 
@@ -238,7 +240,6 @@ The versions of FlashAttention make different decisions about this work:
 * **FlashAttention** shows how tiling and recomputation reduce transfers between HBM and on-chip memory. Its original forward algorithm loops over blocks of keys and values, updating blocks of query rows.[^flash]
 * **FlashAttention-2** reorganizes the work to give more thread blocks independent query rows. It also reduces operations outside the matrix multiplications and communication between groups of threads. Our example follows the convenient convention of delaying division until the end.[^fa2]
 * **FlashAttention-3** uses features of Hopper GPUs to overlap data movement, matrix multiplication and softmax work. It also studies lower-precision computation. The numerical effects of lower precision are separate from the exact softmax identity above.[^fa3]
-
 * [**FlashAttention-4**](https://arxiv.org/abs/2603.05451) targets Blackwell GPUs. Matrix multiplication got faster relative to exponentials and shared memory transfers. The authors overlap larger matrix operations with other work, approximate some exponentials in software and rescale the accumulator only when needed. When they keep the old reference maximum, they also compute the new weights relative to that same reference. That’s different from dropping `alpha` while changing the reference in our exercise.
 
 The tiled identity still targets dense softmax. A kernel’s arithmetic can introduce additional error. For example, the separate [FP4 study](https://arxiv.org/html/2609.04105v1) quantizes probabilities in one inference path. The authors also report divergence in their distributed training runs with MXFP4 probabilities and values. A fast forward pass doesn’t establish that a precision choice works for training.
@@ -293,6 +294,8 @@ During **prefill**, a long prompt gives attention many query rows. Avoiding a la
 | Why do short replies stall when a long prompt arrives? | [Batching and scheduling](/courses/llm-inference/systems/batching-and-scheduling/) |
 
 To benchmark, keep the inputs, mask, dtype, device and dropout setting fixed. Check the outputs first. Warm up each backend, synchronize GPU work at the timing boundaries and repeat the measurement. Report median time and peak allocated memory separately for prefill and decode. Include the actual backend and software versions. For an end-to-end test, also measure the [delay before the first token and the gaps that follow](/courses/llm-inference/systems/benchmarking-and-serving/).
+
+For a runnable comparison, try the [attention benchmark](/courses/llm-inference/attention/efficiency/#benchmark). The [correctness lab](/courses/llm-inference/attention/correctness/) also checks non-square masks and gradients.
 
 **One last check.** If the prompt doubles from 4,096 to 8,192 tokens, a full score matrix grows fourfold. The output grows twofold. FlashAttention avoids storing the full matrix, but ordinary dense attention still evaluates roughly four times as many query and key pairs.
 

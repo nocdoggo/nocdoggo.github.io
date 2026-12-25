@@ -97,6 +97,8 @@ With **multi-head attention**, every query head has its own KV head. **Grouped-q
 
 Read the KV head count from the model configuration. Changing it in a memory estimate won’t turn an existing checkpoint into a GQA model. Even when several heads share keys and values, each query still computes its own attention weights.
 
+For the head mapping and a different way to store keys, see [shared and latent keys](/courses/llm-inference/attention/sharing-keys/). The calculator below counts separate K and V vectors. A latent cache or a recurrent state needs a different formula.
+
 ## KV cache calculator
 
 Start with the four requests above. The **KV budget** is the memory you have left for the cache after allowing for weights, temporary buffers and other work. Change the number of KV heads from 8 to 32 and watch the same requests exceed a 3 GiB budget.

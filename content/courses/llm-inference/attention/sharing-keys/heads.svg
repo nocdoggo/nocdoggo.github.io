@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="362" viewBox="0 0 500 362" role="img" aria-labelledby="title desc">
+  <title id="title">Four queries with different amounts of KV sharing</title>
+  <desc id="desc">In MHA each query reads its own pair of keys and values. GQA groups adjacent queries in pairs. MQA shares one KV head across all four queries.</desc>
+  <rect width="500" height="362" rx="10" fill="#f4f1e7"/>
+  <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#213e34">
+    <text x="89" y="36" font-weight="bold">MHA</text>
+    <path d="M71 82 L96 82" stroke="#506a5e" stroke-width="2"/>
+    <rect x="19" y="60" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="45" y="89">Q0</text>
+    <path d="M71 150 L96 150" stroke="#506a5e" stroke-width="2"/>
+    <rect x="19" y="128" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="45" y="157">Q1</text>
+    <path d="M71 218 L96 218" stroke="#506a5e" stroke-width="2"/>
+    <rect x="19" y="196" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="45" y="225">Q2</text>
+    <path d="M71 286 L96 286" stroke="#506a5e" stroke-width="2"/>
+    <rect x="19" y="264" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="45" y="293">Q3</text>
+    <rect x="96" y="60" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="127" y="89" fill="#fcfbf6">KV0</text>
+    <rect x="96" y="128" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="127" y="157" fill="#fcfbf6">KV1</text>
+    <rect x="96" y="196" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="127" y="225" fill="#fcfbf6">KV2</text>
+    <rect x="96" y="264" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="127" y="293" fill="#fcfbf6">KV3</text>
+    <text x="89" y="340">4 KV heads</text>
+    <path d="M169 16 V346" stroke="#bcc2b4"/>
+    <text x="250" y="36" font-weight="bold">GQA</text>
+    <path d="M232 82 L257 116" stroke="#506a5e" stroke-width="2"/>
+    <rect x="180" y="60" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="206" y="89">Q0</text>
+    <path d="M232 150 L257 116" stroke="#506a5e" stroke-width="2"/>
+    <rect x="180" y="128" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="206" y="157">Q1</text>
+    <path d="M232 218 L257 252" stroke="#506a5e" stroke-width="2"/>
+    <rect x="180" y="196" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="206" y="225">Q2</text>
+    <path d="M232 286 L257 252" stroke="#506a5e" stroke-width="2"/>
+    <rect x="180" y="264" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="206" y="293">Q3</text>
+    <rect x="257" y="94" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="288" y="123" fill="#fcfbf6">KV0</text>
+    <rect x="257" y="230" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="288" y="259" fill="#fcfbf6">KV1</text>
+    <text x="250" y="340">2 KV heads</text>
+    <path d="M330 16 V346" stroke="#bcc2b4"/>
+    <text x="411" y="36" font-weight="bold">MQA</text>
+    <path d="M393 82 L418 184" stroke="#506a5e" stroke-width="2"/>
+    <rect x="341" y="60" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="367" y="89">Q0</text>
+    <path d="M393 150 L418 184" stroke="#506a5e" stroke-width="2"/>
+    <rect x="341" y="128" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="367" y="157">Q1</text>
+    <path d="M393 218 L418 184" stroke="#506a5e" stroke-width="2"/>
+    <rect x="341" y="196" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="367" y="225">Q2</text>
+    <path d="M393 286 L418 184" stroke="#506a5e" stroke-width="2"/>
+    <rect x="341" y="264" width="52" height="44" rx="4" fill="#d5e3d5"/>
+    <text x="367" y="293">Q3</text>
+    <rect x="418" y="162" width="62" height="44" rx="4" fill="#213e34"/>
+    <text x="449" y="191" fill="#fcfbf6">KV0</text>
+    <text x="411" y="340">1 KV head</text>
+  </g>
+</svg>

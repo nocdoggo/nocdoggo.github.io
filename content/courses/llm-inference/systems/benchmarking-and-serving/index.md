@@ -126,6 +126,8 @@ For a hypothetical sustained arrival rate of 12 requests/s and service capacity 
 
 ## Warmup and reproducibility
 
+The [attention benchmark](/courses/llm-inference/attention/efficiency/#benchmark) starts with queries, keys and values already in memory. To see how much a faster kernel helps your users, replay the same arrival schedule with both versions. Include time in the queue, tokenization, cache allocation and streaming.
+
 Separate startup, compilation, kernel initialization, and connection establishment from steady-state results. Warm representative shapes, not just one tiny prompt. Warmup also changes prefix-cache residency: disclose whether the test intentionally measures cold, warm, or mixed prefixes.
 
 Record model and tokenizer revisions, chat template, quantization and cache formats, engine and kernel versions, device count and topology, memory limits, scheduler settings, sampling parameters, input/output length distributions, dataset provenance, and load-generator placement. Save seeds and actual outputs or privacy-safe identifiers where appropriate. A seed alone does not ensure identical parallel execution. Use approved or synthetic prompts, not private production content copied into logs.
@@ -143,4 +145,4 @@ Before load increases, set context and output caps, concurrency and queue limits
 [^genai]: NVIDIA, [GenAI-Perf documentation: Metrics](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html#metrics). The documentation notes that GenAI-Perf is being phased out. The link documents the metric definitions.
 [^load]: NVIDIA, [Perf Analyzer: Inference Load Modes](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/docs/inference_load_modes.html).
 
-**Previous:** [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/) · **Next:** [Systems reading guide and review](/courses/llm-inference/systems/).
+**Previous:** [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/) · [Review the systems lessons](/courses/llm-inference/systems/) · **Next:** [Latency and Cost](/courses/llm-inference/overview/).

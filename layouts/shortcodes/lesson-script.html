@@ -1,0 +1,8 @@
+{{- $blocks := findRESubmatch "(?s)```python\\r?\\n(.*?)```" .Page.RawContent -}}
+{{- $code := slice -}}
+{{- range $blocks -}}
+  {{- $code = $code | append (trim (index . 1) "\r\n") -}}
+{{- end -}}
+{{- $name := .Get 0 -}}
+{{- $file := resources.FromString (printf "examples/%s" $name) (printf "%s\n" (delimit $code "\n\n")) -}}
+<a href="{{ $file.RelPermalink }}" download="{{ $name }}">Download {{ $name }}</a>

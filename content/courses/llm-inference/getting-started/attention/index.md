@@ -93,7 +93,10 @@ Stack the projected vectors as rows. For one head, \(Q\) has shape \(m \times d_
 For allowed pairs set \(M_{ij}=0\). For every other pair set it to negative infinity. Softmax runs **across the keys** of each row:
 
 \[
-S = QK^\top / \sqrt{d_k} + M, \qquad O = \mathrm{softmax}(S)V.
+\begin{aligned}
+S &= QK^\top / \sqrt{d_k} + M, \\
+O &= \mathrm{softmax}(S)V.
+\end{aligned}
 \]
 
 Try one query `[√2, 0]` and four keys `[1, 0]`, `[2, 0]`, `[4, 0]`, `[3, 0]`. Scaling cancels the factor of √2. For now, all four positions are visible. Subtract the largest score before exponentiating so the largest exponential is 1. We’ve divided every term by the same constant, so the normalized weights don’t change.
@@ -281,12 +284,12 @@ With no positional signals or mask, shuffling key and value rows together leaves
 - **Absolute positions**: sinusoidal or learned embeddings added to token embeddings.
 - **Relative positions**: modify attention to encode distances directly (e.g., in DeBERTa).
 
-For sinusoidal encodings (from the original paper):
+For the original sinusoidal encoding, let \(p\) be the position and \(i\) the index of a pair of features. Both features use the same angle \(a_i = p / 10000^{2i/d_{\text{model}}}\):
 
 \[
 \begin{aligned}
-\mathrm{PE}(pos, 2i) &= \sin\!\left( pos / 10000^{\frac{2i}{d_{\text{model}}}} \right),\\
-\mathrm{PE}(pos, 2i+1) &= \cos\!\left( pos / 10000^{\frac{2i}{d_{\text{model}}}} \right).
+\mathrm{PE}(p, 2i) &= \sin(a_i),\\
+\mathrm{PE}(p, 2i+1) &= \cos(a_i).
 \end{aligned}
 \]
 
@@ -380,6 +383,8 @@ The original translation decoder has two attention sublayers per block. A decode
 Imagine covering the right-hand side of a sentence with paper. At time t, the model can only “peek” at tokens up to t and must guess the next one without seeing the future.
 
 ---
+
+If you’d like to keep working with these four scores, [compare attention designs](/courses/llm-inference/attention/). We’ll check what happens when you read fewer keys or replace softmax.
 
 Next, [Tokens and Embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/) explains where the input vectors come from and how positions enter the calculation.
 

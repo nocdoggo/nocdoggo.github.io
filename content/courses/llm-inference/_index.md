@@ -45,7 +45,18 @@ The [model foundations](/courses/llm-inference/getting-started/) go further into
 4. [Tokens and Embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/)
 5. [Models and Tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/)
 
-### 3. Follow requests through a serving system
+### 3. Compare attention designs
+
+In [Attention Design](/courses/llm-inference/attention/), we follow one query through several layers that use information differently. A useful starting question is whether two implementations should give the same answer at all.
+
+1. [Masks and positions](/courses/llm-inference/attention/masks-and-positions/): place a new query after a cached prefix.
+2. [Shared and latent keys](/courses/llm-inference/attention/sharing-keys/): work out how much history to store.
+3. [Sparse attention](/courses/llm-inference/attention/sparse-attention/): choose which keys to read.
+4. [Linear and recurrent attention](/courses/llm-inference/attention/linear-attention/): replace the list of keys with a running state.
+5. [Testing attention](/courses/llm-inference/attention/correctness/): check outputs, gradients and task quality.
+6. [Measuring efficiency](/courses/llm-inference/attention/efficiency/): time prompt processing and single-token decoding separately.
+
+### 4. Follow requests through a serving system {#3-follow-requests-through-a-serving-system}
 
 The [serving systems series](/courses/llm-inference/systems/) starts with three lessons on the KV cache. Follow one question through all three, then see how a server handles competing requests.
 
@@ -57,7 +68,7 @@ The [serving systems series](/courses/llm-inference/systems/) starts with three 
 6. [Quantization and speculative decoding](/courses/llm-inference/systems/quantization-and-speculation/)
 7. [Benchmarking and serving](/courses/llm-inference/systems/benchmarking-and-serving/)
 
-### 4. Make operational decisions
+### 5. Make operational decisions {#4-make-operational-decisions}
 
 The [inference overview](/courses/llm-inference/overview/) connects latency, cost, quality, and safety. Use the [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) guides to choose measurements for your own workload.
 
@@ -71,6 +82,6 @@ Each article has a table of contents, reading progress, and a copy-link button. 
 
 ## Sources and figure credits
 
-The foundations and operational guides adapt nine articles from the [original LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). I wrote the beginner and serving lessons for this site, including the examples and diagrams for the KV cache and FlashAttention.
+The foundations and operational guides adapt nine articles from the [original LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). I wrote the beginner, attention design and serving lessons for this site. The new attention diagrams use the worked examples in the text. The workstation timings are local measurements, not results from the cited papers.
 
 The original Getting Started tutorial declares the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). Original figures are hosted locally where available and retain their source credits. Third-party rights are not reassigned by this site's license.

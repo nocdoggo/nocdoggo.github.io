@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="445" viewBox="0 0 500 445" role="img" aria-labelledby="title desc">
+  <title id="title">Two new queries after three cached tokens</title>
+  <desc id="desc">The last two rows of full attention read keys 0 to 3 and 0 to 4. Starting at row 0 instead reads only keys 0 and 0 to 1.</desc>
+  <rect width="500" height="445" rx="10" fill="#f4f1e7"/>
+  <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#213e34">
+    <text x="250" y="34" font-weight="bold">Full sequence</text>
+    <text x="86" y="66">Query</text>
+    <text x="250" y="66">Key position</text>
+    <text x="182" y="95">0</text>
+    <text x="139" y="126">0</text>
+    <rect x="167" y="104" width="30" height="28" rx="4" fill="#6c8977"/>
+    <rect x="201" y="104" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="235" y="104" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="269" y="104" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="303" y="104" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <text x="216" y="95">1</text>
+    <text x="139" y="158">1</text>
+    <rect x="167" y="136" width="30" height="28" rx="4" fill="#6c8977"/>
+    <rect x="201" y="136" width="30" height="28" rx="4" fill="#6c8977"/>
+    <rect x="235" y="136" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="269" y="136" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="303" y="136" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <text x="250" y="95">2</text>
+    <text x="139" y="190">2</text>
+    <rect x="167" y="168" width="30" height="28" rx="4" fill="#6c8977"/>
+    <rect x="201" y="168" width="30" height="28" rx="4" fill="#6c8977"/>
+    <rect x="235" y="168" width="30" height="28" rx="4" fill="#6c8977"/>
+    <rect x="269" y="168" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="303" y="168" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <text x="284" y="95">3</text>
+    <rect x="116" y="201" width="235" height="73" rx="5" fill="none" stroke="#87452f" stroke-width="2"/>
+    <text x="139" y="222">3</text>
+    <rect x="167" y="200" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="201" y="200" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="235" y="200" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="269" y="200" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="303" y="200" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <text x="318" y="95">4</text>
+    <text x="139" y="254">4</text>
+    <rect x="167" y="232" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="201" y="232" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="235" y="232" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="269" y="232" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="303" y="232" width="30" height="28" rx="4" fill="#213e34"/>
+    <text x="417" y="233">Keep</text>
+    <text x="417" y="257">rows 3, 4</text>
+    <path d="M22 287 H478" stroke="#bcc2b4"/>
+    <text x="130" y="317" font-weight="bold">Cached suffix</text>
+    <text x="77" y="346">0</text>
+    <text x="111" y="346">1</text>
+    <text x="145" y="346">2</text>
+    <text x="179" y="346">3</text>
+    <text x="213" y="346">4</text>
+    <text x="37" y="378">3</text>
+    <rect x="62" y="356" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="96" y="356" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="130" y="356" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="164" y="356" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="198" y="356" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <text x="37" y="410">4</text>
+    <rect x="62" y="388" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="96" y="388" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="130" y="388" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="164" y="388" width="30" height="28" rx="4" fill="#213e34"/>
+    <rect x="198" y="388" width="30" height="28" rx="4" fill="#213e34"/>
+    <text x="372" y="317" font-weight="bold">Restart at zero</text>
+    <text x="319" y="346">0</text>
+    <text x="353" y="346">1</text>
+    <text x="387" y="346">2</text>
+    <text x="421" y="346">3</text>
+    <text x="455" y="346">4</text>
+    <text x="279" y="378">0</text>
+    <rect x="304" y="356" width="30" height="28" rx="4" fill="#87452f"/>
+    <rect x="338" y="356" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="372" y="356" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="406" y="356" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="440" y="356" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <text x="279" y="410">1</text>
+    <rect x="304" y="388" width="30" height="28" rx="4" fill="#87452f"/>
+    <rect x="338" y="388" width="30" height="28" rx="4" fill="#87452f"/>
+    <rect x="372" y="388" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="406" y="388" width="30" height="28" rx="4" fill="#dedfd4"/>
+    <rect x="440" y="388" width="30" height="28" rx="4" fill="#dedfd4"/>
+  </g>
+</svg>

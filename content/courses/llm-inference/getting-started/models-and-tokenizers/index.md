@@ -235,6 +235,8 @@ When you switch checkpoints, check these parts of the input pipeline:
 - Which tokens separate the two parts of a sequence pair?
 - Does every ID have a row in the embedding table?
 
+Next, [compare attention designs](/courses/llm-inference/attention/). We’ll start with a batch of tokens like the ones above and check which positions the model can actually use.
+
 ---
 
 *Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html). Figures are credited to their original sources. Third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

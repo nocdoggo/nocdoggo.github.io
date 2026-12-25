@@ -50,6 +50,8 @@ Suppose the next word is “It.” The new position can draw on “dog.” In a 
 
 Can you explain why two models might count the same sentence differently? Which vectors can the model keep when you add a word? Which calculation has to run again?
 
+Next, [compare attention designs](/courses/llm-inference/attention/). Try giving “It” access only to its nearest neighbor. Can the last layer still read “dog” directly?
+
 For practical decisions, see the [overview](/courses/llm-inference/overview/), [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/).
 
 *Adapted from my [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html). See the [figure credits](#license).*

@@ -1,13 +1,22 @@
+{{ $tracks := slice
+  (dict "path" "first-steps" "id" "first-steps" "nav" "Your first reply" "title" "Inference, step by step" "description" "Follow one question through a chatbot. You can do all seven lessons on paper or use Python for the timing exercise.")
+  (dict "path" "getting-started" "id" "foundations" "nav" "Inside the model" "title" "Inside the model" "description" "Turn a sentence into vectors. See why a translator needs attention and build one Transformer layer in PyTorch.")
+  (dict "path" "attention" "id" "attention" "nav" "Attention design" "title" "Attention design" "description" "Follow the same query through different attention layers. Check which answers should agree and measure what each design costs.")
+  (dict "path" "systems" "id" "serving-systems" "nav" "Serving systems" "title" "Serving systems" "description" "Follow the keys and values into a server. Try batching, work through FlashAttention by hand and measure the wait for a reply.")
+  (dict "path" "overview" "id" "operations" "nav" "Latency and cost" "title" "Latency and cost" "description" "Find out why a reply is slow and what each completed request costs.")
+}}
 <div class="tutorial-library">
-  <header class="editorial-wrap library-header" data-pagefind-body><p class="eyebrow">Tutorials / LLM inference</p><h1 data-pagefind-meta="title">How language models<br>answer questions</h1><p>What happens after you press Send? Follow one reply from the first token to the last. If you already know how tokens work, try the KV cache lessons. Neither path needs a GPU.</p><div class="profile-actions"><a class="editorial-button" href="/courses/llm-inference/first-steps/">Start with the basics <span aria-hidden="true">↗</span></a><a class="editorial-button button-outline" href="/courses/llm-inference/systems/prefill-and-kv-cache/#kv-cache-calculator">KV cache calculator <span aria-hidden="true">↗</span></a></div></header>
-  <div class="library-roadmap"><div class="editorial-wrap"><p class="small-label">Reading paths</p><nav aria-label="Tutorial reading paths"><a href="#first-steps"><span>01</span> Your first reply</a><a href="#foundations"><span>02</span> Inside the model</a><a href="#serving-systems"><span>03</span> Serving systems</a><a href="#operations"><span>04</span> Latency and cost</a></nav></div></div>
+  <header class="editorial-wrap library-header" data-pagefind-body><p class="eyebrow">Tutorials / LLM inference</p><h1 data-pagefind-meta="title">How language models<br>answer questions</h1><p>What happens after you press Send? Follow a reply from the first token to the last. If you already know how tokens work, try comparing attention designs or estimating how much memory a conversation needs.</p><div class="profile-actions"><a class="editorial-button" href="/courses/llm-inference/first-steps/">Start with the basics <span aria-hidden="true">↗</span></a><a class="editorial-button button-outline" href="/courses/llm-inference/systems/prefill-and-kv-cache/#kv-cache-calculator">KV cache calculator <span aria-hidden="true">↗</span></a></div></header>
+  <div class="library-roadmap"><div class="editorial-wrap"><p class="small-label">Reading paths</p><nav aria-label="Tutorial reading paths">
+    {{ range $i, $track := $tracks }}
+      <a href="#{{ $track.id }}"><span>{{ printf "%02d" (add $i 1) }}</span> {{ $track.nav }}</a>
+    {{ end }}
+  </nav></div></div>
   <div class="editorial-wrap tutorial-tracks">
-    {{ $tracks := slice (dict "path" "courses/llm-inference/first-steps" "id" "first-steps" "number" "01" "title" "Inference, step by step" "description" "Follow one question through a chatbot. You can do all seven lessons on paper or use Python for the timing exercise.") (dict "path" "courses/llm-inference/getting-started" "id" "foundations" "number" "02" "title" "Inside the model" "description" "Work through attention, embeddings and tokenization with equations and code.") (dict "path" "courses/llm-inference/systems" "id" "serving-systems" "number" "03" "title" "Serving systems" "description" "Start with the KV cache and batching. Compute FlashAttention by hand, then test how precision and decoding choices affect a server.") (dict "path" "courses/llm-inference/overview" "id" "operations" "number" "04" "title" "Latency and cost" "description" "Find out why a reply is slow and what each completed request costs.") }}
-    {{ range $tracks }}
-      {{ $track := . }}
-      {{ with site.GetPage .path }}
+    {{ range $i, $track := $tracks }}
+      {{ with site.GetPage (printf "courses/llm-inference/%s" $track.path) }}
         <section class="tutorial-track" id="{{ $track.id }}" aria-labelledby="{{ $track.id }}-heading">
-          <div class="track-intro"><p class="eyebrow">Part {{ $track.number }}</p><h2 id="{{ $track.id }}-heading">{{ $track.title }}</h2><p>{{ $track.description }}</p><a href="{{ .RelPermalink }}">Introduction <span aria-hidden="true">↗</span></a></div>
+          <div class="track-intro"><p class="eyebrow">Part {{ printf "%02d" (add $i 1) }}</p><h2 id="{{ $track.id }}-heading">{{ $track.title }}</h2><p>{{ $track.description }}</p><a href="{{ .RelPermalink }}">Introduction <span aria-hidden="true">↗</span></a></div>
           <ol class="chapter-list">
             {{ range .RegularPages.ByWeight }}
               <li><a href="{{ .RelPermalink }}"><div><h3>{{ .LinkTitle }}</h3>{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}</div><span class="chapter-meta">{{ .ReadingTime }} min <span aria-hidden="true">↗</span></span></a></li>
@@ -17,5 +26,5 @@
       {{ end }}
     {{ end }}
   </div>
-  <div class="editorial-wrap library-provenance"><p>I adapted the foundations and practical guides from my <a href="https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html">original LLM Inference Wiki</a>. I wrote the beginner and serving lessons for this site. You’ll find credits alongside the figures.</p><a href="/courses/llm-inference/">About this collection <span aria-hidden="true">↗</span></a></div>
+  <div class="editorial-wrap library-provenance"><p>I adapted the foundations and practical guides from my <a href="https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html">original LLM Inference Wiki</a>. I wrote the beginner, attention design and serving lessons for this site. You’ll find credits alongside the figures.</p><a href="/courses/llm-inference/">About this collection <span aria-hidden="true">↗</span></a></div>
 </div>

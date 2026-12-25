@@ -23,6 +23,8 @@ If you’ve used a chatbot, you can start with [Prefill and KV Cache](/courses/l
 
 For more detail on the model, see [Transformers](/courses/llm-inference/getting-started/transformer-models/), [attention](/courses/llm-inference/getting-started/attention/), [tokens and embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/) and [tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/).
 
+Coming from [Attention Design](/courses/llm-inference/attention/)? Keep the eight KV heads from that example. We’ll see how the server allocates their histories when requests arrive at different times.
+
 ## Recommended reading order
 
 | Step | Chapter | Question to answer |

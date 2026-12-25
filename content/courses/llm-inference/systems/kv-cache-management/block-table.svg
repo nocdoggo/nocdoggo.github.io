@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="442" viewBox="0 0 600 442" role="img" aria-labelledby="title desc">
+  <title id="title">Six logical blocks occupy four physical blocks</title>
+  <desc id="desc">In order, A uses P2, P0 and P3. B uses P2, P0 and P1. Each physical block holds keys and values for two positions.</desc>
+  <rect width="600" height="442" rx="16" fill="#f7f5ee"/>
+  <g font-family="Arial, sans-serif" fill="#243c32">
+    <text x="28" y="42" font-size="28" font-weight="bold">Block tables in token order</text>
+    <g text-anchor="middle" font-size="22">
+      <text x="169" y="87">First pair</text><text x="330" y="87">Second</text><text x="491" y="87">Third</text>
+      <g fill="#214338"><rect x="94" y="103" width="150" height="126" rx="10"/><rect x="255" y="103" width="150" height="126" rx="10"/></g>
+      <g fill="#eddacd"><rect x="416" y="103" width="150" height="57" rx="10"/><rect x="416" y="172" width="150" height="57" rx="10"/></g>
+      <path d="M94 166H405" stroke="#f7f5ee" stroke-width="12"/>
+      <g font-size="26" font-weight="bold"><text x="51" y="141">A</text><text x="51" y="210">B</text>
+        <g fill="white"><text x="169" y="141">P2</text><text x="330" y="141">P0</text><text x="169" y="210">P2</text><text x="330" y="210">P0</text></g>
+        <text x="491" y="141">P3</text><text x="491" y="210">P1</text>
+      </g>
+    </g>
+    <text x="28" y="285" font-size="28" font-weight="bold">Physical pool</text>
+    <g text-anchor="middle" font-size="23">
+      <rect x="28" y="305" width="128" height="113" rx="10" fill="#214338"/><rect x="166" y="305" width="128" height="113" rx="10" fill="#eddacd"/><rect x="304" y="305" width="128" height="113" rx="10" fill="#214338"/><rect x="442" y="305" width="128" height="113" rx="10" fill="#eddacd"/>
+      <g fill="white"><text x="92" y="335" font-weight="bold">P0</text><text x="92" y="370">33, 44</text><text x="92" y="403">Shared</text><text x="368" y="335" font-weight="bold">P2</text><text x="368" y="370">11, 22</text><text x="368" y="403">Shared</text></g>
+      <text x="230" y="335" font-weight="bold">P1</text><text x="230" y="370">81, 82</text><text x="230" y="403">B only</text><text x="506" y="335" font-weight="bold">P3</text><text x="506" y="370">71, 72</text><text x="506" y="403">A only</text>
+    </g>
+  </g>
+</svg>

@@ -11,13 +11,13 @@ authors: [me]
 summary: "Follow a chatbot reply from formatted messages through token prediction, incremental generation, streaming, and stopping."
 ---
 
-**First-minute takeaway:** A chatbot usually builds a reply by predicting and choosing the next **token**, a text unit or special marker, not by finding a finished answer in a database. It processes the supplied input, or **prompt**, then extends the reply using what it has already generated. Showing that reply gradually is a separate delivery choice.
+A chatbot builds a reply one **token** at a time. A token might be a word, a fragment or a special marker. The model reads your input, called a **prompt**, and predicts what could come next. Once it picks a token, that choice becomes part of the input for the next prediction.
 
-![A request moves from prompt preparation to prefill, repeated decode, and a stopping condition; tokens can stream during generation.](request-flow.svg)
+![Prompt preparation leads to prefill and repeated decode steps. Tokens can stream until generation stops.](request-flow.svg)
 
-*The ordinary generation path. Streaming delivers the output; it is not an extra model-computation phase.*
+*Streaming changes when you see the answer. The model can perform the same calculations either way.*
 
-## Training changes the model; inference uses it
+## Training changes the model and inference uses it {#training-changes-the-model-inference-uses-it}
 
 A model contains **parameters**, also called **weights**: learned numbers that shape its calculations. **Training** adjusts these numbers using examples. Further training for a particular task also changes learned parameters.
 
@@ -38,7 +38,7 @@ Start with the familiar action: you type a message and press send. Behind the ch
 
 Choosing is distinct from predicting. A selection rule might take the highest-probability token, or **sample**, meaning draw a token according to probabilities. Generation settings can modify that choice.[^generation]
 
-The calculation is not a search through a database of complete answers. A model can reproduce memorized text, but next-token prediction is not automatic fact checking. A surrounding application can search documents and supply their contents; that is additional work outside this basic generation loop.
+Predicting the next token does not verify facts. An application can also search documents and supply evidence, but that search is a separate step.
 
 ## Continue, deliver, and stop
 
@@ -46,17 +46,17 @@ After choosing the first token, the system feeds it back into the model. **Incre
 
 Earlier computations are commonly retained in a **cache**, meaning stored results that can be reused. The model can then process the newly selected token without recomputing every earlier position from scratch. This does not remove the dependence on previous output.
 
-The tokenizer also converts generated IDs back into text. That conversion is sometimes called decoding too; here, *incremental decode* refers to the model's generation steps, not just converting numbers into readable text.
+The tokenizer converts the generated IDs back into text. You may see that conversion called decoding too. Here, *incremental decode* means the model steps that generate the rest of a reply.
 
 **Streaming** delivers partial text before the full reply finishes. Delivery can overlap the generation loop, starting after the first output becomes available. An **API**, the interface through which an application talks to a service, may buffer several tokens into one chunk. One visible update therefore need not equal one model step or one word.
 
-Generation stops when a stopping condition is met: perhaps an **end-of-sequence token**, a special ID marking completion; a configured stop pattern; or the output-length limit. Reaching a length limit can leave a sentence unfinished; the limit is not a promise of a complete answer.
+Generation stops when the model selects an **end-of-sequence token**, the service recognizes a stop pattern or the reply hits its length limit. If the limit comes first, the last sentence can end halfway through.
 
 ## Worked hypothetical example: four in, three out
 
 Assume the entire formatted prompt contains four token IDs: `[11, 22, 33, 44]`. We allow three output tokens, chosen here as `[71, 72, 73]`. Invented display pieces for those outputs are `Sun`, `ny`, and `.`.
 
-**This is NOT a real tokenizer mapping.** The IDs and text pieces only illustrate the sequence of work.
+The IDs and text pieces are invented for this example.
 
 | Model pass | New IDs processed | Token selected afterward |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 title: "Batching and Scheduling"
 linkTitle: "Batching and Scheduling"
 type: docs
-weight: 32
+weight: 34
 toc: true
 show_date: false
 show_date_updated: false
@@ -11,13 +11,13 @@ authors: [me]
 summary: "Understand continuous batching, chunked prefill, paged KV storage, and the latency tradeoffs behind a serving scheduler."
 ---
 
-A serving engine does not merely call a model repeatedly. It chooses which requests advance, how much work each receives, and where their state lives. Those choices determine whether a short chat request is responsive while a long document is being processed. Start with the [KV-memory budget](/courses/llm-inference/systems/prefill-and-kv-cache/): a scheduler cannot admit unlimited work simply because another request has arrived.
+Request C is waiting for a block. B has just finished, but A still has three tokens to go. Does C start now or wait for A? The answer depends on how the server forms batches and whether it has enough [cache space](/courses/llm-inference/systems/kv-cache-management/).
 
 ## Static batches versus changing membership
 
 A **static batch** groups requests and keeps that membership until the batch finishes. It is simple and can work well for offline jobs with similar lengths. But if one request needs a short answer and another needs hundreds of tokens, finished members cannot necessarily be replaced. Padding or inactive positions may consume resources, and new work waits outside the batch.
 
-**Continuous batching**, also called iteration-level batching, revisits membership between model iterations. Completed requests leave; waiting requests may enter when token, sequence, and memory budgets permit. The PagedAttention paper explains why this is a better fit for variable-length generation.[^paged]
+**Continuous batching**, also called iteration-level batching, gives the scheduler another chance to choose requests after each iteration. Finished requests leave. New ones can enter if the server has enough room for their tokens, sequences and KV data.[^paged]
 
 Continuous batching is not equivalent to collecting more HTTP requests in a fixed waiting window. Nor does it mean interrupting an executing GPU kernel halfway through. Admission normally happens at scheduling boundaries. A request can still wait many iterations when the engine lacks capacity or policy favors other work.
 
@@ -30,18 +30,18 @@ Continuous batching is not equivalent to collecting more HTTP requests in a fixe
 
 ### A tiny illustrative queue timeline
 
-Assume two decode slots. A and B are ready before round 1 and need four and one **remaining** tokens respectively. C becomes ready before round 2 and needs two. Prompt processing is deliberately omitted. Each normalized round advances each scheduled sequence by one token; rounds are not equal-duration GPU measurements.
+There are two decode slots. A needs four more tokens and B needs one. C arrives before round 2 and needs two. Ignore prefill for this example. Each active sequence advances by one token per round. The rounds need not take equal time.
 
 | Round | Static membership | C's state | Continuous membership | C's state |
 | --- | --- | --- | --- | --- |
-| 1 | A1, B1; B finishes | Not ready | A1, B1; B finishes | Not ready |
+| 1 | A1, B1 (B finishes) | Not ready | A1, B1 (B finishes) | Not ready |
 | 2 | A2, empty | Waiting | A2, C1 | Running |
-| 3 | A3, empty | Waiting | A3, C2; C finishes | Done |
-| 4 | A4, empty; A finishes | Waiting | A4, empty; A finishes | Done |
+| 3 | A3, empty | Waiting | A3, C2 (C finishes) | Done |
+| 4 | A4, empty (A finishes) | Waiting | A4, empty (A finishes) | Done |
 | 5 | C1, empty | Running | No work | Done |
-| 6 | C2, empty; C finishes | Done | No work | Done |
+| 6 | C2, empty (C finishes) | Done | No work | Done |
 
-Both policies produce seven useful token-slot advances. Static membership leaves five empty slot-rounds before all work finishes; continuous membership leaves one. This illustrates replacement, not a claimed speedup. In a real system, changing batch size changes iteration duration, and C's prefill also competes for resources.
+Both schedules produce seven tokens. A static batch leaves five slots unused across six rounds, while continuous batching leaves one across four rounds. The table counts opportunities to do work. To measure time saved, we would also need the duration of each round and the cost of prefilling C.
 
 ## Chunked prefill limits uninterrupted work
 
@@ -49,7 +49,7 @@ Consider an existing stream waiting for its next decode step while a large promp
 
 Chunking preserves attention to the earlier prefix. It does not truncate the prompt, reset positions, or divide the request into independent documents. Later chunks use cached earlier positions with the correct causal mask. The request generally cannot produce its first output until the necessary prompt processing finishes.
 
-vLLM's V1 optimization guide describes a decode-prioritized policy that uses the remaining per-iteration token budget for prefill chunks.[^tuning] The exact policy and supported combinations depend on the installed version; the underlying tradeoff is broader than a particular default.
+The vLLM V1 guide describes a policy that schedules decode work first and uses the remaining token budget for prefill chunks.[^tuning] Check the policy for your installed version.
 
 For a **hypothetical accounting example**, let the iteration budget be 512 new token positions. Thirty-two ordinary decode sequences consume 32 positions, leaving at most 480 for prefill. A 1,200-token uncached prompt could be processed as 480, 480, and 240 positions if those decode demands persist and no other constraint intervenes. It still performs 1,200 positions of prefill work. A smaller chunk bounds competing work per iteration but may postpone that prompt's first token.
 
@@ -66,15 +66,15 @@ These techniques both improve memory behavior, but at different levels:
 | Continuous batching | Which requests advance in an iteration | A guarantee that every request meets its deadline |
 | Chunked prefill | How much prompt work runs before scheduling again | A smaller semantic context |
 
-PagedAttention maps logical token blocks to physical KV blocks that need not be contiguous. Blocks can be allocated on demand, shared where valid, and reclaimed when safe. With a hypothetical 16-token block size, lengths 17 and 31 occupy 32 slots each: 64 allocated slots for 48 live positions. Paging limits this kind of tail waste; it does not eliminate it. The paper also discusses reference counting, copy-on-write, and preemption.[^paged]
+PagedAttention reads KV blocks through a [block table](/courses/llm-inference/systems/kv-cache-management/#build-a-block-table), so the blocks need not sit next to each other. With 16 slots per block, separate histories of 17 and 31 tokens each occupy 32 slots. That leaves 16 slots unused across the two histories.[^paged]
 
-FlashAttention computes dense attention using tiling and an online softmax reduction, avoiding materialization of the full quadratic attention-score matrix in high-bandwidth memory.[^flash] Its dense algorithm is exact attention rather than a context-dropping approximation, although floating-point operation order can affect numerical results. Dense arithmetic still grows quadratically during full-sequence attention. Paging and IO-efficient attention kernels can coexist; compatibility is an implementation question, not an either/or conceptual choice.
+FlashAttention computes attention in tiles and updates the softmax as it goes. It avoids writing the entire attention-score matrix to high-bandwidth memory.[^flash] It still considers every allowed position, so the arithmetic of dense full-sequence attention grows quadratically. Floating-point rounding can differ. A compatible kernel can use both tiling and paged storage.
 
 ## Head-of-line blocking and fairness
 
 **Head-of-line blocking** occurs when work at the front prevents other ready work from progressing. It appears at several levels: a static batch waits for its longest response, a long prefill delays decode, or a memory-hungry queued request prevents smaller ones from being admitted under strict FIFO.
 
-Bypassing a large request can improve short-request latency but starve large requests. Decode priority can protect active streams while new requests accumulate. Priority classes, aging, bounded queues, and reserved service shares can help, but none create more compute. Cancellation must release state promptly; otherwise abandoned requests consume the very capacity intended for live users.
+Bypassing a large request can improve short-request latency but starve large requests. Decode priority can protect active streams while new requests accumulate. Priority classes, aging, bounded queues, and reserved service shares can help, but none create more compute. Cancellation must release state promptly. Otherwise abandoned requests consume the very capacity intended for live users.
 
 Memory pressure adds another feedback loop. Too many admitted sequences grow their KV caches, trigger preemption or recomputation, and extend latency. vLLM documents that recomputation can harm end-to-end performance.[^tuning] Raising the memory allocation ceiling blindly is not a substitute for checking physical headroom and co-located workloads.
 
@@ -86,11 +86,11 @@ Use a fixed model, tokenizer, sampling policy, hardware allocation, and arrival 
 
 | Variable | Illustrative comparison | Keep fixed / observe |
 | --- | --- | --- |
-| Workload | 256 versus 4,096 input tokens; 128 versus 512 requested output tokens | Check context limits; record actual lengths and stopping |
-| Active-sequence cap | 4, 8, then 16 if safe | Same arrival rate; observe queue wait and KV pressure |
-| Prefill allowance | Small, medium, large supported token budgets | Same sequence cap; observe TTFT and decode-gap tails |
-| Prefix reuse | Controlled cold versus reusable prefixes | Same trust scope; record reused tokens and residency |
-| Arrival pattern | Steady arrivals versus a bounded burst | Same workload mixture; observe recovery and rejection |
+| Workload | 256 or 4,096 input tokens with 128 or 512 requested outputs | Record actual lengths and stop reasons |
+| Active sequences | 4, 8, then 16 if capacity permits | Fix arrival rate and measure wait time and cache pressure |
+| Prefill allowance | Small, medium and large token budgets | Fix the sequence cap and measure TTFT and long gaps |
+| Prefix reuse | Cold and warm prefixes | Fix the trust scope and count reused and resident tokens |
+| Arrival pattern | Steady or a bounded burst | Fix the workload mix and measure recovery and rejection |
 
 Change one factor first, then test interactions near the useful operating region. Include short/long mixtures: uniform prompts can hide interference. Repeat runs and report request counts, percentiles, errors, preemptions, and memory, not only averages. Stop increasing load if queues grow without recovery, memory headroom disappears, or predefined error limits are crossed.
 
@@ -102,4 +102,4 @@ The desired result is a sustainable operating point with acceptable tails and ex
 [^flash]: Dao et al., [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/html/2205.14135v2), especially §§2–3.
 [^tuning]: vLLM, [Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/), especially Preemption and Chunked Prefill. Consult documentation matching the deployed version.
 
-**Previous:** [Prefill and KV Cache](/courses/llm-inference/systems/prefill-and-kv-cache/) · **Next:** [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/).
+**Previous:** [Prefix Trees and Cache Graphs](/courses/llm-inference/systems/kv-cache-graphs/) · **Next:** [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/).

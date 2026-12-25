@@ -8,113 +8,115 @@ show_date: false
 show_date_updated: false
 show_read_time: true
 authors: [me]
-summary: "Follow a request through prefill and decode, estimate KV memory, and reuse prefixes without crossing trust boundaries."
+summary: "Follow four input tokens through attention and two decode steps. Work out what the model saves and how much memory it takes."
 ---
 
-A language model does not perform the same work before and after its first output token. Understanding that boundary explains why shortening a prompt, reducing output length, and changing concurrency solve different problems. This chapter follows a decoder-only, causal Transformer with ordinary full attention. Sliding-window and other architectures need adjustments described below.
+Suppose you ask a model a question and it starts to answer. By the time it writes the tenth word, does it have to read your whole question again?
+
+In a sense, yes. Each new word can still depend on the first. But the model can save some of the work it did when it first read your question. Those saved numbers are the **key and value cache**, or **KV cache**.
+
+This is the first of three lessons. We’ll follow one reply, [fit two replies into a small memory pool](/courses/llm-inference/systems/kv-cache-management/), then [use graphs to decide which work they can share](/courses/llm-inference/systems/kv-cache-graphs/). You can do the examples on paper.
+
+## What a key and a value do
+
+A **token** is one unit of input. It might be a word, part of a word or even punctuation. A tokenizer assigns each token an ID. The model converts these IDs into lists of numbers called vectors. Each **layer** updates the vectors and passes them to the next layer.
+
+Think about the sentence “I left the keys on the table because it was empty.” To make sense of *it*, the model can draw information from *table*. **Attention** is the calculation that decides how much information to take from each available position. Within one attention head, the model makes three vectors for each position:
+
+* A **query** represents what this position is looking for.
+* A **key** gives other positions something to compare their queries with.
+* A **value** carries the information a position contributes if it gets attention.
+
+For a tiny numerical example, suppose two positions receive attention weights of 0.75 and 0.25. If their values are `[4, 0]` and `[0, 8]`, the result is `0.75 × [4, 0] + 0.25 × [0, 8] = [3, 2]`. The keys helped choose the weights. The values supplied the numbers we added.
+
+In scaled dot-product attention, the model takes the dot product of the current query with each allowed key, divides by the square root of the head dimension and uses softmax to turn those scores into weights. For the vector math, see [Attention Mechanisms](/courses/llm-inference/getting-started/attention/).
+
+### Why the old keys and values still work
+
+We’ll use a decoder-only Transformer with ordinary causal attention and fixed model settings. The **causal mask** prevents a position from seeing tokens that come after it. Adding *empty* cannot change what *table* saw in any earlier layer. Each layer can therefore keep the keys and values it computed for *table*.[^cache]
+
+The next position has its own query. It compares that new query with the stored keys and its own key. It needs the old values to compute the answer, but it has no use for the old queries or their attention weights. That’s why the cache keeps K and V at each layer instead of a growing square table of attention scores.
 
 ## Two phases, one growing sequence
 
-During **prefill**, all prompt token IDs are already known. The model processes their positions in parallel within each layer, subject to a causal mask: a position cannot attend to later positions. It computes keys and values for the prompt and produces the logits used to select the first output token. Parallel processing does not mean removing the causal dependency between layers.
+Take the invented token IDs from [How a Reply Is Made](/courses/llm-inference/first-steps/how-a-reply-is-made/). Our prompt is `[11, 22, 33, 44]`. Assume the reply consists of `[71, 72, 73]`. These are examples, not a real tokenizer’s vocabulary.
 
-During ordinary **decode**, the newly selected token becomes the next input. Its keys and values are appended to the cache, and its query attends to the preceding cached state and its own position. The resulting logits select another token. Future output tokens are unknown, so these decode iterations are sequential within a request. The PagedAttention paper describes this prompt/generation split explicitly.[^paged]
+**Prefill.** The model knows all four prompt tokens up front. It can process their positions in parallel within a layer while respecting the causal mask. It saves four pairs of keys and values per KV head. The final position produces scores for possible next tokens, and the selection rule picks `71`.
 
-| Property | Prefill | Ordinary decode |
-| --- | --- | --- |
-| New positions processed | Many known prompt positions | Usually one per active sequence per iteration |
-| Main opportunity | Large matrix operations and efficient attention | Reuse weights across requests and reuse past KV |
-| User-visible effect | A major contributor to first-token delay | A major contributor to gaps between output tokens |
-| State growth | Populate prompt KV | Append processed output-token KV |
+**Decode.** Feed `71` back in. The model computes its new key and value, appends them to the four saved pairs and attends to all five positions. This pass selects `72`. Feeding in `72` selects `73`, and we stop.[^paged]
 
-Prefill often has higher arithmetic intensity; small-batch decode often encounters memory-bandwidth limits. These are tendencies, not universal laws. Long-context attention, large batches, communication, and CPU scheduling can change the bottleneck. A long time to first token also includes queueing and transport, not just prefill.
+![The three passes store four, five and six positions. Each selected token enters the cache only if it becomes input on the next pass.](kv-timeline.svg)
 
-For a prompt of 100 tokens and a response of 4 tokens, ordinary generation can use one prefill plus three subsequent decode passes. Immediately after selecting the fourth output, the cache may contain only 103 processed positions: the last selected token need not have been fed back. Capacity planning can conservatively reserve all 104 positions. This distinction prevents both timing and cache-accounting off-by-one errors.
+*The reply contains three tokens, but only two have gone back through the model. Token 73 is visible to the reader and still absent from the cache.*
+
+Without a cache, a simple implementation would process `4 + 5 + 6 = 15` positions across the three passes. With a cache it processes `4 + 1 + 1 = 6` new positions. That ratio is **not a speedup estimate**. In the last pass each new query still reads six keys and six values. For dense attention the work of that read grows with context length.
+
+This distinction matters when you measure a service. A long prompt can delay the first token. A long history can also slow the tokens that follow, even with a warm cache. Queueing and network delays contribute to the time a reader sees.
 
 ## Derive the memory budget
 
-A KV cache stores **keys and values**, not a saved attention-score matrix. For uniform layers, equal sequence lengths, no sharing, and equal key/value dimensions, its logical payload is:
+Start with a single token. Each layer saves a key and a value for each KV head. Multiply by the number of elements in each vector and the bytes per element.
 
 ```text
-M_KV = 2 × B × L × H_kv × d_h × T × s  bytes
+bytes per token = 2 × L × H_kv × d_h × s
+KV payload      = bytes per token × B × T
 ```
 
-| Symbol | Meaning |
+| Symbol | What to count |
 | --- | --- |
-| 2 | Separate key and value tensors |
-| B | Number of live sequences, including separate candidate branches |
-| L | Number of attention layers |
-| H_kv | KV heads per layer, not necessarily query heads |
-| d_h | Elements per head for each key or value |
-| T | Cached token positions per sequence, prompt plus processed continuation |
-| s | Bytes per stored element; 2 for FP16 or BF16 payload |
+| L | Attention layers |
+| H_kv | Key and value heads per layer |
+| d_h | Elements in one key or value vector |
+| s | Bytes per element, typically 2 for FP16 or BF16 |
+| B | Independent sequences, including separate candidate replies |
+| T | Positions already processed per sequence |
 
-Multiply the elements for one token by the number of retained tokens. For unequal lengths, replace `B × T` by `sum(T_i)` over live sequences. For heterogeneous layers, sum each layer's head count, dimension, storage size, and retained length separately. Encoder-decoder cross-attention and model-specific compressed states require their own accounting.
-
-This equation is **not total device memory**. Add model weights, temporary activations, attention workspaces, communication buffers, graph allocations, allocator overhead, and safety headroom. Quantized caches also need scales and sometimes unquantized residual regions. A preallocated pool may look full in device telemetry while many blocks remain available to the serving engine.
+This calculation assumes uniform full-attention layers, equal key and value sizes, equal lengths and no sharing. For different lengths, replace `B × T` with the sum of the retained lengths. For different layer types, calculate their storage separately and add it up.
 
 ### Worked hypothetical example
 
-Assume four independent sequences, 32 full-attention layers, 8 KV heads, head dimension 128, and two-byte cache elements. Each sequence currently retains 4,096 positions. These are teaching assumptions, not specifications or measurements of a named model.
+Consider 32 layers, 8 KV heads, 128 elements per head and two bytes per element. Each of four independent requests has processed 4,096 tokens.
 
 ```text
-One cached token across all layers:
-2 × 32 × 8 × 128 × 2 = 131,072 bytes = 128 KiB
-
-One sequence:
-131,072 × 4,096 = 536,870,912 bytes = 512 MiB
-
-Four sequences:
-4 × 536,870,912 = 2,147,483,648 bytes = 2 GiB
+One token:     2 × 32 × 8 × 128 × 2 = 131,072 bytes = 128 KiB
+One request:   4,096 × 128 KiB = 512 MiB
+Four requests: 4 × 512 MiB = 2 GiB
 ```
 
-Here KiB, MiB, and GiB mean powers of 1,024. Extending every sequence by another 1,024 cached positions adds `4 × 1,024 × 128 KiB = 512 MiB`. The total becomes 2.5 GiB before overhead. If there were exactly 3 GiB available **for payload alone**, 24,576 positions would fit across these sequences. That arithmetic ceiling is not a safe admission limit: unfinished requests can grow, and physical blocks round allocations upward.
+KiB, MiB and GiB use powers of 1,024. If every request grows by another 1,024 positions, add `4 × 1,024 × 128 KiB = 512 MiB`. That brings the total to 2.5 GiB. The weights and temporary working memory still have to fit somewhere.
 
 ## Why GQA changes the answer
 
-In multi-head attention, each query head has its own KV head. **Grouped-query attention (GQA)** lets several query heads share a KV head; multi-query attention uses only one KV head. The GQA paper defines this intermediate grouping.[^gqa] Read the checkpoint configuration rather than inferring cache size from hidden width alone.
+With **multi-head attention**, every query head has its own KV head. **Grouped-query attention** (GQA) lets several query heads use one KV head. In **multi-query attention**, all query heads use a single KV head.[^gqa] Here is what happens if we change only the number of KV heads in our example.
 
-Holding everything else in the example fixed gives:
-
-| Attention layout | Query heads | KV heads | Four-sequence KV payload |
+| Layout | Query heads | KV heads | Four requests |
 | --- | ---: | ---: | ---: |
 | Multi-head | 32 | 32 | 8 GiB |
 | Grouped-query | 32 | 8 | 2 GiB |
-| Multi-query | 32 | 1 | 0.25 GiB |
+| Multi-query | 32 | 1 | 256 MiB |
 
-Fewer KV heads reduce storage and potential KV traffic, not all model computation by the same factor. GQA is an architectural property, not permission to discard heads from an existing checkpoint at serving time. Quality and kernel efficiency still depend on the model and implementation.
+Read the KV head count from the model configuration. Changing it in a memory estimate won’t turn an existing checkpoint into a GQA model. Even when several heads share keys and values, each query still computes its own attention weights.
 
 ## Logical contents versus physical allocation
 
-Hugging Face distinguishes caches that grow dynamically from static caches that reserve a maximum shape.[^hf] Static shapes can help compilation but may reserve unused positions. For sliding-window layers, retained KV stops growing at the window limit; do not multiply every layer by the full conversation length. A hybrid model may have both windowed and full-attention layers.
-
-Paged allocation instead assigns fixed-size physical blocks as needed. For a hypothetical 16-token block size, 33 cached positions require 3 blocks, or 48 slots. Fifteen slots remain unused in the last block. Paging reduces reservation waste and supports sharing; it does not make a cached token's key and value vectors disappear.
+Our six processed tokens need `6 × 128 KiB = 768 KiB` of KV data. If the server hands out space in groups of four tokens, it must reserve eight slots, or 1 MiB. The two spare slots explain the gap. We’ll see how the server uses them in [KV Cache Management](/courses/llm-inference/systems/kv-cache-management/).
 
 ## Prefix reuse is also an isolation decision
 
-A prefix cache reuses earlier prefill work when a new request has the same computational prefix. It is not a cache of complete answers. The new suffix still needs processing, and subsequent decode still attends to the prefix.
-
-Matching visible text is insufficient. Reuse requires compatible token IDs, positions, masks, model weights, adapters, and other inputs affecting the cached states. A different chat template can change tokenization; a matching image placeholder cannot stand in for a different image. Keep cache namespaces tied to model and input-processing revisions, and invalidate incompatible entries after updates.
-
-vLLM's design hashes full blocks with their preceding prefix and additional identifiers, including adapter or multimodal information and an optional cache salt.[^prefix] Treat shared blocks as immutable until a safe copy-on-write operation; one continuation must not overwrite another's history.
-
-There is also a privacy issue: a cache hit can reveal information through timing even if no cache tensor is returned. Scope reuse to an authorized tenant or trust group. A trusted gateway should assign and enforce isolation identifiers rather than trusting arbitrary caller-chosen values. Salting is not encryption, authentication, or a retention policy. Restrict cache telemetry and storage access, define eviction and deletion behavior, and test that unrelated tenants cannot obtain cross-tenant hits.
+A second request with the same opening may be able to reuse the first request’s work. Matching words are only a starting point. The token IDs, model, positions and other inputs must agree, and the service must permit sharing. [Prefix Trees and Cache Graphs](/courses/llm-inference/systems/kv-cache-graphs/) shows why even identical text can miss the cache.
 
 ## Diagnostic checklist
 
-1. **Count actual tokens.** Include templates, retrieval context, and output limits; characters are not tokens.
-2. **Identify the phase.** Separate queue wait, prefill, first-token delivery, and later decode gaps before selecting an optimization.
-3. **Reconcile memory.** Compare predicted live KV payload with allocated blocks, reusable prefix blocks, and total device usage.
-4. **Check growth.** Record active sequences, candidate branches, context lengths, and preemptions over time, not just at startup.
-5. **Test reuse honestly.** Compare cold and warm prefixes while keeping suffixes and output limits comparable; report reused tokens, not merely hit requests.
-6. **Inspect correctness and isolation.** Verify masks, positions, revision invalidation, and trust-boundary separation before relying on cache savings.
+* **Which tokens have actually run?** For 100 prompt tokens and four selected outputs, the last pass may leave only 103 positions in the cache. Budget for 104 if the service might continue.
+* **Where is the wait?** Separate the wait for the first token from gaps later in the reply.
+* **What does the memory number include?** Compare the calculated KV payload with the allocated slots before counting model weights and other buffers.
 
-The next step is deciding which requests get access to that finite cache and to each model iteration.
+**Quick check.** If we continue our example for one more output, what do we feed in? Token `73`. Its query attends to seven positions, including itself, and the model selects the eighth token.
 
 ## Primary references
 
-[^paged]: Kwon et al., [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/html/2309.06180v1), especially §§2–4.
+[^cache]: Hugging Face Transformers, [How caching works](https://huggingface.co/docs/transformers/cache_explanation), on causal attention, per-layer storage and mask length.
+[^paged]: Kwon et al., [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/html/2309.06180v1), sections 2 to 4.
 [^gqa]: Ainslie et al., [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://aclanthology.org/2023.emnlp-main.298/).
-[^hf]: Hugging Face Transformers, [Cache strategies](https://huggingface.co/docs/transformers/en/kv_cache), including dynamic, static, sliding-window, and quantized cache behavior.
-[^prefix]: vLLM, [Automatic Prefix Caching](https://docs.vllm.ai/en/stable/design/prefix_caching/), including hashing and cache isolation. Implementation details are version-dependent.
 
-**Previous:** [Systems reading guide](/courses/llm-inference/systems/) · **Next:** [Batching and Scheduling](/courses/llm-inference/systems/batching-and-scheduling/).
+**Previous:** [Systems reading guide](/courses/llm-inference/systems/) · **Next:** [KV Cache Management](/courses/llm-inference/systems/kv-cache-management/).

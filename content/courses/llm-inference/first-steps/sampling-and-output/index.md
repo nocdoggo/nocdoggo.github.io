@@ -11,13 +11,13 @@ authors: [me]
 summary: "Understand how token selection and stopping rules shape a reply without confusing likely text with verified facts."
 ---
 
-## Your first-minute takeaways
+## How the model picks a token {#your-first-minute-takeaways}
 
 - A likely next token is not necessarily a true statement.
 - Sampling settings change which continuation gets picked, not what the model knows.
-- An output limit is a ceiling, not a promise of a complete answer.
+- An output limit can cut a sentence short.
 
-A **token** is a piece of text, sometimes a word and sometimes only part of one. If that still feels unfamiliar, revisit [Tokens and Context](/courses/llm-inference/first-steps/tokens-and-context/). You can follow this page with pencil and paper; no model or special hardware is needed.
+A **token** might be a word or part of one. See [Tokens and Context](/courses/llm-inference/first-steps/tokens-and-context/) for examples. All you need here is pencil and paper.
 
 ## Choose the next piece, then repeat
 
@@ -25,7 +25,7 @@ For the text written so far, a model assigns scores to possible next tokens. Aft
 
 **Greedy selection** chooses the highest-scoring available token at each step. **Stochastic selection**, usually called sampling, draws a token randomly according to the current probabilities. More probable tokens have more chances, but alternatives can win.[^strategies]
 
-Each chosen token becomes part of the input for the next choice. Changing one early choice can therefore change the entire reply. Greedy selection removes the random draw; it does not inspect sources or establish that an answer is correct.
+Each choice changes the input for the next one, so a different first token can change the entire reply. Greedy selection removes the random draw. It does not check facts.
 
 ## Temperature changes the odds
 
@@ -33,7 +33,7 @@ Each chosen token becomes part of the input for the next choice. Changing one ea
 
 Below 1, temperature makes the probability distribution more concentrated on higher-scoring tokens. Above 1, it spreads probability more evenly. At 1, it leaves the logits unchanged. This is a control over randomness, not a magical creativity or correctness dial: more variety may also mean more irrelevant answers.
 
-Some APIs, the interfaces applications use to request generation, accept `temperature=0` as a special instruction to choose greedily. That is a software convention, **not literal division by zero**. Other interfaces require a separate greedy setting; in Transformers, the basic greedy mode uses `do_sample=False` with `num_beams=1`. Temperature, top-k, and top-p sampling controls are ignored in greedy mode; an interface may warn about or reject conflicting settings.[^config]
+Some interfaces interpret `temperature=0` as a request for greedy selection. They do not divide by zero. In Transformers, use `do_sample=False` with `num_beams=1` for ordinary greedy decoding. Temperature, top-k and top-p have no effect in that mode, and the library may warn about conflicting settings.[^config]
 
 ## Narrow the candidate list
 
@@ -50,7 +50,7 @@ Imagine a toy vocabulary of four tokens, A through D. These are invented probabi
 | C | 0.15 | 0.95 | No |
 | D | 0.05 | 1.00 | No |
 
-Here we use the convention "keep the smallest descending prefix whose cumulative probability is at least p," including the token reaching the boundary. A and B total exactly 0.80. **Renormalizing** means dividing by that retained total so the new probabilities sum to one: A becomes `0.50 / 0.80 = 0.625`; B becomes `0.30 / 0.80 = 0.375`.
+Start with the most likely token and keep adding tokens in order until their probabilities sum to at least p. Include the token that takes you to the threshold. Here A and B total exactly 0.80. Divide each probability by that total to **renormalize** it: A becomes `0.50 / 0.80 = 0.625` and B becomes `0.30 / 0.80 = 0.375`.
 
 ![With hypothetical probabilities of 50, 30, 15, and 5 percent, top-p 0.80 keeps A and B, which renormalize to 62.5 and 37.5 percent before sampling one token.](top-p-selection.svg)
 
@@ -60,13 +60,13 @@ Greedy selection picks A. Sampling can pick A or B. Top-k with `k=2` happens to 
 
 This illustration assumes nonzero thresholds: positive integer `k` and `0 < p <= 1`. Check an implementation's zero/disabled settings, minimum retained-token rules, rounding, and exact boundary handling rather than assuming they all match this convention.
 
-Combined settings also need care. Temperature changes the probabilities used by top-p. Applying top-k before top-p can change the distribution that top-p sees. The implementation's filtering and normalization order matters; the controls are not independent promises. Start by changing one control, not every slider together.
+Temperature changes the probabilities that top-p sees. Applying top-k first can change them again. Check the order your library applies these rules, then vary one setting at a time.
 
 ## Stop before the answer breaks
 
-`max_new_tokens` is an upper limit on newly generated tokens, excluding the prompt; it is not a request for exactly that length.[^config] An **end-of-sequence (EOS)** token signals completion. A configured stop string can also end generation early.
+`max_new_tokens` limits the number of new tokens after the prompt.[^config] The model can finish sooner by selecting an **end-of-sequence (EOS)** token or producing a configured stop string.
 
-A lower cap can reduce work when it actually shortens the output. It cannot guarantee a neat summary. It may instead cut off a sentence or truncate **JSON**, the structured text format applications often expect, before its closing bracket. Ask for a concise answer and allow enough room to finish it; inspect why generation stopped.
+A low limit might cut off a sentence or leave a **JSON** response without its closing bracket. Ask for a concise answer, leave room for it to finish and check why generation stopped.
 
 **Structured output** features constrain the permitted format, sometimes using a **schema**, a specification of fields and types. Still validate the received result: parse it, check required fields and permitted values, and handle incomplete replies. Correct structure cannot guarantee truthful content.
 

@@ -17,13 +17,13 @@ Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wik
 
 *Transformer models and task heads. [Source](https://www.cs.umb.edu/~doggo/images/transformer_and_head.png).*
 
-This chapter introduces two important components in the Transformers library: **models** and **tokenizers**.
+A **tokenizer** turns text into IDs. A **model** turns those IDs into predictions. Using the tokenizer that belongs to the model matters because the same ID can stand for different pieces of text in two vocabularies.
 
 ---
 
 ## 5.1 Models
 
-In addition to using `AutoModel` to automatically load models based on checkpoints as we did before, we can also directly use the corresponding `Model` class for specific models. For example, BERT corresponds to `BertModel`:
+`AutoModel` selects a class from the checkpoint configuration. If you already know the architecture, you can load the class directly. For BERT, use `BertModel`:
 
 ```python
 from transformers import BertModel
@@ -75,7 +75,7 @@ Simply put, the configuration file records the model's **structure**, while the 
 
 Since neural network models cannot directly process text, we need to first convert text to numbers. This process is called **encoding**, which includes two steps:
 
-1. Use a tokenizer to split text into tokens by words, subwords, or characters;
+1. Split the text into words, subwords or characters using the tokenizer.
 2. Map all tokens to their corresponding token IDs.
 
 ### Tokenization Strategies
@@ -109,7 +109,7 @@ When encountering words not in the vocabulary, the tokenizer uses a special `[UN
 
 This strategy splits text into characters rather than words, producing a very small vocabulary with few out-of-vocabulary tokens.
 
-However, intuitively, characters themselves don't carry much meaning, so splitting text into characters makes it less interpretable. This is also language-dependent; for example, Chinese characters contain more information than Latin characters, so the impact is relatively smaller. Additionally, this method produces many tokens - a word composed of 10 characters would output 10 tokens, when they actually represent just one word.
+A character tokenizer needs ten positions for a ten-letter word. That can make a sentence much longer than a subword tokenizer would. The size of the difference depends on the writing system and the vocabulary.
 
 Therefore, a widely adopted approach now combines both word-based and character-based tokenization: **subword tokenization**.
 
@@ -231,7 +231,7 @@ This approach often leads to better performance compared to random initializatio
 
 ## Summary
 
-In this chapter, we covered the fundamentals of models and tokenizers in the Transformers library:
+When you switch checkpoints, check these parts of the input pipeline:
 
 - **Models:** How to load, save, and manage transformer models
 - **Tokenizers:** Different tokenization strategies and their trade-offs
@@ -242,4 +242,4 @@ Understanding these concepts is crucial for effectively working with transformer
 
 ---
 
-*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/models-and-tokenizers.html). Figures are credited to their original sources. Third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

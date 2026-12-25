@@ -14,42 +14,42 @@ sidebar:
 
 Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview.html).
 
-This overview highlights the landscape of LLM inference so you can align platform decisions with product requirements. Think of it as a cheat sheet for conversations with engineering, product, and operations teams.
+Start with the task. A customer waiting for a chat reply cares about the first visible word. A team summarizing thousands of reports may care more about finishing the batch before morning.
 
-We cover the constraints that dominate inference—latency, cost, quality, and safety—and map them to the tactics you can deploy at each layer of the stack.
+Both teams need accurate answers and a plan for handling sensitive data. Those requirements determine which shortcuts are acceptable.
 
-Use this page to orient new collaborators before assigning deeper reading from the rest of the wiki.
+Use the table below to choose what to measure before changing the model or server.
 
 ---
 
-## Key Pillars
+## What to measure {#key-pillars}
 
-Balance these four forces when designing or auditing an inference platform:
+Run the same set of representative requests before and after each change.
 
-- **Latency:** optimize context caching, batching, and token streaming.
-- **Cost:** right-size hardware, apply quantization, and monitor utilization.
-- **Quality:** combine prompt templating, evaluation harnesses, and retrieval.
-- **Safety:** enforce guardrails, rate limits, and audit logging.
+- **Latency:** How long does the reader wait for the first token and for the full reply?
+- **Cost:** What do you pay per completed request, including idle time and retries?
+- **Quality:** Which answers still meet the task requirements after you change the model or prompt?
+- **Safety:** Who can see the input, cached data, logs and output?
 
 ---
 
 ## Decision Matrix
 
-Use the table below to align your architecture choice with business priorities:
+These are starting points for an experiment. The right choice depends on your data, hardware and response targets.
 
 | Scenario | Recommended Serving | Notes |
 | --- | --- | --- |
-| Interactive chat | vLLM or TGI with streaming enabled | Prioritize low token latency and autoscaling. |
-| Batch summarization | Async workers with dynamic batching | Trade latency for throughput; enable retry queues. |
-| On-device | Quantized GGUF or ONNX runtime | Favor lightweight models and aggressive caching. |
-| Regulated workflows | Managed API with strict observability | Ensure audit trails and policy enforcement first. |
+| Interactive chat | A streaming server such as vLLM | Measure the first wait and the longest pauses during a reply. |
+| Batch summarization | Asynchronous workers with dynamic batching | Allow longer waits for higher throughput and queue failed requests for retry. |
+| On-device | A local runtime with a quantized model | Leave space for the cache and measure power use. |
+| Regulated workflows | A service approved for the data involved | Verify access controls, retention rules and audit requirements. |
 
 ---
 
 ## Where to Go Next
 
-Share this page with stakeholders, then point engineers to [Getting Started](/courses/llm-inference/getting-started/) for implementation details. Dive into the deep dives on [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/) to translate strategy into action, and add new benchmarking data whenever you uncover it.
+If a reply takes too long, start with [Latency Tuning](/courses/llm-inference/overview/latency/). If a bill surprises you, use [Cost Management](/courses/llm-inference/overview/cost/). For the model behind those numbers, see [Getting Started](/courses/llm-inference/getting-started/).
 
 ---
 
-*Migration note: Reformatted from the original HTML article into Markdown, with local course links. Shared navigation and decorative placeholders are omitted.*
+*Migration note: Adapted from the original HTML article with revised examples and local course links. Shared navigation and decorative placeholders are omitted.*

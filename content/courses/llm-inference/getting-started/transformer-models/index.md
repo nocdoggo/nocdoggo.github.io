@@ -17,19 +17,19 @@ Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wik
 
 *An Introduction to the Transformer Model. [Source](https://www.cs.umb.edu/~doggo/images/transformer-cover.png).*
 
-As mentioned in the previous chapter, since the tremendous success of BERT and GPT models, the Transformer architecture has replaced recurrent neural networks (RNN) and convolutional neural networks (CNN), becoming the standard configuration for current NLP models.
+BERT can read both sides of a missing word. GPT generates a continuation using only what it has seen so far. Both use the Transformer architecture.
 
-This chapter will briefly introduce the definition and development of Transformer models, hoping it can serve as a map for exploring Transformers.
+The difference comes down to which positions each token can attend to and what the model learns to predict.
 
 ---
 
 ## Origin and Development
 
-In 2017, Google proposed the Transformer architecture in ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) for sequence labeling, surpassing the previous best recurrent neural network models on translation tasks. At the same time, Fast AI proposed a transfer learning method called ULMFiT in ["Universal Language Model Fine-tuning for Text Classification"](https://arxiv.org/abs/1801.06146), which transferred LSTM models pre-trained on large-scale data for text classification, achieving the best performance with very little labeled data.
+In 2017, [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762) introduced the Transformer for sequence modeling and demonstrated it on machine translation. A different line of work asked how much labeled data a new task requires. [“Universal Language Model Fine-tuning for Text Classification”](https://arxiv.org/abs/1801.06146) adapted a pretrained LSTM to text classification.
 
-These groundbreaking works led to the emergence of two famous Transformer models:
+Two influential models from 2018 combined pretraining with different parts of the Transformer:
 
-- **[GPT](https://openai.com/blog/language-unsupervised/)** (the Generative Pretrained Transformer);
+- **[GPT](https://openai.com/blog/language-unsupervised/)** (the Generative Pretrained Transformer).
 - **[BERT](https://arxiv.org/abs/1810.04805)** (Bidirectional Encoder Representations from Transformers).
 
 By combining the Transformer architecture with unsupervised learning, we no longer need to train models from scratch for each task, and achieve far superior performance compared to previous best benchmarks on almost all NLP tasks.
@@ -38,12 +38,12 @@ After GPT and BERT were proposed, more and more Transformer-based models appeare
 
 ![Transformer models timeline](transformers-chrono.svg)
 
-*Transformer models timeline. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_chrono.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_chrono.svg).*
+*Transformer models timeline. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_chrono.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_chrono.svg).*
 
 Although new Transformer models continue to emerge, trained with different pre-training objectives on different datasets, they can still be roughly categorized into three types based on model architecture:
 
-- **Pure Encoder models** (e.g., BERT), also known as auto-encoding Transformer models;
-- **Pure Decoder models** (e.g., GPT), also known as auto-regressive Transformer models;
+- **Encoder-only models** such as BERT, often called autoencoders.
+- **Decoder-only models** such as GPT, which generate tokens autoregressively.
 - **Encoder-Decoder models** (e.g., BART, T5), also known as Seq2Seq (sequence-to-sequence) Transformer models.
 
 This chapter will provide more detailed introductions to these three model frameworks below.
@@ -64,17 +64,17 @@ For example, the following two common pre-training tasks:
 
   ![Causal language modeling](causal-modeling.svg)
 
-  *Causal language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/causal_modeling.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/causal_modeling.svg).*
+  *Causal language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/causal_modeling.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/causal_modeling.svg).*
 
 - Predicting masked words in a sentence based on context (surrounding words). This task is called **masked language modeling**.
 
   ![Masked language modeling](masked-modeling.svg)
 
-  *Masked language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/masked_modeling.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/masked_modeling.svg).*
+  *Masked language modeling. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/masked_modeling.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/masked_modeling.svg).*
 
 Although these language models can develop a statistical understanding of the trained language, such as predicting masked words based on context, their direct performance on specific tasks is often not good.
 
-> Recall that "causal language modeling" is the statistical language model mentioned in the previous chapter, using only preceding words to predict the current word, first applied by NNLM; while "masked language modeling" is actually the CBOW proposed by the Word2Vec model.
+> A causal model predicts the next token from earlier tokens. A masked model can use context on both sides of a hidden token. The latter resembles the context prediction task in Word2Vec’s CBOW, though the architectures and objectives differ.
 
 Therefore, we usually employ transfer learning methods, using task-specific labeled data to fine-tune pre-trained model parameters in a supervised manner to achieve better performance.
 
@@ -90,7 +90,7 @@ However, training a pre-trained language model from scratch, especially large mo
 
 ![Carbon footprint of different models](carbon-footprint.svg)
 
-*Carbon footprint of different models. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/carbon_footprint.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/carbon_footprint.svg).*
+*Carbon footprint of different models. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/carbon_footprint.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/carbon_footprint.svg).*
 
 Imagine if every researcher or company wanting to use language models had to train from scratch based on massive data, it would consume enormous and unnecessary global costs. Therefore, sharing language models is very important. Building models on pre-trained model weights can significantly reduce computational costs and carbon emissions.
 
@@ -104,7 +104,7 @@ As mentioned earlier, pre-training is a way of training models from scratch: all
 
 ![Pre-training process](pretraining.svg)
 
-*Pre-training process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/pretraining.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/pretraining.svg).*
+*Pre-training process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/pretraining.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/pretraining.svg).*
 
 This process not only requires massive training data but also has very high time and economic costs.
 
@@ -112,15 +112,15 @@ Therefore, in most cases, we don't train models from scratch, but apply pre-trai
 
 The benefits of this transfer learning approach are:
 
-- During pre-training, the model may have already seen datasets similar to our task. Fine-tuning can activate the knowledge the model gained during pre-training, applying statistical understanding capabilities based on massive data to our task;
-- Since the model has already been pre-trained on large amounts of data, fine-tuning requires only a small amount of data to achieve good performance;
-- In other words, the time and computational costs required to achieve excellent performance on our own tasks can be very small.
+- Pretraining exposes the model to patterns it can reuse on a new task.
+- Fine-tuning can require fewer labeled examples than training from scratch.
+- The time and compute saved depend on how closely the new task matches what the model learned during pretraining.
 
 For example, we can choose a model pre-trained on large-scale English corpora and fine-tune it using arXiv data to generate a model for the academic/research domain. This fine-tuning process requires very little data: we essentially "transfer" the knowledge already acquired by the pre-trained model to a new domain, hence called **transfer learning**.
 
 ![Fine-tuning process](finetuning.svg)
 
-*Fine-tuning process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/finetuning.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/finetuning.svg).*
+*Fine-tuning process. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/finetuning.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/finetuning.svg).*
 
 Compared to training from scratch, fine-tuning requires much lower time, data, economic, and environmental costs. Fine-tuning has fewer constraints compared to full pre-training, making iterative attempts at different fine-tuning schemes faster and easier. Practice shows that even for custom tasks, unless you have large amounts of data, fine-tuning based on pre-trained models is a better choice than training a specialized model.
 
@@ -130,18 +130,18 @@ Compared to training from scratch, fine-tuning requires much lower time, data, e
 
 The standard Transformer model consists of two main modules:
 
-- **Encoder (left):** Responsible for understanding input text, constructing corresponding semantic representations (semantic features) for each input;
-- **Decoder (right):** Responsible for generating output, using the Encoder's semantic representations combined with other inputs to generate target sequences.
+- **Encoder (left):** Reads the input and produces a representation for each position.
+- **Decoder (right):** Uses the encoder output and the tokens generated so far to predict the next token.
 
 ![Transformer blocks](transformers-blocks.svg)
 
-*Transformer blocks. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_blocks.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_blocks.svg).*
+*Transformer blocks. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_blocks.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/transformers_blocks.svg).*
 
 These two modules can be used independently according to task requirements:
 
-- **Pure Encoder models:** Suitable for tasks that only need to understand input semantics, such as sentence classification and named entity recognition;
-- **Pure Decoder models:** Suitable for generative tasks, such as text generation;
-- **Encoder-Decoder models** or **Seq2Seq models:** Suitable for generative tasks based on input, such as translation and summarization.
+- **Encoder-only models:** Often used to classify sentences or identify named entities.
+- **Decoder-only models:** Commonly used to generate text.
+- **Encoder-decoder models:** Often used to translate or summarize input text.
 
 This chapter will specifically introduce each framework later.
 
@@ -169,7 +169,7 @@ The original Transformer model structure is shown below, with Encoder on the lef
 
 ![Original Transformer architecture](transformers.svg)
 
-*Original Transformer architecture. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers.svg); [original article figure](https://www.cs.umb.edu/~doggo/images/transformers.svg).*
+*Original Transformer architecture. Source: [Hugging Face LLM Course](https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers.svg) · [original article figure](https://www.cs.umb.edu/~doggo/images/transformers.svg).*
 
 The first attention layer in the Decoder focuses on all past inputs of the Decoder, while the second attention layer uses the Encoder's output, allowing the Decoder to predict the current word based on the entire input sentence. This is very useful for translation tasks because word order may not be consistent across different languages (cannot translate word by word), so words appearing later in the source language sentence may be very important for predicting words earlier in the target language sentence.
 
@@ -191,7 +191,7 @@ Through this chapter, you should now have a general understanding of the definit
 
 Fortunately, [Hugging Face](https://huggingface.co/) has written a specialized [Transformers library](https://huggingface.co/docs/transformers/index) for using Transformer models. All the Transformer models introduced in this chapter can be found and loaded for use in the [Hugging Face Hub](https://huggingface.co/models).
 
-Don't worry—in later chapters, I will guide you step by step to write and train your own Transformer models to complete tasks.
+The [attention chapter](/courses/llm-inference/getting-started/attention/) works through the calculation inside each block.
 
 ## References
 
@@ -200,4 +200,4 @@ Don't worry—in later chapters, I will guide you step by step to write and trai
 
 ---
 
-*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html). The eight SVG diagrams retain Hugging Face LLM Course attribution under [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), also the [tutorial's license](/courses/llm-inference/getting-started/#license). Other figures are credited to their original sources; third-party rights remain with their owners.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/transformer-models.html). The eight SVG diagrams retain Hugging Face LLM Course attribution under [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), also the [tutorial's license](/courses/llm-inference/getting-started/#license). Other figures are credited to their original sources. Third-party rights remain with their owners.*

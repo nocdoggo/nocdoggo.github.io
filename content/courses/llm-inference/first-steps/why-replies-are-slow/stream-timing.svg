@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" role="img" aria-labelledby="title desc">
   <title id="title">First-token delay versus time between tokens</title>
-  <desc id="desc">In this hypothetical request, send time is zero. Tokens arrive at 400, 500, 600, and 700 milliseconds, and completion is at 720. Time to first token is 400 milliseconds; the three later gaps are 100 milliseconds each; total time is 720 milliseconds.</desc>
+  <desc id="desc">In this hypothetical request, send time is zero. Tokens arrive at 400, 500, 600, and 700 milliseconds, and completion is at 720. Time to first token is 400 milliseconds. The three later gaps are 100 milliseconds each. The request takes 720 milliseconds in total.</desc>
   <rect width="640" height="440" rx="16" fill="#f7f5ee"/>
   <g font-family="Arial, sans-serif" fill="#252e29">
     <text x="40" y="48" font-size="30" font-weight="700">One answer, different kinds of wait</text>
-    <text x="40" y="84" font-size="22" fill="#59635b">Hypothetical arrivals; all times in milliseconds</text>
+    <text x="40" y="84" font-size="22" fill="#59635b">Example arrival times in milliseconds</text>
     <path d="M70 160H538" stroke="#59635b" stroke-width="3"/>
     <path d="M70 149v22" stroke="#252e29" stroke-width="3"/>
     <g fill="#213e34"><circle cx="330" cy="160" r="8"/><circle cx="395" cy="160" r="8"/><circle cx="460" cy="160" r="8"/><circle cx="525" cy="160" r="8"/></g>

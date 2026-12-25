@@ -13,40 +13,40 @@ authors:
 
 Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/cost.html).
 
-Inference costs scale with model size, context length, and concurrency. This guide helps you keep spend predictable while maintaining performance envelopes your product can rely on.
+What did it cost to finish a request? For a rented server, divide the bill for a time interval by the number of successful replies in that interval. Include the idle time and retries you paid for.
 
-Share these tactics with finance partners when building forecasts, and revisit them before shipping new features that alter traffic mix or prompt sizes.
+For example, a hypothetical server costing \$2 per hour that finishes 1,000 requests in an hour costs \$0.002 per successful reply. If traffic halves and the server keeps running, that figure doubles.
 
 ---
 
 ## Key Metrics to Watch
 
-- **Cost per 1K tokens:** Track by model, tenant, and traffic type; align targets with product pricing.
-- **Compute utilization:** Watch GPU duty cycle and memory headroom to avoid paying for idle accelerators.
-- **Autoscale churn:** Excessive scale-up/down events incur warmup waste—tune policies to match demand patterns.
+- **Cost per 1,000 tokens:** Report input and output separately when the provider charges different rates.
+- **Utilization:** Check compute activity and free KV blocks. An idle GPU and a full cache call for different fixes.
+- **Scaling:** Count how often a worker starts up and shuts down before it handles enough requests to justify the warmup.
 
 ---
 
 ## Optimization Playbook
 
-1. **Choose the right SKU:** Evaluate inference-optimized GPUs, fractional GPU offerings, or CPU bursts based on throughput needs.
-2. **Quantize and distill:** Adopt 8-bit or 4-bit weights and distillation where acceptable; benchmark quality before and after.
-3. **Implement request budgeting:** Enforce max context and response lengths and add tiered pricing for heavy users.
-4. **Cache responses:** Memoize deterministic completions and retrieval results to avoid recomputation.
+1. **Compare hardware:** Price the same workload on each candidate at a latency you can accept.
+2. **Test smaller models or lower precision:** Check answer quality and total cost on the same tasks.
+3. **Budget tokens:** Set prompt and reply limits, then check how often useful answers get cut short.
+4. **Reuse work:** Separate [prefix reuse](/courses/llm-inference/systems/kv-cache-graphs/) from saving an entire answer. Check permissions and freshness before returning a saved result.
 
 ---
 
 ## Monitoring Checklist
 
-Keep these guardrails in place:
+Check these items after a pricing or traffic change:
 
-- Dashboards surface \$/1K tokens alongside utilization so you can spot waste instantly.
-- Budgets and alerts fire when spend deviates from forecast by agreed thresholds.
-- Unit tests cover pricing pipeline changes (quota, rate limits, metering export).
-- Runbooks include negotiated SLAs and escalation paths for finance/ops.
+- Compare cost per 1,000 tokens with utilization over the same period.
+- Alert the team when spending exceeds the agreed budget.
+- Test how quotas, retries and metering affect the bill.
+- Document who handles a billing discrepancy or a missed service target.
 
-Combine these insights with the [Latency Tuning](/courses/llm-inference/overview/latency/) guide to balance speed and spend, and loop in [Getting Started](/courses/llm-inference/getting-started/) when enabling new teams.
+Use [Latency Tuning](/courses/llm-inference/overview/latency/) to check whether cost savings made the service slower. [Model foundations](/courses/llm-inference/getting-started/) explains what the model computes.
 
 ---
 
-*Migration note: Reformatted from the original HTML article into Markdown, with local course links. Shared navigation and decorative placeholders are omitted.*
+*Migration note: Adapted from the original HTML article with revised examples and local course links. Shared navigation and decorative placeholders are omitted.*

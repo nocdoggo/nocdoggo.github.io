@@ -13,51 +13,51 @@ authors:
 
 Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/what-is-nlp.html).
 
-Natural Language Processing (NLP) is a science that studies human language with the help of computer technology. Although the field has a relatively short development history, it has developed rapidly and achieved many impressive results.
+Natural language processing (NLP) studies how computers analyze and generate human language. A spelling corrector, a translation system and a chatbot all need to decide which words fit the surrounding context.
 
-Before diving into hands-on practice, I would like to briefly introduce the development history of natural language processing and the concept of Transformer models, which will greatly help in understanding the model structure later. This chapter will take you through a quick journey of the development history of natural language processing, understanding the evolution from statistical language models to large language models.
+We’ll follow a question that keeps coming up in language modeling: how much can you learn about a word from its neighbors? The answer helps explain the move from counting word sequences to computing a new representation for each occurrence of a word.
 
 ---
 
 ## 1.1 History of Natural Language Processing Development
 
-The development of natural language processing can be roughly divided into two stages:
+Two overlapping traditions shaped NLP. One begins with rules for sentences. The other begins with examples of how people use language.
 
-**Stage 1: How to understand language without understanding grammar?**
+**Writing rules by hand**
 
-From the 1950s to the 1970s, people's understanding of natural language processing was limited to the way humans learn language. They spent more than twenty years struggling to find ways for computers to understand language, ultimately achieving nothing.
+From the 1950s through the 1970s, researchers built parsers and translation systems around hand-written rules. A rule could capture familiar constructions, but everyday ambiguity was harder to handle.
 
-At that time, the academic community generally believed that for computers to process natural language, they must first understand language. Therefore, analyzing sentences and obtaining semantics became the primary task, which mainly relied on linguists manually summarizing grammar rules. Particularly in the 1960s, the great progress of compilers based on Chomsky Formal languages further encouraged researchers' confidence in processing natural language by summarizing grammar rules.
+Formal grammars offered a precise way to describe which sequences a parser should accept. They were especially useful for programming languages, where the designer could specify the syntax.
 
 ![Portrait of Noam Chomsky](chomsky.jpg)
 
 *Figure 1-1 Noam Chomsky. [Source](https://www.cs.umb.edu/~doggo/images/chomsky.jpg).*
 
-However, unlike standardized and rigorous programming languages, natural language is complex and flexible, being a Context-Sensitive Grammar (CSG). Therefore, manually written grammar rules alone cannot provide coverage, and as the number of rules increases and becomes more complex, there may be contradictions between rules. Therefore, research in natural language processing during this stage can be said to have entered a dead end.
+Consider “I saw the person with the telescope.” Was I using the telescope, or was the other person carrying it? Both readings fit the grammar. Choosing between them often requires more context.
 
-**Stage 2: As long as you see enough, you can process language**
+**Learning from examples**
 
-Just as humans created airplanes through aerodynamics rather than simply imitating birds, computers may not necessarily need to understand language to process natural language.
+A statistical model can compare readings by looking at how often similar patterns occur in data. The system need not reproduce every step a human reader takes.
 
 ![A bird and an airplane contrast imitation with engineering, alongside a dictionary and a language-processing robot](computer_learn_language.jpg)
 
 *Figure 1-2 Does processing language require understanding language? [Source](https://www.cs.umb.edu/~doggo/images/computer_learn_language.jpg).*
 
-In the 1970s, with the introduction of statistical linguistics, natural language processing methods based on mathematical models and statistical methods began to emerge. The representative method at that time was "communication system plus hidden Markov model," whose input and output were one-dimensional symbol sequences that maintained the original order, capable of handling tasks such as speech recognition and part-of-speech analysis. However, this method was helpless when facing syntactic analysis tasks with two-dimensional tree structure outputs and machine translation tasks where symbol order changes significantly.
+In the 1970s, researchers used probabilistic sequence models such as hidden Markov models for tasks including speech recognition. The same basic idea helps assign a part of speech to each word. Parsing a sentence into a tree or changing word order during translation calls for additional structure.
 
-Since the 1980s, with the improvement of hardware computing power and the emergence of massive internet data, more and more statistical machine learning methods have been applied to the field of natural language processing. For example, some researchers introduced statistical models based on directed graphs to handle complex syntactic analysis tasks. In 2005, Google's statistical method-based translation system comprehensively surpassed the rule-based SysTran system.
+As larger text collections and faster computers became available, statistical approaches spread to parsing and translation. Researchers could estimate how likely a translation was by comparing examples of aligned text in two languages.
 
 ![Portrait of Geoffrey Hinton](hinton.jpg)
 
 *Figure 1-3 Geoffrey Hinton. [Source](https://www.cs.umb.edu/~doggo/images/hinton.jpg).*
 
-In 2006, as Hinton proved that Deep Belief Networks (DBN) could be effectively trained through layer-by-layer pre-training strategies, deep learning methods based on neural networks and back propagation algorithms began to rise. Many neural network models that were previously ignored due to lack of data, computing power, and effective optimization methods were revived. For example, the Long Short Term Memory (LSTM) model proposed in 1997 shone brilliantly in many tasks after being re-enabled.
+In 2006, Hinton and colleagues showed how to train deep belief networks one layer at a time. Better optimization, more data and faster hardware also made older architectures such as the long short-term memory network (LSTM), proposed in 1997, practical for larger tasks.
 
 > **Extension**
 >
 >
 >
-> Even in today's era where Transformer models almost "dominate," LSTM models still hold a place. On May 8, 2024, Sepp Hochreiter, the proposer and founder of LSTM, announced an improved version of the LSTM model—xLSTM, which has been significantly improved in performance and scalability. The paper's affiliated institutions also include a company called NXAI. Sepp Hochreiter stated: "With xLSTM, we have narrowed the gap with existing state-of-the-art large language models. With NXAI, we have begun building Europe's own large language model."
+> On May 8, 2024, Sepp Hochreiter announced xLSTM, a revision of the LSTM architecture. The paper lists NXAI among the authors’ affiliations. Sepp Hochreiter stated: "With xLSTM, we have narrowed the gap with existing state-of-the-art large language models. With NXAI, we have begun building Europe's own large language model."
 
 As more and more researchers turned their attention to deep learning methods, models such as Convolutional Neural Networks (CNN) were widely applied to various natural language processing tasks. In 2017, Google proposed the Attention mechanism, and the Transformer structure proposed in the paper led the development of subsequent neural network language models.
 
@@ -77,7 +77,7 @@ Before the 1970s, researchers tried to establish language models from the perspe
 
 *Figure 1-4 Frederick Jelinek. [Source](https://www.cs.umb.edu/~doggo/images/jelinek.jpg).*
 
-Jelinek's idea was to determine whether a text sequence $w_1, w_2, ..., w_n$ is reasonable by calculating the probability $P(S)$ of this sentence $S$ appearing—the greater the probability of appearing, the more reasonable the sentence:
+One way to compare possible sentences is to estimate the probability $P(S)$ of each word sequence $S = (w_1, w_2, ..., w_n)$. The chain rule gives:
 
 $$
 P(S) = P(w_1, w_2, ..., w_n) = P(w_1)P(w_2|w_1)P(w_3|w_1, w_2)...P(w_n|w_1, w_2, ..., w_{n-1}) \tag{1.1}
@@ -89,7 +89,7 @@ $$
 P(w_i|w_1, w_2, ..., w_{i-1}) = P(w_i|w_{i-N+1}, w_{i-N+2}, ..., w_{i-1})
 $$
 
-This assumption is called the Markov assumption, and the corresponding language model is called an $N$-gram model. For example, when $N=2$, the probability of word $w_i$ appearing is only related to the word $w_{i-1}$ before it, called a Bigram model; when $N=1$, the model is actually a context-free model. Since the space and time complexity of $N$-gram models are almost exponential functions of $N$, the trigram model with $N=3$ is more common in practical applications.
+An $N$-gram model makes a **Markov assumption**: it uses only the previous $N-1$ words to predict the next. A unigram ignores context. A bigram conditions on one word, and a trigram on two. As $N$ grows, many possible histories become too rare to estimate reliably from counts.
 
 > **Extension**
 >
@@ -127,13 +127,13 @@ CBOW uses surrounding words $w(t-2), w(t-1), w(t+1), w(t+2)$ to predict the curr
 
 As can be seen, unlike the NNLM model strictly designed according to the statistical language model structure, the Word2Vec model is more flexible in structure, and the training objectives are more focused on obtaining word vectors. In particular, the CBOW training method, which predicts the current word through both context and following text, breaks the fixed thinking of language models "only predicting the current word through context," laying the foundation for the development of a series of subsequent neural network language models.
 
-However, a cloud has always hung over the Word2Vec model—the problem of polysemy. Polysemy is a manifestation of language flexibility and efficiency, but the Word2Vec model cannot handle polysemous words. No matter what semantics a word expresses, the Word2Vec model can only provide the same word vector, encoding polysemous words into exactly the same parameter space. In fact, in the early 1990s, Yarowsky gave a concise and effective solution—using mutual information between words.
+Consider the word “apple.” A static Word2Vec embedding assigns one vector to a vocabulary entry even when it has several meanings. That ambiguity is called **polysemy**.
 
 ![Portrait of David Yarowsky](yarowsky.jpg)
 
 *Figure 1-8 David Yarowsky. [Source](https://www.cs.umb.edu/~doggo/images/yarowsky.jpg).*
 
-Specifically, for polysemous words, different semantics can be represented using the set of words with maximum mutual information that appear simultaneously in the text. For example, for "apple," when it means fruit, words like "supermarket" and "banana" generally appear around it; when it means "Apple Inc.," words like "phone" and "tablet" generally appear around it, as shown in Figure 1-9.
+Nearby words help distinguish meanings. “Banana” and “supermarket” suggest the fruit, while “phone” and “computer” suggest the company.
 
 ![Fruit, supermarket and banana distinguish apple as a fruit, while phone, tablet and company distinguish Apple Inc.](polysemy_problem.jpg)
 
@@ -153,7 +153,7 @@ Later, the standard process of natural language processing was to first use word
 
 To better solve the polysemy problem, researchers proposed the ELMo model (Embeddings from Language Models) in 2018. Unlike the Word2Vec model, which can only provide static word vectors, the ELMo model dynamically adjusts word vectors based on context.
 
-Specifically, the ELMo model first pre-trains the language model so that the model masters the ability to encode text; then in actual use, for each word in the input text, it extracts the corresponding word vectors from each layer of the model and concatenates them as new word vectors. The ELMo model uses a two-layer bidirectional LSTM as an encoder, as shown in Figure 1-10, encoding contextual information of words from both directions, equivalent to directly encapsulating the encoding layer into the language model.
+ELMo first trains a bidirectional language model. For each word in a new sentence it combines representations from different layers, so the same word can receive a different vector in a different context. Figure 1-10 shows the two-layer bidirectional LSTM.
 
 ![ELMo combines two-layer forward and backward LSTM representations to produce contextual word vectors](elmo.jpg)
 
@@ -161,7 +161,7 @@ Specifically, the ELMo model first pre-trains the language model so that the mod
 
 After training, the ELMo model not only learns word vectors but also trains a two-layer bidirectional LSTM encoder. For words in the input text, word vectors containing syntactic information can be obtained from the first layer LSTM, word vectors containing semantic information can be obtained from the second layer LSTM, and the final word vector for each word is obtained through weighted summation.
 
-However, the ELMo model has two defects: first, it uses the LSTM model as an encoder rather than the Transformer model with stronger encoding capabilities that had already been proposed; second, the ELMo model's approach of directly concatenating to fuse bidirectionally extracted features is somewhat crude.
+ELMo builds its forward and backward representations separately with LSTMs. A Transformer encoder can let a token attend to both sides of the sentence within the same layer.
 
 Soon after, the GPT model, which replaced LSTM in the ELMo model with Transformer, appeared. However, the GPT model once again followed in NNLM's footsteps, only predicting through the context of words, which largely limited the model's application scenarios. For example, for tasks such as text classification and reading comprehension, not embedding the following context information of words into word vectors would waste a lot of information.
 
@@ -169,7 +169,7 @@ Soon after, the GPT model, which replaced LSTM in the ELMo model with Transforme
 
 At the end of 2018, with the emergence of the BERT model (Bidirectional Encoder Representations from Transformers), the development of neural network language models at this stage finally saw a master. When released, the BERT model achieved the best performance on 11 tasks.
 
-The BERT model adopts a two-stage framework similar to the GPT model, first pre-training the language model, then completing downstream tasks through fine-tuning. However, BERT not only uses Transformer as an encoder like the GPT model but also adopts a bidirectional language model structure similar to the ELMo model, as shown in Figure 1-11. Therefore, the BERT model not only has powerful encoding capabilities but can also complete various downstream tasks by simply modifying the output part.
+BERT uses a Transformer encoder that can attend to both sides of a token. GPT uses a causal decoder. Both can transfer knowledge from pretraining to another task. For example, a classifier can learn to predict a label from BERT’s representation of a sentence.
 
 ![BERT uses bidirectional Transformer layers so each token representation can incorporate all input positions](bert.jpg)
 
@@ -201,14 +201,14 @@ A landmark event was OpenAI's release of ChatGPT (Chat Generative Pre-trained Tr
 
 Below, this chapter will introduce some large language models available to developers according to model scale. First are large language models with tens of billions of parameters:
 
-- Flan-T5 (11B): A representative model in the field of instruction tuning research, exploring the application of instruction tuning technology by expanding the number of tasks, expanding model scale, and fine-tuning on chain-of-thought prompting data;
-- CodeGen and CodeGen2 (11B): Autoregressive language models designed for generating code, representative models exploring the code generation capabilities of large language models;
-- mT0 (13B): A representative of multilingual large language models, fine-tuned on multilingual tasks using multilingual prompts;
-- Baichuan and Baichuan-2 (7B): Large language models developed by Baichuan Intelligence, supporting both Chinese and English, achieving excellent performance on multiple Chinese and English benchmarks;
-- PanGu-α (13B): Chinese large language model developed by Huawei, showing excellent performance in zero-shot and few-shot settings;
-- Qwen (72B): Multilingual large model open-sourced by Alibaba, showing excellent model capabilities in language understanding, reasoning, mathematics, etc. It also provides specialized versions for code, mathematics, and multimodal such as Code-Qwen, Math-Qwen, Qwen-VL for users;
-- LLaMA and LLaMA-2 (65B): Showing outstanding performance in a series of instruction following tasks. Due to the openness and effectiveness of the LLaMA model, it has attracted many researchers to instruction-tune or continue pre-training different model versions on top of it, such as Stanford Alpaca model, Vicuna model, etc., as shown in Figure 1-14.
-- Mixtral (46.7B): A large language model with sparse mixture of experts architecture, this is also an earlier publicly available MoE architecture language model. Its processing speed and resource consumption are equivalent to a 12.9B parameter model, achieving performance comparable to GPT-3.5 on the MT-bench benchmark;
+- Flan-T5 (11B) applies instruction tuning across many tasks, including prompts with worked reasoning examples.
+- CodeGen and CodeGen2 (11B) generate source code autoregressively.
+- mT0 (13B) uses multilingual prompts for instruction tuning.
+- Baichuan and Baichuan-2 (7B) support Chinese and English.
+- PanGu-α (13B) is a Chinese language model from Huawei.
+- Qwen (72B) is part of Alibaba’s multilingual family, which includes models for code, mathematics and visual inputs.
+- LLaMA (65B) and Llama 2 provided starting points for further training. Figure 1-14 shows examples from the LLaMA family, including Alpaca and Vicuna.
+- Mixtral (46.7B) uses a sparse mixture of experts. Each token activates only part of the model, so total parameter count alone tells you little about the work per token.
 
 ![LLaMA family tree traces continued pre-training, instruction tuning and multimodal descendants through model and data inheritance](llama_family.jpg)
 
@@ -216,9 +216,9 @@ Below, this chapter will introduce some large language models available to devel
 
 Then there are large language models with hundreds of billions of parameters:
 
-- OPT (175B) and instruction-tuned version OPT-IML: Committed to open sharing, enabling researchers to conduct reproducible research on large-scale models;
-- BLOOM and BLOOMZ (176B): Representative models in the field of cross-lingual generalization research, with multilingual modeling capabilities;
-- GLM: Bilingual large language model, its small-scale Chinese chat version ChatGLM2-6B is very popular in Chinese task research, with many improvements in efficiency and capacity, supporting quantization, 32K context length, fast inference, etc.
+- OPT (175B) and its instruction-tuned relative OPT-IML let researchers study training and adaptation at scale.
+- BLOOM and BLOOMZ (176B) support research on how language models generalize across languages.
+- GLM includes bilingual chat models such as ChatGLM2-6B, which supports quantization and a 32K context window.
 
 > **Related**
 >
@@ -249,4 +249,4 @@ As can be seen, the development of natural language processing has not been smoo
 
 ---
 
-*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/what-is-nlp.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/what-is-nlp.html). Figures are credited to their original sources. Third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

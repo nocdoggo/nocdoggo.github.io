@@ -14,64 +14,44 @@ sidebar:
 
 Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started.html).
 
-Every inference request begins long before the model produces a single word. Text has to be tokenized, those tokens have to warm the network through prefill, and only then can attention produce coherent output. This chapter ties those phases together so new operators, product partners, and incident responders share the same mental model.
+Take the sentence “The dog is asleep.” A tokenizer turns it into a sequence of IDs. How does a model get from those numbers to a prediction about the next word?
 
-The linked subpages double-click on each stage with deeper explanations, engineering tactics, and plain language summaries you can reuse with stakeholders. Start here to orient yourself, then walk through the steps in order.
-
----
+These five chapters follow that calculation. If you prefer to start without equations or code, try [How a Reply Is Made](/courses/llm-inference/first-steps/how-a-reply-is-made/).
 
 ## About Transformers
 
-**Transformers** is an NLP package developed by Hugging Face that supports loading the vast majority of current pre-trained models. With the rise of large-scale language models such as BERT and GPT, more and more companies and researchers are adopting the Transformers library to build NLP applications.
-
-This tutorial aims to help NLP beginners quickly become familiar with the usage of the Transformers library, and guide readers step by step to build their own models and complete various NLP tasks through examples.
-
-Readers only need to be familiar with the Python language and do not need to master the use of deep learning packages such as Keras and PyTorch in advance.
-
-We hope this tutorial can help you
-
-*Note: This tutorial focuses only on processing text modality. For multimodal methods, please refer to the relevant documentation.*
+A **Transformer** is a neural network architecture. **Transformers** is also the name of the Hugging Face library we use to load models and tokenizers. The examples focus on text. Basic Python will help with the code, but you can follow the diagrams without knowing PyTorch.
 
 ### License
 
-This tutorial is open sourced under the Apache License, Version 2.0.
+The original tutorial uses the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). The credits beside each figure explain where it came from. The tutorial license does not transfer rights to third-party images.
 
----
+## Five chapters {#five-stage-learning-path}
 
-## Five-Stage Learning Path
+1. [Natural language processing](/courses/llm-inference/getting-started/what-is-nlp/) looks at how models use nearby words to interpret a sentence.
+2. [Transformer models](/courses/llm-inference/getting-started/transformer-models/) compares encoders and decoders.
+3. [Attention](/courses/llm-inference/getting-started/attention/) works through the calculation for one head and combines several heads in PyTorch.
+4. [Tokens and embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/) follows an ID into a vector and shows how position matters.
+5. [Models and tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/) shows how to load a checkpoint and prepare the input it expects.
 
-1. [Understand tokens](/courses/llm-inference/getting-started/what-is-nlp/) to estimate context budgets, API spend, and how different tokenizers behave.
-2. [Learn Transformer models](/courses/llm-inference/getting-started/transformer-models/) to understand the architecture that powers modern NLP.
-3. [Follow attention](/courses/llm-inference/getting-started/attention/) to see how the model turns caches into relevant predictions and how to keep it focused.
-4. [Master tokens and embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/) to understand the mathematical foundations of how language becomes vectors that transformers can process.
-5. [Implement models and tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/) to understand how to load, save, and customize transformer models and their tokenization strategies.
+## Follow one sentence {#key-takeaways-from-each-step}
 
----
+### Which tokens represent the sentence? {#tokens-speak-the-models-language}
 
-## Key Takeaways from Each Step
+A tokenizer might put the space before “dog” in the same token as the word. Another might treat that space separately. A token count only makes sense if you know which tokenizer produced it.
 
-### Tokens: Speak the Model's Language
+### What does prefill save? {#prefill-prime-the-memory}
 
-Tokens are the accounting unit for both cost and quality. You will learn how different tokenizers split the same sentence, why the tokenizer version must stay in lockstep with the model, and how to instrument token counts in CI and production dashboards.
+During prefill, each attention layer computes a key and a value for every prompt position in each KV head. If the model continues our sentence, it can reuse those vectors. The [KV cache tutorial](/courses/llm-inference/systems/prefill-and-kv-cache/) shows exactly when the next token joins them.
 
-### Prefill: Prime the Memory
+### What changes when the sentence grows? {#attention-keep-the-conversation-coherent}
 
-Prefill converts token IDs into keys and values the model will reuse later. Expect guidance on normalization pipelines, batching strategy, cache storage, and the observability metrics that separate prefill time from decoding time.
+Suppose the next word is “It.” The new position can draw on “dog.” In a causal model, the earlier position for “dog” cannot look forward at “It.” That asymmetry is what makes the cache useful.
 
-### Attention: Keep the Conversation Coherent
+## Check your understanding {#checklist-before-moving-on}
 
-With caches ready, attention layers decide which context matters for the next token. The deep dive explains the math, how to read heatmaps, and which optimizations (FlashAttention, multi-query attention, attention sinks) are worth experimenting with in production.
+Can you explain why two models might count the same sentence differently? Which vectors can the model keep when you add a word? Which calculation has to run again?
 
----
+For practical decisions, see the [overview](/courses/llm-inference/overview/), [Latency Tuning](/courses/llm-inference/overview/latency/) and [Cost Management](/courses/llm-inference/overview/cost/).
 
-## Checklist Before Moving On
-
-- **Token literacy:** You can estimate token counts, name the tokenizer in use, and explain why mismatches break inference.
-- **Prefill observability:** You have a plan to instrument stage timings, cache hit ratios, and truncation safeguards.
-- **Attention narrative:** You can explain attention to engineers and non-technical partners, including the levers that affect latency and reliability.
-
-When those boxes are checked, jump to the [Overview summary](/courses/llm-inference/overview/) for platform tradeoffs and then explore deeper topics like [Latency Tuning](/courses/llm-inference/overview/latency/) or [Cost Management](/courses/llm-inference/overview/cost/) armed with a solid foundation.
-
----
-
-*Migration and license: Reformatted from the original HTML article into Markdown, with local course links and figure-source notices. Shared navigation and decorative placeholders are omitted. The [Getting Started introduction](/courses/llm-inference/getting-started/#license) states that this tutorial is open sourced under the [Apache License, Version 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt). This does not grant rights to third-party figures; individual figure notices apply.*
+*Adapted from the original HTML guide with revised examples, local links and [figure credits](#license).*

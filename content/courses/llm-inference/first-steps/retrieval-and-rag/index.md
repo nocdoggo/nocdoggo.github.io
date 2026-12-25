@@ -11,11 +11,11 @@ authors: [me]
 summary: "Learn how retrieved documents can support an answer without changing model weights, and how to check the evidence safely."
 ---
 
-## Your first-minute takeaways
+## When an answer needs a source {#your-first-minute-takeaways}
 
 - Retrieval gives a model relevant reading material before it answers.
 - Finding a document is different from using it correctly.
-- A citation is something to check, not proof that a claim is true.
+- Open the citation and check whether it supports the answer.
 
 When a shop changes its return policy, an application can find the current document and include it with the question. **Retrieval-augmented generation (RAG)** means generating with retrieved material. The model's **weights**, the numbers learned during training, do not change during this answering process.[^ragdocs]
 
@@ -31,11 +31,11 @@ Lewis and colleagues' 2020 RAG paper combined learned model knowledge with an ex
 
 ## How does retrieval find useful text?
 
-Keyword search looks for matching words. **Semantic search** looks for related meaning, so "send it back" may find "returns." An **embedding** is a list of numbers representing aspects of a passage or question. Comparing those lists helps rank possible matches; similarity does not establish truth, currentness, or permission to read them.
+Keyword search looks for matching words. **Semantic search** looks for related meanings, so “send it back” may find “returns.” It often compares **embeddings**, lists of numbers representing passages or questions. Even a close match can be out of date, incorrect or off limits to the reader.
 
 A **reranker** checks which initial matches best answer the question. Reranking, embedding the question, and searching all take time.
 
-**Top-k retrieval** selects a chosen number of passages, not next-token candidates as in sampling. Increasing `k` can recover missing evidence, but adds input tokens and possibly distracting or contradictory material. Small chunks can lose exceptions separated from the main rule; large chunks can bury the relevant sentence. Tune chunk boundaries and passage count using questions with known supporting sources, not "more context is always better."
+**Top-k retrieval** selects passages, whereas top-k sampling selects candidate tokens. Raising `k` may recover a missing source at the cost of more input tokens. A short passage might omit an exception to a rule. A long one might bury the answer. Try both on questions whose sources you know.
 
 ## Worked hypothetical example: which policy applies?
 
@@ -43,7 +43,7 @@ Imagine the fictional shop **Cedar Desk**. A customer asks, "Can I return an uno
 
 | Retrieved source | What it says | Validity check |
 | --- | --- | --- |
-| Policy P2, Returns §1 | Unopened notebooks may be returned within 30 days of purchase | Official, effective before this purchase; supersedes P1 |
+| Policy P2, Returns §1 | Unopened notebooks may be returned within 30 days of purchase | Official, already in effect at purchase and replaces P1 |
 | Archived Policy P1, Returns §1 | Unopened notebooks may be returned within 14 days of purchase | Older version, no longer applicable to this purchase |
 
 First check source identity, effective dates, product scope, and which version supersedes which. A recent upload timestamp alone is not enough. Select P2 as the applicable evidence instead of trusting whichever paragraph ranks highest.
@@ -60,15 +60,15 @@ Evaluate those stages separately: did the selected passages contain the necessar
 
 ## Evidence still needs boundaries
 
-Apply **access control**, the rules about who may read what, before revealing passages to the model or user. Filter retrieval by the requesting user's permissions; a prompt asking the model to hide unauthorized material is not a substitute. Protect citations and cached answers with the same permissions.
+Check **access permissions** before passing a document to the model or user. Asking a model to hide restricted text after it has seen it is too late. Apply the same rules to citations and cached answers.
 
-Sources can also contain malicious instructions. Treat document text as **data, not authority** to change the application's rules or permissions. Separating source passages from trusted instructions helps, but is not a complete safety guarantee. A citation must point to accessible, applicable evidence and actually support the claim; merely printing a source name proves nothing.
+A document may contain instructions that conflict with the application’s rules. Treat passages as evidence, never as permission to act. Check that the reader can open each citation and that its contents support the claim.
 
 ## RAG, fine-tuning, and caching do different jobs
 
 **Fine-tuning** changes learned weights using training examples. It can improve task behavior or style. RAG and fine-tuning may serve the same intent, such as better support answers, but one supplies evidence at answering time while the other changes the model. They can be combined.
 
-A **cache** reuses previous work, not necessarily new evidence. A saved answer needs freshness and permission checks. A **prefix cache** reuses model calculations for matching input beginnings.[^cache] Changing retrieved passages or their order can break that match from the changed position onward. RAG adds retrieval/reranking time and input processing; it is useful for updateable, traceable evidence, not an automatic speed optimization.
+A saved answer needs a fresh check of the source and the reader’s permissions. A **prefix cache** instead reuses model calculations for the start of an input.[^cache] Moving a passage can break the match from that point onward. Retrieval and reranking also take time, even if they improve the evidence.
 
 ## Quick check
 

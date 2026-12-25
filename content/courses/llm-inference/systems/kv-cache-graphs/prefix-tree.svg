@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" width="600" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">A radix tree for two requests</title>
+  <desc id="desc">One edge carries the four common token IDs. At the split, the left edge carries A's final two tokens and the right edge carries B's.</desc>
+  <rect width="600" height="460" rx="16" fill="#f7f5ee"/>
+  <g font-family="Arial, sans-serif" font-size="24" fill="#253f34" text-anchor="middle">
+    <text x="300" y="43" font-size="28" font-weight="bold">One prefix, two endings</text>
+    <path d="M300 93V247L151 366M300 247L449 366" stroke="#415849" fill="none" stroke-width="4"/>
+    <circle cx="300" cy="96" r="12" fill="#214338"/><text x="245" y="103">Root</text>
+    <rect x="167" y="140" width="266" height="61" rx="12" fill="#214338"/><text x="300" y="180" font-size="28" fill="white">11, 22, 33, 44</text>
+    <circle cx="300" cy="247" r="12" fill="#214338"/><text x="413" y="249">Split after 44</text>
+    <rect x="113" y="282" width="170" height="55" rx="10" fill="#eddacd"/><text x="198" y="318" font-size="27">71, 72</text>
+    <rect x="317" y="282" width="170" height="55" rx="10" fill="#eddacd"/><text x="402" y="318" font-size="27">81, 82</text>
+    <g fill="#85442c"><circle cx="151" cy="366" r="12"/><circle cx="449" cy="366" r="12"/></g>
+    <text x="151" y="418" font-weight="bold">A · block P3</text><text x="449" y="418" font-weight="bold">B · block P1</text>
+  </g>
+</svg>

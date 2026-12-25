@@ -11,11 +11,11 @@ authors: [me]
 summary: "Read three fictional request logs, calculate waiting time and throughput, and learn which conclusions the numbers cannot support."
 ---
 
-Someone says their language-model service is “fast.” Do they mean it starts answering quickly, produces later tokens quickly, or finishes many requests at once? Those are different claims. This exercise gives you a small set of numbers you can inspect yourself.
+One service starts replying sooner. Another finishes more replies per minute. Which would you use for a chat window? What if you had a thousand documents to summarize overnight?
 
-**The short version:** Measure the wait before the first token, the gaps after it, and the time until completion separately. Count failures. Divide throughput by elapsed experiment time, not by the sum of overlapping request durations.
+Measure the first wait, the gaps between tokens and the total time separately. To calculate throughput, divide the work completed by the elapsed time. Adding the durations of overlapping requests counts some time twice.
 
-There is **no model in this exercise**. The logs below are fictional, and the optional Python only does arithmetic. It downloads nothing, contacts no service, and needs no GPU or third-party packages. These numbers teach measurement; they do not benchmark your computer.
+You can calculate each result by hand or run the Python below. It uses fictional logs and the standard library. You’re measuring the requests in the example, not the speed of your computer.
 
 ## Read the log before calculating
 
@@ -107,11 +107,11 @@ print("successful_output_tokens_per_s:",
       sum(m["output_tokens"] for m in successful) / seconds)
 ```
 
-A should report TTFT/TPOT/total of **400 / 100.0 / 720** ms. B should report **450 / 200.0 / 700** ms. C has no TTFT or TPOT; its 800 ms total is time until failure, not a successfully completed answer. The final lines report **1**, **2.0**, and **6.0** respectively.
+For A, TTFT, TPOT and total time are **400, 100.0 and 720 ms**. For B they are **450, 200.0 and 700 ms**. C fails after 800 ms without producing a token, so neither TTFT nor TPOT is defined. The final three values are **1**, **2.0** and **6.0**.
 
 ## Change one thing and predict the result
 
-**Try one output token.** Replace A's arrival list with `(400,)`, leaving its completion time unchanged. Its TTFT remains 400 ms; TPOT becomes undefined because there is no gap to average. Successful output throughput falls to 3 tokens/s. The unchanged completion time is an artificial exercise condition, not a prediction about shortening a real answer.
+**Try one output token.** Replace A’s arrival list with `(400,)` and leave its completion time unchanged. Its TTFT is still 400 ms. TPOT is undefined because there’s no gap to average. Successful output throughput falls to 3 tokens/s. In a real service, shortening an answer might also change the completion time.
 
 **Add a pause.** Instead, use A's arrivals `(400, 500, 600, 1000)` and completion 1020. Its first-token wait is unchanged, but its average later gap becomes 200 ms. Extend the experiment window to 1020 too. Forgetting to extend the window would mix completed work with an inconsistent observation boundary.
 
@@ -119,9 +119,9 @@ A should report TTFT/TPOT/total of **400 / 100.0 / 720** ms. B should report **4
 
 Three made-up requests say nothing about the fastest model, reliable tail latency, or production capacity. They also say nothing about answer quality. A fast but incorrect response is not a useful result.
 
-For a real experiment, record events with one monotonic elapsed-time clock, such as Python's `time.perf_counter()`; use differences between readings, not its absolute value.[^clock] Never subtract unsynchronized client and server timestamps. Keep prompts, output settings, and load comparable, and measure enough repeated requests to see variability.
+Use a single monotonic clock such as Python’s `time.perf_counter()` and subtract its readings to measure elapsed time.[^clock] Clocks on different machines can disagree. Keep prompts, output settings and load comparable across runs.
 
-**Quick check:** Does a one-token answer have zero TPOT? **No.** There is no second token and therefore no observed interval; the value is undefined.
+**Quick check:** Does a one-token answer have zero TPOT? **No.** You need a second token to measure a gap.
 
 **Keep this:** Ask which wait was measured, which requests counted, and which clock supplied the denominator. Those questions are more useful than accepting a single tokens-per-second headline.
 

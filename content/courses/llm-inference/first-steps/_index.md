@@ -15,7 +15,7 @@ summary: "A beginner's route from pressing Send to understanding tokens, model s
 
 You type a question. A short pause follows. Then an answer appears, a little at a time. **Inference** is the work a trained model does to turn that input into an output.
 
-This series explains what happens in between, without asking you to learn neural-network mathematics first. If you have used a chatbot, you have enough background to begin. You do not need a GPU, an API account, or a programming environment. The final chapter includes optional Python; its example also works on paper.
+If you’ve used a chatbot, you have enough background to begin. You can do all seven lessons on paper. The last one includes optional Python, with no GPU or API account required.
 
 ## The idea in one minute
 
@@ -47,11 +47,11 @@ Three questions will guide the series:
 | --- | --- |
 | Model | The trained computation that turns inputs into predictions. |
 | Weights | The learned numerical values stored in the model. |
-| Token | A unit used to represent text; not necessarily a whole word. |
+| Token | A unit of text that can be shorter than a word. |
 | Prompt | The input supplied for a response, including instructions and relevant context. |
 | Context | The information available to the model for the current generation. |
 | Prefill | Processing the supplied prompt before selecting the first output token. |
-| Decode | Here, the repeated model steps that produce later tokens; converting token IDs back to text is also called decoding in tokenizer tools. |
+| Decode | The model steps that produce later tokens. Tokenizers also use this term for converting IDs back to text. |
 | Latency | How long a particular request or stage takes. |
 | Throughput | How much work a service completes per unit of elapsed time. |
 | RAG | Retrieval-augmented generation: finding relevant material and supplying it as context. |

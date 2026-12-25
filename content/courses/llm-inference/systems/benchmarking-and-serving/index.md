@@ -2,7 +2,7 @@
 title: "Benchmarking and Serving"
 linkTitle: "Benchmarking and Serving"
 type: docs
-weight: 34
+weight: 36
 toc: true
 show_date: false
 show_date_updated: false
@@ -11,7 +11,7 @@ authors: [me]
 summary: "Define streaming latency precisely, analyze synthetic traces offline, and report sustainable throughput, memory, and cost."
 ---
 
-An inference benchmark is a contract about what was measured: workload, arrival process, observation boundary, and success criteria. A fast kernel is not necessarily a responsive service, and a service that finishes many tokens can still leave most users waiting. This chapter turns the preceding optimizations into falsifiable experiments without requiring a running model.
+A server streams four tokens in 300 milliseconds. How fast was the reply? We still need to know when the user sent the request, how long the first token took and when the stream closed. You can work through those differences with the timestamps below.
 
 ## Put names on timestamps
 
@@ -24,17 +24,17 @@ For one request, let `t0` be the client send time, `t1 ... tN` the arrival times
 | TPOT | `(tN - t1) / (N - 1)`, for N > 1 | Mean time per output token after the first |
 | End-to-end latency | `t_done - t0` | Time until the request is complete |
 
-The first token is already counted in TTFT. There are **N minus one** subsequent gaps, not N. A single-token response has a TTFT but undefined TPOT; a zero-token response has neither. Do not turn missing values into zero-latency successes.
+TTFT already includes the first token. That leaves **N minus one** gaps. A one-token reply has a TTFT but no TPOT. With no output, neither value exists. Counting missing values as zeros would make failures look fast.
 
-Completion may arrive after the last token. Thus `E2E = TTFT + (N - 1) × TPOT + completion_tail` for N > 1 under these definitions. Some tools use final-response time in their decode average; disclose that convention rather than silently mixing results.
+Completion may arrive after the last token. Thus `E2E = TTFT + (N - 1) × TPOT + completion_tail` for N > 1 under these definitions. Some tools use final-response time in their decode average. Disclose that convention rather than silently mixing results.
 
-Streaming protocols can deliver metadata-only events or chunks containing several tokens. A chunk arrival is not necessarily a token arrival. NVIDIA's GenAI-Perf documentation distinguishes request metrics from response-level, token-normalized inter-token latency.[^genai] If only chunks are available, report chunk timing and token counts; do not invent separate per-token timestamps. Record the tokenizer and whether special or end-of-sequence tokens are included.
+Streaming protocols can deliver metadata-only events or chunks containing several tokens. A chunk arrival is not necessarily a token arrival. NVIDIA's GenAI-Perf documentation distinguishes request metrics from response-level, token-normalized inter-token latency.[^genai] If only chunks are available, report chunk timing and token counts. Do not invent separate per-token timestamps. Record the tokenizer and whether special or end-of-sequence tokens are included.
 
 ### Worked hypothetical trace
 
 Request A starts at 0 seconds, receives four tokens at 0.40, 0.46, 0.55, and 0.70, then completes at 0.72. Its TTFT is 400 ms. Its gaps are 60, 90, and 150 ms, giving TPOT `(700 - 400) / 3 = 100 ms`. Dividing by four would incorrectly report 75 ms. End-to-end latency is 720 ms, including a 20 ms completion tail.
 
-Request B starts at 0.10, receives one token at 0.30, and completes at 0.31. Its TTFT is 200 ms and end-to-end latency is 210 ms; it contributes no TPOT value. Request C starts at 0.20 and fails at 0.80 without output. It must remain visible in failure accounting.
+Request B starts at 0.10, receives one token at 0.30 and completes at 0.31. Its TTFT is 200 ms and its total latency is 210 ms. It contributes no TPOT value. Request C starts at 0.20 and fails at 0.80 without output. Count C as a failure.
 
 ## A minimal offline metrics exercise
 
@@ -108,11 +108,11 @@ Expected values are two successful requests, one failure, 2.5 successful request
 
 ## Throughput and percentiles need denominators
 
-**Request throughput** counts completed requests per wall-clock measurement second. **Output-token throughput** counts generated output tokens per second. Report input tokens separately; a long prompt and a long answer stress different phases. Aggregate throughput is not the reciprocal of mean request latency because requests overlap, and summing request durations is not elapsed time.
+**Request throughput** counts completed requests per wall-clock measurement second. **Output-token throughput** counts generated output tokens per second. Report input tokens separately. A long prompt and a long answer stress different phases. Aggregate throughput is not the reciprocal of mean request latency because requests overlap, and summing request durations is not elapsed time.
 
-Declare how measurement boundaries treat requests already running at the start or unfinished at the end. The example uses an initially empty system and includes the final drain. A steady-state window needs a consistent boundary policy instead. Label successful-only token counts; failed partial streams still consume capacity and can be reported separately.
+Declare how measurement boundaries treat requests already running at the start or unfinished at the end. The example uses an initially empty system and includes the final drain. A steady-state window needs a consistent boundary policy instead. Label successful-only token counts. Failed partial streams still consume capacity and can be reported separately.
 
-Report p50, p95, and p99 with sample counts and the quantile method. The code uses nearest rank: sort n values and select rank `ceil(p × n / 100)`. Request-level TPOT percentiles weight each eligible request equally; pooling every token gap weights long responses more heavily. Neither is interchangeable with the other. A low mean TPOT can also hide an isolated long stall.
+Report p50, p95, and p99 with sample counts and the quantile method. The code uses nearest rank: sort n values and select rank `ceil(p × n / 100)`. Request-level TPOT percentiles weight each eligible request equally. Pooling every token gap weights long responses more heavily. Neither is interchangeable with the other. A low mean TPOT can also hide an isolated long stall.
 
 Repeat runs and show variability. Do not average separate p99 values as though that produced a pooled p99. Timeouts are censored observations, not completed latencies to discard quietly: report timeout rates, observed timeout durations, and deadline violations alongside successful-request percentiles.
 
@@ -128,7 +128,7 @@ For a hypothetical sustained arrival rate of 12 requests/s and service capacity 
 
 Separate startup, compilation, kernel initialization, and connection establishment from steady-state results. Warm representative shapes, not just one tiny prompt. Warmup also changes prefix-cache residency: disclose whether the test intentionally measures cold, warm, or mixed prefixes.
 
-Record model and tokenizer revisions, chat template, quantization and cache formats, engine and kernel versions, device count and topology, memory limits, scheduler settings, sampling parameters, input/output length distributions, dataset provenance, and load-generator placement. Save seeds and actual outputs or privacy-safe identifiers where appropriate; a seed alone does not ensure identical parallel execution. Use approved or synthetic prompts, not private production content copied into logs.
+Record model and tokenizer revisions, chat template, quantization and cache formats, engine and kernel versions, device count and topology, memory limits, scheduler settings, sampling parameters, input/output length distributions, dataset provenance, and load-generator placement. Save seeds and actual outputs or privacy-safe identifiers where appropriate. A seed alone does not ensure identical parallel execution. Use approved or synthetic prompts, not private production content copied into logs.
 
 ## Memory, cost, and safe operating limits
 
@@ -140,7 +140,7 @@ Before load increases, set context and output caps, concurrency and queue limits
 
 ## Primary references
 
-[^genai]: NVIDIA, [GenAI-Perf documentation: Metrics](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html#metrics). The documentation notes that GenAI-Perf is being phased out; it is cited here for metric definitions, not as a new installation recommendation.
+[^genai]: NVIDIA, [GenAI-Perf documentation: Metrics](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html#metrics). The documentation notes that GenAI-Perf is being phased out. The link documents the metric definitions.
 [^load]: NVIDIA, [Perf Analyzer: Inference Load Modes](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/docs/inference_load_modes.html).
 
 **Previous:** [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/) · **Next:** [Systems reading guide and review](/courses/llm-inference/systems/).

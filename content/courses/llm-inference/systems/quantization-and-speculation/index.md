@@ -2,7 +2,7 @@
 title: "Quantization and Speculation"
 linkTitle: "Quantization and Speculation"
 type: docs
-weight: 33
+weight: 35
 toc: true
 show_date: false
 show_date_updated: false
@@ -11,7 +11,7 @@ authors: [me]
 summary: "Separate weight and KV quantization, derive exact speculative sampling, and evaluate acceptance against real overhead."
 ---
 
-Two optimizations can reduce the cost of producing a response for very different reasons. **Quantization** represents selected tensors with fewer bits. **Speculative decoding** proposes several tokens cheaply and asks the target model to verify them together. Neither is a universal speed switch. The useful question is which resource is limiting the workload, and what correctness contract the optimization preserves.
+Imagine the model fits in memory but replies arrive too slowly. **Quantization** stores selected tensors with fewer bits. **Speculative decoding** asks a cheaper model to propose several tokens, then checks them together with the target model. To choose between them, first find out whether you’re waiting on memory traffic or computation.
 
 ## Quantize the right state
 
@@ -44,7 +44,7 @@ Similarly, replacing a two-byte KV payload of 2 GiB with perfectly packed four-b
 
 Low-bit weights can reduce bandwidth demand when decoding repeatedly reads large parameter tensors. But unpacking, scaling, unsupported shapes, and kernel launches cost time. A backend that reconstructs large temporary tensors may lose much of the expected benefit. At higher batch sizes, computation or communication can become limiting instead of weight traffic.
 
-The same reasoning applies to the cache. Reducing stored KV can allow more concurrent sequences, but those additional sequences may worsen per-user latency. Cache compression is a capacity change first; faster attention requires kernels that exploit the representation effectively. Test at both equal concurrency and equal latency objectives, and label which comparison is being made.
+A smaller KV cache can fit more requests on the device, yet those extra requests may slow each reply. Test at the same concurrency first. Then measure how many users each setup can serve at a fixed latency target. Whether attention itself gets faster depends on the kernels that read the compressed cache.
 
 Quantization is generally an approximation to the original model. Calibration data should resemble the intended domain without leaking evaluation answers. Compare against an unquantized reference on held-out tasks, including long-context retrieval, structured output, rare vocabulary, and relevant languages. Inspect failures rather than relying only on an aggregate score. A small numerical perturbation can change a selected token and therefore the entire continuation.
 
@@ -52,7 +52,7 @@ Quantization is generally an approximation to the original model. Calibration da
 
 In the standard two-model speculative scheme, a cheaper **draft** model proposes a short continuation. The **target** model scores the candidate positions in a causal verification pass. Because those candidate token IDs are known, their conditional probabilities can be evaluated together, much like a short prefill. They are not all committed merely because they were scored.
 
-Let `p(x)` denote the target's next-token distribution and `q(x)` the actual draft proposal distribution at the same prefix. This notation follows Leviathan et al.; Chen et al. use the opposite letter assignment.[^leviathan][^chen] For a candidate sampled from `q`, accept it with probability:
+Let `p(x)` denote the target's next-token distribution and `q(x)` the actual draft proposal distribution at the same prefix. This notation follows Leviathan et al. Chen et al. use the opposite letter assignment.[^leviathan][^chen] For a candidate sampled from `q`, accept it with probability:
 
 ```text
 a(x) = min(1, p(x) / q(x))
@@ -105,13 +105,13 @@ The extra one accounts for the correction or bonus token. Ignoring early stoppin
 
 The break-even condition is that drafting, verification, sampling, synchronization, and rollback together cost less than `E[N]` ordinary target-token steps under comparable conditions. Verification is not free, and its cost can rise with draft length. Later candidates are wasted whenever an earlier one is rejected. A higher acceptance rate from a larger draft model can still lose if drafting is expensive.
 
-Measure committed tokens per round, proposed versus accepted tokens, draft and verify time, additional memory, stream gaps, and request-level tails. Compare speculation off and on at the same workload and load; repeat after changing quantization. Under heavy batching, spare compute may disappear and draft memory may reduce serving capacity. Accept a configuration only when its quality contract, sustainable throughput, and latency objective all hold.
+Measure committed tokens per round, proposed versus accepted tokens, draft and verify time, additional memory, stream gaps, and request-level tails. Compare speculation off and on at the same workload and load. Repeat after changing quantization. Under heavy batching, spare compute may disappear and draft memory may reduce serving capacity. Accept a configuration only when its quality contract, sustainable throughput, and latency objective all hold.
 
 ## Primary references
 
 [^gptq]: Hugging Face Transformers, [GPTQ](https://huggingface.co/docs/transformers/en/quantization/gptq), especially calibration, grouping, and kernel backends.
 [^cache]: Hugging Face Transformers, [Cache strategies](https://huggingface.co/docs/transformers/en/kv_cache), especially Quantized cache.
-[^leviathan]: Leviathan, Kalman, and Matias, [Fast Inference from Transformers via Speculative Decoding](https://proceedings.mlr.press/v202/leviathan23a.html); [full text](https://arxiv.org/html/2211.17192v2), §§2–3 and Appendix A.1.
+[^leviathan]: Leviathan, Kalman, and Matias, [Fast Inference from Transformers via Speculative Decoding](https://proceedings.mlr.press/v202/leviathan23a.html) · [full text](https://arxiv.org/html/2211.17192v2), §§2–3 and Appendix A.1.
 [^chen]: Chen et al., [Accelerating Large Language Model Decoding with Speculative Sampling](https://arxiv.org/html/2302.01318v1), especially §4, §6.3, and the correctness proof.
 
 **Previous:** [Batching and Scheduling](/courses/llm-inference/systems/batching-and-scheduling/) · **Next:** [Benchmarking and Serving](/courses/llm-inference/systems/benchmarking-and-serving/).

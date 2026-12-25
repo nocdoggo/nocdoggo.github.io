@@ -11,11 +11,11 @@ authors: [me]
 summary: "Choose a model by testing your task, checking privacy and licensing, and budgeting memory beyond the advertised weight size."
 ---
 
-**First-minute takeaway:** Start with the job, not the biggest model label. Choose the smallest model that meets measured quality and waiting-time requirements where you plan to run it. Stored model data is only part of memory usage, and compression does not automatically preserve accuracy or improve speed.
+A larger model costs more to store, but will it do a better job on your task? Pick a few examples you can score and decide how long a user can wait. Then compare the smallest models that might meet both targets.
 
 ## Describe success before comparing models
 
-“Good at chat” is too vague to guide a decision. “Summarizes a maintenance note without losing dates, exceptions, or required actions” gives you something to check. **Latency** means waiting time; decide whether you care about the first visible text, the finished answer, or both.
+“Good at chat” is hard to test. “Summarizes a maintenance note without losing dates, exceptions or required actions” gives you something to check. For **latency**, decide whether you care about the first visible word, the finished answer or both.
 
 Prepare a small set of **evaluation examples**: representative inputs paired with explicit success criteria. Include an ordinary case, a long input, an ambiguous request, and a case where the supplied information cannot answer the question. For a summarizer, check preserved facts and unsupported additions, not just whether the prose sounds smooth.
 
@@ -23,7 +23,7 @@ You can write this test set on paper before choosing software. Later comparisons
 
 ## Decide where the work may happen
 
-**Deployment** means where the model runs and who operates it. An **API**, or application programming interface, lets your application request work from a service. A **CPU** is a computer's general-purpose processor; a **GPU** is a processor often used to accelerate model calculations.
+**Deployment** describes where the model runs and who operates it. Your application can request a reply through an **API**, or application programming interface. A **CPU** is a general-purpose processor. A **GPU** can run many of the model’s calculations in parallel.
 
 | Option | Practical question before choosing |
 | --- | --- |
@@ -39,7 +39,7 @@ Local operation can keep inference within your environment, but local applicatio
 
 **Parameters**, or **weights**, are learned numbers. “8B” means roughly eight billion parameters. It says something about storage and computation, but is not a general intelligence metric or a promise of factual accuracy. Model design, training data, and task-specific training matter too.
 
-For an initial weight estimate, multiply the number of parameters by the nominal bytes per parameter. A **bit** is a binary digit; eight bits make one byte. This arithmetic estimates the weight payload, not the memory needed to run a conversation.[^quantization]
+Multiply the number of parameters by the nominal bytes per parameter. Eight bits make one byte. This estimates the storage for the weights alone.[^quantization]
 
 ## Worked hypothetical example: an eight-billion-parameter model
 
@@ -50,11 +50,11 @@ Assume exactly **8 billion parameters**, all stored in one format. **BF16**, sho
 | BF16 | 8 billion × 2 bytes = 16 billion bytes | 16 GB ≈ 14.9 GiB |
 | Packed 4-bit | 8 billion × 0.5 bytes = 4 billion bytes | 4 GB ≈ 3.7 GiB |
 
-![For eight billion parameters, BF16 weight payload is 16 decimal GB and nominal four-bit payload is 4 GB; both exclude cache, workspace, metadata, and runtime memory.](weight-memory.svg)
+![For eight billion parameters, BF16 weights take 16 decimal GB and four-bit weights take 4 GB before runtime overhead.](weight-memory.svg)
 
 *Hypothetical weight payloads, not complete device-memory requirements.*
 
-Here **GB** means one billion bytes, while **GiB** means 1,073,741,824 bytes. Different units explain the different-looking numbers; they do not change the storage required.
+One **GB** is one billion bytes. One **GiB** is 1,073,741,824 bytes. The same weights have different numerical sizes in those two units.
 
 The 4-bit row excludes **scales**, extra numbers used to interpret compressed values, and **metadata**, information describing their organization. Some components may remain at higher precision.[^bitsandbytes] Both rows exclude temporary calculation space, the **KV cache** of reusable attention data, and other **runtime** memory used by the executing software.
 
@@ -66,7 +66,7 @@ Consequently, **4 GB of nominal weights is not a promise that this model fits a 
 
 Speed also depends on **kernels**, the low-level routines performing model calculations, and whether they support that format efficiently on your hardware. Unpacking values and converting numerical formats take work. Smaller storage therefore does not guarantee lower latency.
 
-For a discrete GPU, **device memory** is memory on the GPU; **system RAM** is the computer's main working memory. Spare system RAM does not automatically become equally fast GPU memory. Some computers share physical memory, so check the actual hardware arrangement.
+A discrete GPU has its own **device memory**. Moving data between that memory and the computer’s main memory (**system RAM**) takes time. Some machines share physical memory between processors, so check the hardware you plan to use.
 
 **Offloading** keeps some weights or cached state in system memory rather than on the GPU. Moving data between them has a transfer cost and can slow generation. It may make a workload possible, but that is different from making it fast. Cache offloading is one documented example of this trade-off.[^cache]
 
@@ -79,7 +79,7 @@ For more detail, continue later with [Quantization and Speculation](/courses/llm
 - Compare representative examples, including missing-information cases.
 - Budget weights, input/output state, and runtime headroom together.
 - Measure the exact format and deployment you intend to use.
-- Choose the smallest candidate that meets measured quality and latency needs; revisit the choice when the workload changes.
+- Choose the smallest candidate that meets your quality and latency targets. Test again if the workload changes.
 
 There is no universal best model independent of those requirements.
 

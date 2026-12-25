@@ -17,22 +17,22 @@ Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wik
 
 *Attention conceptual diagram. [Source](https://www.cs.umb.edu/~doggo/images/attentions/attention.png).*
 
-As mentioned in the previous two chapters, since Google released ["Attention is All You Need"](https://arxiv.org/abs/1706.03762) in 2017, various Transformer-based models and methods have emerged continuously. Especially in 2018, OpenAI's [GPT](https://openai.com/blog/language-unsupervised/) and Google's [BERT](https://aclanthology.org/N19-1423/) models achieved performance far exceeding previous strongest baselines on almost all NLP tasks, pushing the popularity of Transformer models to new heights.
+The Transformer introduced in [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762) uses attention in both its encoder and decoder. [GPT](https://openai.com/blog/language-unsupervised/) and [BERT](https://aclanthology.org/N19-1423/) differ in which positions their attention layers can see.
 
-*The original Transformer models timeline (`transformers_timeline.png`) is unavailable (HTTP 404); no replacement is shown.*
+*The original timeline image (`transformers_timeline.png`) is unavailable (HTTP 404).*
 
-Transformer models are so powerful because they abandon the widely adopted recurrent networks and convolutional networks, and instead use a special structure—attention mechanisms—to model text.
+A Transformer uses attention to let each position draw information from other positions. In a language model, this lets the representation of a word depend on the words around it.
 
-This chapter will introduce the most common Multi-Head Attention and implement a Transformer block using the PyTorch framework.
+We’ll calculate attention for one head, then combine several heads in a PyTorch Transformer block.
 
 ### Plain-language intuition
 
-Think of attention as a spotlight. At each step, the model “re-reads” the sequence and shines its light on the most relevant words to decide what to say next.
+In “The bird spread its wings,” the representation of *its* can draw on *bird*. Each head assigns its own weights to the positions it can see.
 
 ### Quick glossary
 
 - **Q/K/V**: queries, keys, values (learned projections of token embeddings).
-- **Head**: one attention subspace; multiple heads capture diverse relations.
+- **Head**: one set of attention calculations. Different heads can learn different relationships.
 - **Causal mask**: lower-triangular matrix that hides future tokens during generation.
 - **FFN**: position-wise feed-forward network mixing features after attention.
 
@@ -227,7 +227,7 @@ class MultiHeadAttention(nn.Module):
         return self.out(x)
 ```
 
-**Shapes** (for a batch size B and sequence length T): inputs are `[B, T, embed_dim]`; each head projects to `head_dim = embed_dim // num_heads` and computes attention on `[B, T, head_dim]` tensors. Masks are typically `[B, T]` (padding) or `[1, T, T]` (causal).
+**Shapes:** In this example a batch of B sequences of length T starts with `[B, T, embed_dim]`. Each head uses `head_dim = embed_dim // num_heads` and works with `[B, T, head_dim]`. A padding mask might have shape `[B, T]` and a causal mask `[1, T, T]` before broadcasting.
 
 #### Minimal usage with a BERT config
 
@@ -291,9 +291,9 @@ class PositionwiseFFN(nn.Module):
 
 ### Layer Normalization {#layer-normalization}
 
-LayerNorm can be placed *before* sublayers (pre-norm) or *after* them (post-norm). Pre-norm often trains more stably at depth; post-norm matches the original paper. The diagram contrasts these arrangements:
+The original Transformer applies LayerNorm after each residual addition (post-norm). Moving it before the sublayer (pre-norm) can make deeper networks easier to train.
 
-![Post-norm places layer normalization after residual additions; pre-norm places it before attention and feed-forward sublayers](arrangements_of_layer_normalization.png)
+![Post-norm places normalization after residual additions. Pre-norm puts it before attention and feed-forward sublayers.](arrangements_of_layer_normalization.png)
 
 *Pre-norm vs post-norm. [Source](https://www.cs.umb.edu/~doggo/images/attentions/arrangements_of_layer_normalization.png).*
 
@@ -415,4 +415,4 @@ Imagine covering the right-hand side of a sentence with paper. At time t, the mo
 
 ---
 
-*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/attention.html). Figures are credited to their original sources. Third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

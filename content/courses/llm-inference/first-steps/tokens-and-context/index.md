@@ -11,7 +11,7 @@ authors: [me]
 summary: "Count the whole input, leave room for a reply, and distinguish a model's current context from learned weights and saved conversations."
 ---
 
-**First-minute takeaway:** Tokens are the units a model processes, not a word count. Your question shares space with instructions, history, and other supplied material. Leave room for the answer, and remember that a large context limit does not guarantee that every detail will be used correctly.
+Why does a short question sometimes fill a model’s context window? The service may also send instructions, earlier messages and retrieved documents. They all take up space, and the model still needs room for its answer.
 
 ## The everyday glossary
 
@@ -25,9 +25,9 @@ These terms describe different parts of the same request:
 | Context window | The maximum sequence capacity supported for a request under the model and service's rules. |
 | Output cap | A limit on how many new tokens may be generated, not a required answer length. |
 
-**Tokenization** is the conversion from text to token IDs. Common words might remain whole; less common words might split into several pieces. Spaces, punctuation, code, and different languages affect the count. Some tokenizers work with pieces of the bytes that encode text, so an individual token need not even display as a complete character.[^tokens]
+**Tokenization** converts text to token IDs. A common word might stay whole while a rare word splits into several pieces. Spaces, punctuation, code and language all affect the count. Some tokenizers split the bytes of a single character across tokens.[^tokens]
 
-The same sentence can have different counts with different tokenizers. Word or character estimates are only rough guides; use the actual tokenizer or service's documented accounting.
+Different tokenizers can count the same sentence differently. Use the actual tokenizer or the service’s documented count when you need a precise budget.
 
 ## The input is larger than the text you typed
 
@@ -35,13 +35,13 @@ A chat application assembles more than your latest message. Its **chat template*
 
 Applications can also supply **tool schemas**, descriptions of available tools and their inputs, and **retrieved text**, passages selected from documents. When included in the model input, both consume tokens, regardless of who supplied them.
 
-The application may omit or summarize old turns and add unseen instructions. Check what its documented token counts include; the visible conversation may not be the complete input.
+You might see only part of the input. The application can summarize old turns or add instructions in the background. Check which parts the service counts.
 
 ## Two limits, not one
 
 Many text-generation services use a shared context budget for input plus generated output. Separately, the provider may impose a maximum output length. Available context space does not override that output cap, and a permitted output length does not make an overlong input fit.
 
-Check the service's rules: exceeding a limit may cause rejection or documented trimming. Choose a realistic, positive reply allowance; shrinking it until no useful answer fits defeats the task.
+A service can reject an oversized request or trim it. Leave enough room for a useful reply before you decide how much history to include.
 
 ## Worked hypothetical example: budgeting a reply
 
@@ -78,7 +78,7 @@ That cache may be retained for a request, an ongoing session, or compatible late
 
 A long context window is a capacity limit, not a guarantee of accurate recall. Information can fit and still be overlooked, misinterpreted, or contradicted in the answer.
 
-Prioritize the actual task, important constraints, and relevant evidence. Trim repeated instructions, unrelated passages, and obsolete conversation turns. Summaries save space but can remove exceptions or exact wording; preserve important quotations when those details matter.
+Keep the task, its constraints and the strongest evidence. Trim repeated instructions and obsolete turns. If an exception or quotation matters, keep its exact wording instead of relying on a summary.
 
 If an answer misses a document, check whether the application actually had access to the relevant source and supplied its text. Do not assume it can see a file merely because you can. Use material you are authorized to share, not private logs pasted in as a diagnostic shortcut.
 

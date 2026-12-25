@@ -17,13 +17,13 @@ Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wik
 
 *Token embedding process visualization. [Source](https://www.cs.umb.edu/~doggo/images/token_embeddings.png).*
 
-Building on our understanding of attention mechanisms from Chapter 3, this chapter dives deep into the mathematical foundations of how language is represented in transformer models. We'll explore what tokens really are, how they're transformed into mathematical objects, and how they flow through the transformer architecture to enable the powerful attention patterns we've learned about.
+The model receives an integer for each token. How does that integer become something an attention head can compare with another token? Follow one ID through the embedding table, add its position and trace the result into attention.
 
 ---
 
 ## 4.1 What is a Token? Mathematical Perspective
 
-At its core, a **token** is the atomic unit of language processing in transformer models. But what does this mean mathematically?
+A token is one item in the vocabulary. Its ID lets the model look up a vector without treating the numerical distance between two IDs as a measure of meaning.
 
 ### Formal Definition
 
@@ -879,4 +879,4 @@ With this mathematical foundation, you're now ready to understand how these conc
 
 ---
 
-*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). Figures are credited to their original sources; third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*
+*Source and credits: [Original LLM Inference Wiki article](https://www.cs.umb.edu/~doggo/llm-inf-wiki/getting-started/tokens-and-embeddings.html). Figures are credited to their original sources. Third-party rights remain with their owners. The [tutorial's license](/courses/llm-inference/getting-started/#license), [Apache 2.0](/media/llm-inference/LICENSE-APACHE-2.0.txt), does not relicense third-party figures.*

@@ -13,26 +13,26 @@ authors:
 
 Original article: [LLM Inference Wiki](https://www.cs.umb.edu/~doggo/llm-inf-wiki/overview/latency.html).
 
-Inferencing feels delightful when responses stream back almost instantly. This playbook captures how to squeeze unnecessary milliseconds out of the path from prompt to token output without sacrificing quality or safety.
+A long wait for the first token points to different problems than a pause in the middle of a reply. Record both before tuning the server.
 
-Use these tactics as a reference when diagnosing latency regressions, planning hardware rollouts, or negotiating SLOs with stakeholders.
+Compare the same requests at the same arrival rate. Otherwise a shorter prompt or a quieter queue can look like a faster model.
 
 ---
 
 ## Key Metrics to Watch
 
-- **Time to first token (TTFT):** Impacted by prompt size, caching, and model warmup; keep under 500 ms for chat UX.
-- **Tokens per second:** Track both median and p95 throughput to confirm decoding and networking keep pace with demand.
-- **Queue wait:** Monitor batching queues or gateway buffers to ensure autoscaling policies trigger before users feel backpressure.
+- **Time to first token (TTFT):** Measure from submission to the first output token. Separate queueing, prompt processing and model warmup where possible.
+- **Time between tokens:** Check typical gaps and the longest pauses. Measure aggregate tokens per second separately.
+- **Queue wait:** Check how long requests sit at the gateway or wait for a batch.
 
 ---
 
 ## Optimization Playbook
 
-1. **Cache aggressively:** Persist compiled model weights, tokenizer state, and frequent prompts. Activate paged attention or KV cache reuse where supported.
-2. **Tune batching windows:** Start with 20–40 ms windows, then adjust for your latency SLO. Combine with request priority queues to keep interactive traffic snappy.
-3. **Right-size decoding:** Prefetch logits with speculative decoding or draft models; cap max tokens to prevent runaway responses.
-4. **Exploit hardware features:** Align tensor parallelism with GPU topology, pin processes to NUMA nodes, and enable network offload for multi-host deployments.
+1. **Repeated prompts:** Measure how much input actually matches an authorized [cached prefix](/courses/llm-inference/systems/kv-cache-graphs/).
+2. **Queue delays:** Shorten the batching window and see how much throughput you lose. Test interactive and background traffic together.
+3. **Slow decode:** Try [speculative decoding](/courses/llm-inference/systems/quantization-and-speculation/) if the model spends most of its time generating tokens. Count how many draft tokens the target accepts.
+4. **Multiple GPUs:** Check how much time the workers spend exchanging tensors before increasing the number of devices.
 
 ---
 
@@ -41,12 +41,12 @@ Use these tactics as a reference when diagnosing latency regressions, planning h
 Before shipping changes, verify:
 
 - Dashboards break down latency by stage (gateway, batcher, model, post-processing).
-- Alerting covers TTFT, TPS, and queue depth with environment-specific thresholds.
-- Load test scripts replay real prompts and measure degradation as context length grows.
-- Rollback plan exists for quantization or kernel upgrades that regress performance.
+- Alerts cover first-token latency, gaps and queue depth at the thresholds you tested.
+- Replay uses approved or synthetic prompts across a range of lengths.
+- You can roll back a kernel or precision change if it makes replies slower or less accurate.
 
-Pair these practices with [the overview summary](/courses/llm-inference/overview/) for stakeholder context and hop to [Cost Management](/courses/llm-inference/overview/cost/) when you need to balance spend versus speed.
+The [overview](/courses/llm-inference/overview/) compares workloads. [Cost Management](/courses/llm-inference/overview/cost/) looks at the price of reducing those waits.
 
 ---
 
-*Migration note: Reformatted from the original HTML article into Markdown, with local course links. Shared navigation and decorative placeholders are omitted.*
+*Migration note: Adapted from the original HTML article with revised examples and local course links. Shared navigation and decorative placeholders are omitted.*

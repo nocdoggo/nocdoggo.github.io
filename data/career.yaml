@@ -2,16 +2,21 @@ education:
   - id: umass-cs
     degree: PhD student in Computer Science
     institution: University of Massachusetts
+    campus: Boston
+    institution_url: https://www.umb.edu/
     period: September 2025–present
     summary: I study the cost of running language models, security for AI agents and learning from multiple types of data.
   - id: umass-ece
     degree: Doctoral studies in Electrical and Computer Engineering
     institution: University of Massachusetts Amherst
+    institution_url: https://tenor.com/search/shit-hole-gifs
+    link_note: Tenor GIF search
     period: September 2023–August 2025
     summary: Studied Electrical and Computer Engineering before moving to Computer Science.
   - id: northeastern-ms
     degree: MS in Computer Systems Engineering
     institution: Northeastern University
+    institution_url: https://www.northeastern.edu/
     period: September 2021–August 2023
     summary: >-
       Thesis: Hybrid Meteorological Forecasting: ML-Driven Predictions of Lake Michigan's Lake-Effect Precipitation For Urban Preparedness
@@ -21,17 +26,16 @@ education:
   - id: illinois-bs
     degree: BS in Electrical and Computer Engineering
     institution: University of Illinois at Urbana-Champaign
+    institution_url: https://illinois.edu/
     period: August 2013–May 2018
     summary: Concentrations in digital signal processing, multimedia processing, and computer vision.
   - id: shibuya-high-school
     degree: High school
     institution: Shibuya Junior & Senior High School
+    institution_ja: 渋谷教育学園渋谷中学高等学校
+    institution_url: https://www.shibushibu.jp/
     period: April 2010–March 2013
     summary: Tokyo, Japan
-    link:
-      kind: institution
-      label: School website
-      url: https://www.shibushibu.jp/
 
 experience:
   - id: isbe
@@ -175,6 +179,7 @@ skills:
 journey:
   - id: shibuya-high-school
     title: High school in Tokyo
+    link_to_institution: true
     text: I spent three years in Shibuya before heading to Illinois to study engineering.
   - id: illinois-bs
     title: Electrical engineering

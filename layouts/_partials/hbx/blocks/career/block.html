@@ -31,7 +31,18 @@
       <section class="career-section" id="education" aria-labelledby="education-heading">
         <div class="career-section-heading"><p class="eyebrow">01 / Education</p><h2 id="education-heading">Study & research</h2></div>
         <div class="career-entries">{{ range $career.education }}
-          <article class="career-entry" id="{{ .id }}"><p class="career-period">{{ .period }}</p><div class="career-entry-body"><h3>{{ .degree }}</h3><p class="career-institution">{{ .institution }}</p><p class="career-description">{{ .summary }}</p>{{ with .link }}<a class="career-story-link" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div></article>
+          <article class="career-entry" id="{{ .id }}">
+            <p class="career-period">{{ .period }}</p>
+            <div class="career-entry-body">
+              <h3>{{ .degree }}</h3>
+              <p class="career-institution">
+                <a href="{{ .institution_url }}">{{ .institution }}{{ with .campus }} {{ . }}{{ end }}{{ with .institution_ja }} <span lang="ja">({{ . }})</span>{{ end }}</a>
+                {{ with .link_note }}<span class="institution-note">({{ . }})</span>{{ end }}
+              </p>
+              <p class="career-description">{{ .summary }}</p>
+              {{ with .link }}<a class="career-story-link" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
+            </div>
+          </article>
         {{ end }}</div>
       </section>
       <section class="career-section" id="experience" aria-labelledby="experience-heading">

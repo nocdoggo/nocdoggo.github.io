@@ -28,7 +28,7 @@
         <p>{{ .text | markdownify }}</p>
         {{ if $entry.degree }}
           {{ $url := printf "/cv/#%s" .id }}
-          {{ if eq $entry.link.kind "institution" }}{{ $url = $entry.link.url }}{{ end }}
+          {{ if .link_to_institution }}{{ $url = $entry.institution_url }}{{ end }}
           <a href="{{ $url }}">{{ $entry.institution }} <span aria-hidden="true">↗</span></a>
         {{ else }}
           <a href="/experience/#{{ $entry.case_study | default .id }}">{{ $entry.org }} <span aria-hidden="true">↗</span></a>

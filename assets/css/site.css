@@ -300,6 +300,10 @@ a:is([href="https://scpei.github.io/"], [href="https://www.xiaolinxu.com/"], [hr
 .career-period { color: var(--muted); font-size: 11px; line-height: 1.85; padding-top: 4px; }
 .career-entry h3 { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; font-weight: 400; }
 .career-institution { font-size: 13px; font-weight: 600; margin-top: 8px; }
+.career-institution a { color: var(--accent); text-decoration: underline; }
+.career-institution a:hover { text-decoration-thickness: 2px; }
+.career-institution [lang="ja"] { display: inline-block; }
+.institution-note { color: var(--muted); font-size: .92em; font-weight: 400; white-space: nowrap; }
 .career-description { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.9; }
 .career-highlights { list-style: disc; padding-left: 18px; font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.85; }
 .career-highlights li + li { margin-top: 6px; }

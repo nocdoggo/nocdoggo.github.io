@@ -53,8 +53,9 @@ The [serving systems series](/courses/llm-inference/systems/) starts with three 
 2. [KV cache management](/courses/llm-inference/systems/kv-cache-management/)
 3. [Prefix trees and cache graphs](/courses/llm-inference/systems/kv-cache-graphs/)
 4. [Batching and scheduling](/courses/llm-inference/systems/batching-and-scheduling/)
-5. [Quantization and speculative decoding](/courses/llm-inference/systems/quantization-and-speculation/)
-6. [Benchmarking and serving](/courses/llm-inference/systems/benchmarking-and-serving/)
+5. [FlashAttention from scratch](/courses/llm-inference/systems/flashattention/)
+6. [Quantization and speculative decoding](/courses/llm-inference/systems/quantization-and-speculation/)
+7. [Benchmarking and serving](/courses/llm-inference/systems/benchmarking-and-serving/)
 
 ### 4. Make operational decisions
 

@@ -23,7 +23,7 @@ The Transformer introduced in [“Attention Is All You Need”](https://arxiv.or
 
 A Transformer uses attention to let each position draw information from other positions. In a language model, this lets the representation of a word depend on the words around it.
 
-We’ll calculate attention for one head, then combine several heads in a PyTorch Transformer block.
+We’ll calculate attention for one head, then combine several heads in a PyTorch Transformer block. To see how the same calculation fits on a GPU, try [FlashAttention from Scratch](/courses/llm-inference/systems/flashattention/).
 
 ### Plain-language intuition
 

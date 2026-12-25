@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="560" viewBox="0 0 600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Causal attention for six tokens in two by two tiles</title>
+  <desc id="desc">Each row includes keys up to its query index. Dark squares are valid. A cross marks a masked position in a diagonal tile. Stripes mark entire future tiles that can be skipped.</desc>
+  <defs>
+    <pattern id="future" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0 12L12 0M-3 3L3 -3M9 15L15 9" stroke="#c2cbbf" stroke-width="2"/></pattern>
+    <g id="diag"><rect width="108" height="108" rx="5" fill="#213e34"/><rect x="54" width="54" height="54" rx="4" fill="#eddacd"/><path d="M69 15L93 39M69 39L93 15" stroke="#894730" stroke-width="4"/></g>
+    <rect id="skip" width="108" height="108" rx="5" fill="url(#future)" stroke="#b9c4b5"/>
+    <rect id="full" width="108" height="108" rx="5" fill="#213e34"/>
+    <path id="cells" d="M54 0V108M0 54H108" stroke="#f7f5ee" stroke-width="2"/>
+  </defs>
+  <rect width="600" height="560" rx="14" fill="#f7f5ee"/>
+  <g font-family="Arial, sans-serif" fill="#243f33" font-size="22">
+    <g text-anchor="middle">
+      <text x="324" y="40" font-size="25" font-weight="bold">Key position</text><text transform="translate(56 266) rotate(-90)" font-size="25" font-weight="bold">Query position</text>
+      <text x="177" y="78">1</text><text x="231" y="78">2</text><text x="297" y="78">3</text><text x="351" y="78">4</text><text x="417" y="78">5</text><text x="471" y="78">6</text>
+      <text x="114" y="129">1</text><text x="114" y="183">2</text><text x="114" y="249">3</text><text x="114" y="303">4</text><text x="114" y="369">5</text><text x="114" y="423">6</text>
+    </g>
+    <g transform="translate(150 94)"><use href="#diag"/><use href="#cells"/><use href="#skip" x="120"/><use href="#skip" x="240"/></g>
+    <g transform="translate(150 214)"><use href="#full"/><use href="#cells"/><use href="#diag" x="120"/><use href="#cells" x="120"/><use href="#skip" x="240"/></g>
+    <g transform="translate(150 334)"><use href="#full"/><use href="#cells"/><use href="#full" x="120"/><use href="#cells" x="120"/><use href="#diag" x="240"/><use href="#cells" x="240"/></g>
+    <rect x="39" y="489" width="25" height="25" fill="#213e34"/><text x="73" y="510">Allowed</text>
+    <rect x="200" y="489" width="25" height="25" fill="#eddacd"/><path d="M204 493L221 510M204 510L221 493" stroke="#894730" stroke-width="3"/><text x="236" y="510">Masked</text>
+    <rect x="368" y="489" width="25" height="25" fill="url(#future)" stroke="#b9c4b5"/><text x="404" y="510">Skip tile</text>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 title: "Quantization and Speculation"
 linkTitle: "Quantization and Speculation"
 type: docs
-weight: 35
+weight: 36
 toc: true
 show_date: false
 show_date_updated: false
@@ -114,4 +114,4 @@ Measure committed tokens per round, proposed versus accepted tokens, draft and v
 [^leviathan]: Leviathan, Kalman, and Matias, [Fast Inference from Transformers via Speculative Decoding](https://proceedings.mlr.press/v202/leviathan23a.html) · [full text](https://arxiv.org/html/2211.17192v2), §§2–3 and Appendix A.1.
 [^chen]: Chen et al., [Accelerating Large Language Model Decoding with Speculative Sampling](https://arxiv.org/html/2302.01318v1), especially §4, §6.3, and the correctness proof.
 
-**Previous:** [Batching and Scheduling](/courses/llm-inference/systems/batching-and-scheduling/) · **Next:** [Benchmarking and Serving](/courses/llm-inference/systems/benchmarking-and-serving/).
+**Previous:** [FlashAttention from Scratch](/courses/llm-inference/systems/flashattention/) · **Next:** [Benchmarking and Serving](/courses/llm-inference/systems/benchmarking-and-serving/).

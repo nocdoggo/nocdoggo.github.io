@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="518" viewBox="0 0 600 518" role="img" aria-labelledby="title desc">
+  <title id="title">What has to travel through GPU memory?</title>
+  <desc id="desc">The baseline stores full scores and probabilities in HBM. A tiled kernel keeps small score tiles and running state on chip, then returns the output to HBM.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#425d50"/></marker>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#eddacd" stroke="#a76046" stroke-width="1.5"/></pattern>
+  </defs>
+  <rect width="600" height="518" rx="14" fill="#f7f5ee"/>
+  <g font-family="Arial, sans-serif" fill="#223d32">
+    <text x="26" y="43" font-size="26" font-weight="bold">Separate kernels</text>
+    <text x="26" y="78" font-size="22">Two full matrices pass through HBM.</text>
+    <g fill="url(#grid)" stroke="#a76046"><rect x="144" y="112" width="96" height="96"/><rect x="320" y="112" width="96" height="96"/></g>
+    <g stroke="#425d50" stroke-width="3" marker-end="url(#arrow)"><path d="M91 160H133"/><path d="M252 160H308"/><path d="M428 160H492"/></g>
+    <g font-size="22" text-anchor="middle"><text x="51" y="168">Q, K</text><text x="192" y="239">Scores</text><text x="368" y="239">Weights</text><text x="458" y="143">+ V</text><text x="539" y="168">Out</text></g>
+    <path d="M26 266H574" stroke="#b2bcae"/>
+    <text x="26" y="310" font-size="26" font-weight="bold">Tiled attention</text>
+    <text x="26" y="344" font-size="22">Only a small tile needs to fit on chip.</text>
+    <rect x="163" y="372" width="270" height="116" rx="10" fill="#213e34"/>
+    <g font-size="22" text-anchor="middle"><text x="70" y="420">Q, K, V</text><text x="70" y="451">HBM</text><text x="526" y="420">Out</text><text x="526" y="451">HBM</text></g>
+    <g stroke="#425d50" stroke-width="3" marker-end="url(#arrow)"><path d="M111 430H153"/><path d="M443 430H487"/></g>
+    <rect x="192" y="400" width="48" height="48" fill="url(#grid)" stroke="#eddbce"/>
+    <text x="262" y="419" fill="white" font-size="22">Tile + state</text><text x="262" y="451" fill="#d6e0ca" font-size="22">On chip</text>
+  </g>
+</svg>

@@ -68,7 +68,7 @@ These techniques both improve memory behavior, but at different levels:
 
 PagedAttention reads KV blocks through a [block table](/courses/llm-inference/systems/kv-cache-management/#build-a-block-table), so the blocks need not sit next to each other. With 16 slots per block, separate histories of 17 and 31 tokens each occupy 32 slots. That leaves 16 slots unused across the two histories.[^paged]
 
-FlashAttention computes attention in tiles and updates the softmax as it goes. It avoids writing the entire attention-score matrix to high-bandwidth memory.[^flash] It still considers every allowed position, so the arithmetic of dense full-sequence attention grows quadratically. Floating-point rounding can differ. A compatible kernel can use both tiling and paged storage.
+[FlashAttention](/courses/llm-inference/systems/flashattention/) computes attention in tiles and updates the softmax as it goes. It avoids writing the entire attention-score matrix to high-bandwidth memory.[^flash] It still considers every allowed position, so the arithmetic of dense full-sequence attention grows quadratically. Floating-point rounding can differ. A compatible kernel can use both tiling and paged storage.
 
 ## Head-of-line blocking and fairness
 
@@ -102,4 +102,4 @@ The desired result is a sustainable operating point with acceptable tails and ex
 [^flash]: Dao et al., [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/html/2205.14135v2), especially §§2–3.
 [^tuning]: vLLM, [Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/), especially Preemption and Chunked Prefill. Consult documentation matching the deployed version.
 
-**Previous:** [Prefix Trees and Cache Graphs](/courses/llm-inference/systems/kv-cache-graphs/) · **Next:** [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/).
+**Previous:** [Prefix Trees and Cache Graphs](/courses/llm-inference/systems/kv-cache-graphs/) · **Next:** [FlashAttention from Scratch](/courses/llm-inference/systems/flashattention/).

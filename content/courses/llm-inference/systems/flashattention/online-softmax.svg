@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="530" viewBox="0 0 600 530" role="img" aria-labelledby="title desc">
+  <title id="title">A new maximum changes the scale</title>
+  <desc id="desc">Tile one has scores 1 and 2. Tile two has 4 and 3. Rescale the first tile by exp of negative 2, add the second tile and divide the weighted value sum by the weight sum.</desc>
+  <rect width="600" height="530" fill="#f7f5ee" rx="14"/>
+  <g fill="#243f33" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">
+    <text x="300" y="43" font-weight="bold" font-size="27">Two tiles, one denominator</text>
+    <rect x="22" y="72" width="268" height="118" rx="12" fill="#dde7db"/>
+    <rect x="310" y="72" width="268" height="118" rx="12" fill="#eddacd"/>
+    <g font-weight="bold"><text x="156" y="107">Tile 1 · max 2</text><text x="444" y="107">Tile 2 · max 4</text></g>
+    <text x="156" y="142">z = 1.3679</text><text x="156" y="172">u = 4.7358</text>
+    <text x="444" y="142">z = 1.3679</text><text x="444" y="172">u = 10.2073</text>
+    <path d="M156 190V211M444 190V211M156 251V271M444 251V271" stroke="#627467" stroke-width="3"/>
+    <text x="156" y="239" font-weight="bold">× exp(2 − 4)</text><text x="444" y="239">Already at max 4</text>
+    <rect x="22" y="270" width="268" height="86" rx="10" fill="#dde7db"/><rect x="310" y="270" width="268" height="86" rx="10" fill="#eddacd"/>
+    <text x="156" y="304">z = 0.1851</text><text x="156" y="337">u = 0.6409</text>
+    <text x="444" y="304">z = 1.3679</text><text x="444" y="337">u = 10.2073</text>
+    <path d="M156 356V379H444V356M300 379V400" stroke="#627467" stroke-width="3" fill="none"/>
+    <circle cx="300" cy="379" r="18" fill="#f7f5ee"/><text x="300" y="387" font-size="28">+</text>
+    <rect x="45" y="401" width="510" height="104" fill="#213e34" rx="12"/>
+    <text x="300" y="441" fill="#e5ecde">z = 1.5530      u = 10.8482</text>
+    <text x="300" y="482" fill="white" font-size="28" font-weight="bold">u / z ≈ 6.9853</text>
+  </g>
+</svg>

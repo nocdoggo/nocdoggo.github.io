@@ -15,11 +15,11 @@ summary: "Trace the KV cache from a single reply to a busy server, then measure 
 
 A model fits on your GPU. One conversation works. A few more arrive and suddenly the server runs out of memory. What changed?
 
-The weights stayed the same. Each conversation added its own history, and the server needs room for the next token of every active reply. The first three lessons follow those histories from a single attention head to a pool of shared blocks. The last three look at how to schedule the work and measure what the reader experiences.
+The weights stayed the same. Each conversation added its own history, and the server needs room for the next token of every active reply. The first three lessons follow those histories from a single attention head to a pool of shared blocks. Next, we schedule requests, compute FlashAttention by hand and test what affects the time a reader waits.
 
 ## Before you begin
 
-If you’ve used a chatbot, you can start with [Prefill and KV Cache](/courses/llm-inference/systems/prefill-and-kv-cache/). For a slower introduction, follow the [seven beginner lessons](/courses/llm-inference/first-steps/). No GPU or API account is required. The two Python exercises run offline with the standard library.
+If you’ve used a chatbot, you can start with [Prefill and KV Cache](/courses/llm-inference/systems/prefill-and-kv-cache/). For a slower introduction, follow the [seven beginner lessons](/courses/llm-inference/first-steps/). No GPU or API account is required. The core Python exercises run offline with the standard library. The FlashAttention lesson also includes an optional PyTorch comparison.
 
 For more detail on the model, see [Transformers](/courses/llm-inference/getting-started/transformer-models/), [attention](/courses/llm-inference/getting-started/attention/), [tokens and embeddings](/courses/llm-inference/getting-started/tokens-and-embeddings/) and [tokenizers](/courses/llm-inference/getting-started/models-and-tokenizers/).
 
@@ -31,8 +31,9 @@ For more detail on the model, see [Transformers](/courses/llm-inference/getting-
 | 2 | [KV Cache Management](/courses/llm-inference/systems/kv-cache-management/) | Can two six-token histories fit in eight slots? |
 | 3 | [Prefix Trees and Cache Graphs](/courses/llm-inference/systems/kv-cache-graphs/) | Which blocks can I share, and which can I reclaim? |
 | 4 | [Batching and Scheduling](/courses/llm-inference/systems/batching-and-scheduling/) | Who gets the next turn on the GPU? |
-| 5 | [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/) | When does a smaller representation or a draft model help? |
-| 6 | [Benchmarking and Serving](/courses/llm-inference/systems/benchmarking-and-serving/) | What can I learn from a stream of timestamps? |
+| 5 | [FlashAttention from Scratch](/courses/llm-inference/systems/flashattention/) | How can a GPU compute attention without saving every score? |
+| 6 | [Quantization and Speculation](/courses/llm-inference/systems/quantization-and-speculation/) | When does a smaller representation or a draft model help? |
+| 7 | [Benchmarking and Serving](/courses/llm-inference/systems/benchmarking-and-serving/) | What can I learn from a stream of timestamps? |
 
 ## Start from a symptom
 

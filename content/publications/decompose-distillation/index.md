@@ -31,7 +31,7 @@ links:
 
 ## Publication
 
-**Wuyang Zhang and [Prof. Xiaolin Xu](https://www.xiaolinxu.com/)** (Northeastern University). Listed as a NeurIPS 2026 poster in the official conference program.
+**Wuyang Zhang and Xiaolin Xu.** Listed as a NeurIPS 2026 poster in the official conference program.
 
 We first posted the preprint on November 3, 2026.
 

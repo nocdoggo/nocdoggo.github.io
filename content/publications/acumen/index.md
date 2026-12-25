@@ -32,6 +32,6 @@ Using clinical inputs alone, ACUMEN matched 90.1% of recorded visit diagnoses in
 
 ## Publication
 
-**Wuyang Zhang and [Prof. Yue Guo](https://yueguo-50.github.io/)** (University of Illinois Urbana-Champaign). Accepted at **ICLR 2027**. We first posted the preprint on December 21, 2026.
+**Wuyang Zhang and Yue Guo.** Accepted at **ICLR 2027**. We first posted the preprint on December 21, 2026.
 
 [Read the paper](https://arxiv.org/abs/2612.34044)

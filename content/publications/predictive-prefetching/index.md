@@ -31,7 +31,7 @@ links:
 
 ## Publication
 
-**Wuyang Zhang and [Prof. Shichao Pei](https://scpei.github.io/).** Accepted at the Forty-third International Conference on Machine Learning (ICML 2026), with a conference poster listed in the official program.
+**Wuyang Zhang and Shichao Pei.** Accepted at the Forty-third International Conference on Machine Learning (ICML 2026), with a conference poster listed in the official program.
 
 The date of this record is the preprint's first submission, May 18, 2026, not a proceedings publication date.
 

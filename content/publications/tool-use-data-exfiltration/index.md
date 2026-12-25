@@ -32,7 +32,7 @@ links:
 
 ## Publication
 
-**Wuyang Zhang and [Prof. Shichao Pei](https://scpei.github.io/).** Published in *Findings of the Association for Computational Linguistics: ACL 2026*, July 2026, pages 25105–25129.
+**Wuyang Zhang and Shichao Pei.** Published in *Findings of the Association for Computational Linguistics: ACL 2026*, July 2026, pages 25105–25129.
 
 The preprint was first submitted on April 7, 2026. The proceedings provide month-level publication precision.
 

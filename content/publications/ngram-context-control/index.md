@@ -38,6 +38,6 @@ At 1.3 billion parameters, held-out perplexity fell from 13.79 to 12.75 across t
 
 ## Publication
 
-**Wuyang Zhang, Que Anh Pham, Sonal Dattraj Doiphode and [Prof. Shichao Pei](https://scpei.github.io/).** Accepted at **ICLR 2027**. We first posted the preprint on December 22, 2026.
+**Wuyang Zhang, Que Anh Pham, Sonal Dattraj Doiphode and Shichao Pei.** Accepted at **ICLR 2027**. We first posted the preprint on December 22, 2026.
 
 [Read the paper](https://arxiv.org/abs/2612.37972) · [View the code](https://github.com/nocdoggo/ngram-context-control)

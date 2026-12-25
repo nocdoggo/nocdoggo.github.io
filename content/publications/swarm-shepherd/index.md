@@ -31,7 +31,7 @@ links:
 
 ## Publication
 
-**Wuyang Zhang and [Prof. Shichao Pei](https://scpei.github.io/).** Listed as a **NeurIPS 2026 poster** in the official conference program.
+**Wuyang Zhang and Shichao Pei.** Listed as a **NeurIPS 2026 poster** in the official conference program.
 
 We first posted the preprint on November 4, 2026.
 

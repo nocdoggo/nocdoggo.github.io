@@ -1,0 +1,28 @@
+<div class="mx-auto flex max-w-screen-xl">
+  {{ partial "components/sidebar.html" (dict "context" . "no_sidebar" false) }}
+  {{ partial "components/toc.html" . }}
+  <article class="lesson flex w-full min-w-0 justify-center break-words pb-8">
+    <main class="prose prose-slate dark:prose-invert w-full min-w-0 px-6 pt-4 md:px-12">
+      <nav class="lesson-path" aria-label="Tutorial navigation">
+        {{ range .Ancestors.Reverse }}
+          {{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        {{ end }}
+      </nav>
+      <div class="content" data-pagefind-body>
+        <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+        {{ .Content }}
+        <span data-pagefind-filter="type" hidden>Tutorials</span>
+      </div>
+      <div class="reader-tools" role="group" aria-label="Reading tools" hidden>
+        <button type="button" data-copy-page>Copy page link</button>
+        <button type="button" data-back-to-top>Back to top <span aria-hidden="true">↑</span></button>
+        <div class="reader-message" hidden>
+          <span class="reader-status" role="status" aria-live="polite"></span>
+          <input type="text" data-share-url aria-label="Page address" readonly hidden>
+        </div>
+      </div>
+      {{ .Scratch.Set "invert_pager" true }}
+      {{ partial "components/next-in-series.html" . }}
+    </main>
+  </article>
+</div>

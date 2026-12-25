@@ -2,22 +2,21 @@
 {{ $portrait := $profile.avatar.Fill "640x720 webp q85" }}
 <div class="academic-home">
   <section class="profile-hero editorial-wrap" id="about" aria-labelledby="profile-name">
-    <div class="profile-copy">
-      <p class="eyebrow">PhD student <span aria-hidden="true">/</span> University of Massachusetts</p>
-      <h1 id="profile-name">{{ $profile.title }}<span class="name-period">.</span></h1>
-      <p class="profile-focus">Machine learning systems.<br>Language models. Agent security.</p>
+    <div class="profile-copy" data-pagefind-body>
+      <p class="eyebrow">Machine learning systems <span aria-hidden="true">/</span> Agent security</p>
+      <h1 id="profile-name" data-pagefind-meta="title">{{ $profile.title }}<span class="name-period">.</span></h1>
       <div class="profile-bio">{{ $profile.bio | markdownify }}</div>
-      <p class="profile-aside">I publish as <strong>Wuyang Zhang</strong>. I also write tutorials about how language models work.</p>
+      <p class="profile-aside">I publish as <strong>Wuyang Zhang</strong>.</p>
       <div class="profile-actions">
-        <a class="editorial-button" href="#papers">Explore my research <span aria-hidden="true">↗</span></a>
-        <a class="editorial-button button-outline" href="/cv/">View CV <span aria-hidden="true">↗</span></a>
+        <a class="editorial-button" href="#papers">Selected papers <span aria-hidden="true">↗</span></a>
+        <a class="editorial-button button-outline" href="/cv/">My CV <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="profile-elsewhere">{{ range $i, $link := $profile.links }}{{ if $i }}<span aria-hidden="true">/</span>{{ end }}<a href="{{ $link.url }}">{{ $link.label }}</a>{{ end }}<span aria-hidden="true">/</span><a href="/courses/">Read the tutorials</a></div>
+      <div class="profile-elsewhere">{{ range $i, $link := $profile.links }}{{ if $i }}<span aria-hidden="true">/</span>{{ end }}<a href="{{ $link.url }}">{{ $link.label }}</a>{{ end }}<span aria-hidden="true">/</span><a href="/courses/">Tutorials</a></div>
     </div>
     <figure class="profile-portrait">
       <div class="portrait-frame"><img class="avatar" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Golden retriever portrait representing Noctis Zhang" fetchpriority="high"></div>
-      <figcaption><span>Noctis Zhang</span><span>A canine stand-in.</span></figcaption>
-      <div class="portrait-footnote"><span class="small-label">CURRENT FOCUS</span><p>What does it cost to run a model,<br>and when can we trust its actions?</p></div>
+      <figcaption><span>My stand-in for the photo.</span></figcaption>
+      <div class="portrait-footnote"><span class="small-label">A question I’m working on</span><p>Can a model tell when a few nearby words are enough?</p></div>
     </figure>
   </section>
 
@@ -30,34 +29,34 @@
 
   <section class="research-band" id="research" aria-labelledby="research-heading">
     <div class="editorial-wrap research-layout">
-      <div class="research-intro"><p class="eyebrow">Research directions</p><h2 id="research-heading">What happens<br>at inference time?</h2><p>I study how models use context, how much work a response takes and what happens when agents can act on a user’s behalf.</p><a class="light-link" href="#papers">Read the selected papers <span aria-hidden="true">↗</span></a></div>
+      <div class="research-intro"><p class="eyebrow">Research directions</p><h2 id="research-heading">What happens<br>at inference time?</h2><p>A model can answer from the words in front of it, look further back or call a tool. I’m interested in what each choice costs and what it can reveal.</p><a class="light-link" href="#papers">See the papers <span aria-hidden="true">↗</span></a></div>
       <div class="research-directions">
-        <article><span class="direction-number">01</span><div><h3>Efficient inference</h3><p>How can a model decide when to look farther back or start searching for evidence?</p><div class="direction-links"><a href="/publications/ngram-context-control/">N-gram Transformers <span aria-hidden="true">↗</span></a><a href="/publications/predictive-prefetching/">Predictive Prefetching for RAG <span aria-hidden="true">↗</span></a></div></div></article>
+        <article><span class="direction-number">01</span><div><h3>Efficient inference</h3><p>When should a model read more of the conversation or look up a source?</p><div class="direction-links"><a href="/publications/ngram-context-control/">N-gram Transformers <span aria-hidden="true">↗</span></a><a href="/publications/predictive-prefetching/">Predictive Prefetching for RAG <span aria-hidden="true">↗</span></a></div></div></article>
         <article><span class="direction-number">02</span><div><h3>Security for tool-using agents</h3><p>Can a tool call expose private data even if the final answer looks correct?</p><div class="direction-links"><a href="/publications/swarm-shepherd/">Swarm Shepherd <span aria-hidden="true">↗</span></a><a href="/publications/tool-use-data-exfiltration/">Backdoored tool use <span aria-hidden="true">↗</span></a></div></div></article>
-        <article><span class="direction-number">03</span><div><h3>Understanding generation</h3><p>How do constraints on code and the strength of diffusion guidance affect what a model generates?</p><div class="direction-links"><a href="/publications/decompose-distillation/">Decompose the Distillation <span aria-hidden="true">↗</span></a><a href="/publications/semanticforge/">SemanticForge <span aria-hidden="true">↗</span></a></div></div></article>
+        <article><span class="direction-number">03</span><div><h3>Understanding generation</h3><p>How can we steer a diffusion model or check whether generated code fits the rest of a project?</p><div class="direction-links"><a href="/publications/decompose-distillation/">Decompose the Distillation <span aria-hidden="true">↗</span></a><a href="/publications/semanticforge/">SemanticForge <span aria-hidden="true">↗</span></a></div></div></article>
       </div>
     </div>
   </section>
 
   <section class="papers-section editorial-wrap" id="papers" aria-labelledby="papers-heading">
-    <div class="section-heading"><div><p class="eyebrow">Publications</p><h2 id="papers-heading">Selected work.</h2></div><p>Two papers accepted at ICLR 2027.<br>I publish as <strong>Wuyang Zhang</strong>.<br><a href="/publications/">Browse all publications <span aria-hidden="true">↗</span></a></p></div>
+    <div class="section-heading"><div><p class="eyebrow">Publications</p><h2 id="papers-heading">Selected work</h2></div><p>Two of these papers were accepted at ICLR 2027.<br><a href="/publications/">Browse all publications <span aria-hidden="true">↗</span></a></p></div>
     {{ partial "research-papers.html" (dict "featured" true) }}
   </section>
 
   <div class="experience-preview editorial-wrap" id="background">
     {{ partial "journey.html" . }}
-    <p class="career-preview-note">Read the <a href="/experience/">project stories</a>, see the <a href="/cv/#teaching">courses I’ve helped teach</a> or browse my <a href="/service/">peer review service</a>.</p>
+    <p class="career-preview-note">More about my <a href="/experience/">work in Illinois</a>, <a href="/cv/#teaching">teaching</a> and <a href="/service/">peer review</a>.</p>
   </div>
 
   <section class="tutorial-preview" id="tutorials" aria-labelledby="tutorials-heading">
     <div class="editorial-wrap">
       <div class="section-heading"><div><p class="eyebrow">Tutorials & field guides</p><h2 id="tutorials-heading">How does a model<br>write a reply?</h2></div><p>Start with a question you might ask a chatbot. Follow the tokens, then see how the server handles several conversations at once.<br><a href="/courses/">Browse the tutorial library <span aria-hidden="true">↗</span></a></p></div>
       <div class="learning-paths">
-        <a class="learning-path" href="/courses/llm-inference/first-steps/"><span class="path-number">01 / START HERE</span><h3>From a question<br>to an answer.</h3><p>Seven short lessons on tokens, model choice, speed and retrieval. Try the timing exercise without a GPU.</p><span class="path-action">Start the beginner path <span aria-hidden="true">↗</span></span></a>
-        <a class="learning-path path-featured" href="/courses/llm-inference/systems/prefill-and-kv-cache/"><span class="path-number">02 / SERVING SYSTEMS</span><h3>Inside the<br>KV cache.</h3><p>Follow a reply through three lessons on attention, memory and prefix trees. Run a four-block cache in Python.</p><span class="path-action">Start the KV cache tutorial <span aria-hidden="true">↗</span></span></a>
-        <a class="learning-path" href="/courses/llm-inference/systems/flashattention/"><span class="path-number">03 / WORKED EXAMPLE</span><h3>FlashAttention<br>from scratch.</h3><p>Start with four attention scores. Follow the numbers across two tiles, then check the result in Python.</p><span class="path-action">Work through the example <span aria-hidden="true">↗</span></span></a>
+        <a class="learning-path" href="/courses/llm-inference/first-steps/"><span class="path-number">01 / START HERE</span><h3>Your first reply</h3><p>Seven short lessons on tokens, model choice, speed and retrieval. Try the timing exercise without a GPU.</p><span class="path-action">Start the beginner path <span aria-hidden="true">↗</span></span></a>
+        <a class="learning-path path-featured" href="/courses/llm-inference/systems/prefill-and-kv-cache/"><span class="path-number">02 / SERVING SYSTEMS</span><h3>Inside the KV cache</h3><p>Follow a reply through three lessons on attention, memory and prefix trees. Run a four-block cache in Python.</p><span class="path-action">Start the KV cache tutorial <span aria-hidden="true">↗</span></span></a>
+        <a class="learning-path" href="/courses/llm-inference/systems/flashattention/"><span class="path-number">03 / WORKED EXAMPLE</span><h3>FlashAttention<br>from scratch</h3><p>Start with four attention scores. Follow the numbers across two tiles, then check the result in Python.</p><span class="path-action">Work through the example <span aria-hidden="true">↗</span></span></a>
       </div>
     </div>
   </section>
-  <div class="editorial-wrap closing-note"><p>Looking for a specific topic?<br><span>Browse the lessons by question.</span></p><a class="editorial-button button-outline" href="/courses/">All tutorials <span aria-hidden="true">↗</span></a></div>
+  <div class="editorial-wrap closing-note"><p>Planning a longer conversation?<br><span>Estimate how much memory the KV cache needs.</span></p><a class="editorial-button button-outline" href="/courses/llm-inference/systems/prefill-and-kv-cache/#kv-cache-calculator">KV cache calculator <span aria-hidden="true">↗</span></a></div>
 </div>

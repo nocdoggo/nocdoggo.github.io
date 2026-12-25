@@ -23,6 +23,31 @@ removePathAccents: true
 
 cascade:
   - target:
+      path: /publication_types
+    params:
+      seo:
+        title: 'Publication types | {brand}'
+  - target:
+      path: /publication_types/paper-conference
+    params:
+      seo:
+        title: 'Conference papers | {brand}'
+  - target:
+      path: /publication_types/article-journal
+    params:
+      seo:
+        title: 'Journal articles | {brand}'
+  - target:
+      path: /publication_types/article
+    params:
+      seo:
+        title: 'Preprints | {brand}'
+  - target:
+      path: /publication_types/thesis
+    params:
+      seo:
+        title: 'Theses | {brand}'
+  - target:
       path: /slides/**
       kind: page
     outputs: [HTML, present]

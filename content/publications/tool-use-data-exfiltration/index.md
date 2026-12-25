@@ -28,12 +28,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
-**Wuyang Zhang and Shichao Pei.** Published in *Findings of the Association for Computational Linguistics: ACL 2026*, July 2026, pages 25105–25129.
+Published in *Findings of the Association for Computational Linguistics: ACL 2026*, July 2026, pages 25105–25129.
 
-The preprint was first submitted on April 7, 2026. The proceedings provide month-level publication precision.
-
-[Read the publisher's record](https://aclanthology.org/2026.findings-acl.1257/) or [open the arXiv preprint](https://arxiv.org/abs/2604.05432).
+The preprint was first submitted on April 7, 2026. The proceedings list the month but not the day.

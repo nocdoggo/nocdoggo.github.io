@@ -30,12 +30,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2025 International Conference on Neural Networks and Natural Language Processing (NNNLP)*, pp. 46–51.
 
 The proceedings metadata specifies June 2025. The date of this record is the preprint's posting date, June 9, 2025.
-
-[Read the published paper](https://doi.org/10.1109/NNNLP68229.2025.00013) or [read the preprint](https://doi.org/10.20944/preprints202506.0582.v1).

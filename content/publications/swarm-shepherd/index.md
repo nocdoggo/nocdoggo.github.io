@@ -27,12 +27,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
-**Wuyang Zhang and Shichao Pei.** Listed as a **NeurIPS 2026 poster** in the official conference program.
+The Conference on Neural Information Processing Systems (**NeurIPS 2026**) lists this work as a poster.
 
-We first posted the preprint on November 4, 2026.
-
-[Read the paper](https://arxiv.org/abs/2611.18693) · [Conference entry](https://neurips.cc/virtual/2026/poster/153934)
+We posted the first preprint on November 4, 2026.

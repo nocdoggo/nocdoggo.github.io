@@ -1,0 +1,14 @@
+{{ define "main" }}
+<main class="editorial-wrap archive-page">
+  <header class="library-header">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p>This link may be out of date. You can search for a paper or lesson at the top of the page, or start here.</p>
+  </header>
+  <ul class="archive-list">
+    {{ range slice (slice "/" "About me") (slice "/publications/" "Publications") (slice "/courses/" "Language model tutorials") (slice "/cv/" "Curriculum vitae") }}
+      <li><a href="{{ index . 0 }}">{{ index . 1 }} <span aria-hidden="true">→</span></a></li>
+    {{ end }}
+  </ul>
+</main>
+{{ end }}

@@ -32,12 +32,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *INNO-PRESS: Journal of Emerging Applied AI*, volume 1, issue 3.
 
 The publisher dates the article to June 30, 2025. CoT here means Contextual Transformer, not chain-of-thought. The linked SSRN version is the same work, not a separate publication.
-
-[Read the published paper](https://doi.org/10.65563/jeaai.v1i3.32), [view the publisher record](https://www.inno-press.com/index.php/JAAI/article/view/32), or [read the SSRN preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5681045).

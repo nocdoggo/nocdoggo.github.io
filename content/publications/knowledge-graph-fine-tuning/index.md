@@ -26,12 +26,10 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2025 6th International Conference on Internet of Things, Artificial Intelligence and Mechanical Automation (IoTAIMA)*, pp. 485–489.
 
 The publisher dates the proceedings to August 22, 2025. The arXiv preprint was first submitted on August 20, 2025.
-
-[Read the published paper](https://doi.org/10.1109/IoTAIMA66468.2025.11212725) or [read the arXiv preprint](https://arxiv.org/abs/2508.14427).

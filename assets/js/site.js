@@ -1,3 +1,16 @@
+const markCurrentPage = () => {
+  const path = location.pathname.replace(/^\/publication_types\//, '/publications/').replace(/^\/tags\//, '/courses/');
+  for (const link of document.querySelectorAll('#nav-menu a')) {
+    const current = link.hash
+      ? path === '/' && link.hash === (location.hash || '#about')
+      : path.startsWith(link.pathname);
+    if (current) link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+    else link.removeAttribute('aria-current');
+  }
+};
+markCurrentPage();
+window.addEventListener('hashchange', markCurrentPage);
+
 document.querySelectorAll('[data-paper-browser]').forEach(browser => {
   const filters = browser.querySelector('.paper-filters');
   const cards = [...browser.querySelectorAll('[data-paper-topic]')];

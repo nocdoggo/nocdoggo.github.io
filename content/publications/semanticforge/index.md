@@ -34,12 +34,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *INNO-PRESS: Journal of Emerging Applied AI*, volume 1, issue 7, on October 31, 2025.
 
 The arXiv version was first submitted on November 10, 2025. Author order and publication details follow the publisher's record.
-
-[Read the publisher's record](https://www.inno-press.com/index.php/JAAI/article/view/65) or [open the arXiv version](https://arxiv.org/abs/2511.07584).

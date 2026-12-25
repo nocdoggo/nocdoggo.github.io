@@ -23,12 +23,10 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2025 34th International Conference on Computer Communications and Networks (ICCCN)*, pp. 1–6.
 
-The proceedings record is dated August 4, 2025. This is publisher metadata, not an acceptance date.
-
-[Read the paper](https://doi.org/10.1109/ICCCN65249.2025.11133958).
+August 4, 2025 is the date on the proceedings, not the acceptance date.

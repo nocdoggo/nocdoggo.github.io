@@ -104,7 +104,7 @@ hugoblox:
     # Footer style variant
     style: minimal # minimal | columns | centered
     language_switcher: false
-    text: 'Profile image: a golden retriever photographed by <a href="https://unsplash.com/photos/golden-retriever-x5oPmHmY3kQ">Victor G / Unsplash</a>. Tutorials and figures retain their stated source credits and licenses.'
+    text: 'Golden retriever photo by <a href="https://unsplash.com/photos/golden-retriever-x5oPmHmY3kQ">Victor G on Unsplash</a>. See the <a href="/courses/llm-inference/#sources-and-figure-credits">tutorial credits</a> for sources and licenses.'
 
   # ────────────────────────────────────────────────────────────────────────────
   # COPYRIGHT
@@ -112,7 +112,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   copyright:
     # Copyright notice - supports {year}, {name}, {license} placeholders
-    notice: "© {year} {name}. Except where otherwise noted."
+    notice: "© {year} {name}, except where noted."
     license:
       type: custom
 

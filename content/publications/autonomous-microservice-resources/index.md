@@ -27,12 +27,10 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2025 8th International Conference on Computer Information Science and Application Technology (CISAT)*, pp. 991–995.
 
 The publisher dates the proceedings to July 11, 2025. The arXiv preprint was first submitted on July 17, 2025.
-
-[Read the published paper](https://doi.org/10.1109/CISAT66811.2025.11181794) or [read the arXiv preprint](https://arxiv.org/abs/2507.12879).

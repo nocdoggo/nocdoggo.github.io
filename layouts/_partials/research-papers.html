@@ -20,8 +20,11 @@
   <div class="paper-grid" id="paper-results">
     {{ range $papers }}
       <article class="paper-card" data-paper-topic="{{ .Params.research_topic }}">
-        <div class="paper-meta"><span>{{ .Params.publication.short_name }}</span><span>{{ if .Params.publication.preprint_date }}Preprint {{ end }}{{ .Date.Format "2006" }}</span></div>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <div class="paper-meta">
+          <span>{{ .Params.publication.short_name }}</span>
+          {{ if .Params.publication.preprint_date }}<span>Preprint {{ .Date.Format "2006" }}</span>{{ else if not (in .Params.publication.short_name (.Date.Format "2006")) }}<span>{{ .Date.Format "2006" }}</span>{{ end }}
+        </div>
+        {{ if $.featured }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ else }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}
         <p class="paper-authors">{{ partial "page_metadata_authors.html" . }}</p>
         <p class="paper-summary">{{ .Params.summary }}</p>
         <div class="paper-links">

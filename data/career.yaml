@@ -5,14 +5,14 @@ education:
     campus: Boston
     institution_url: https://www.umb.edu/
     period: September 2025–present
-    summary: I study the cost of running language models, security for AI agents and learning from multiple types of data.
+    summary: My research covers language model inference, agent security and learning from text, images and clinical measurements.
   - id: umass-ece
     degree: Doctoral studies in Electrical and Computer Engineering
     institution: University of Massachusetts Amherst
     institution_url: https://tenor.com/search/shit-hole-gifs
     link_note: Tenor GIF search
     period: September 2023–August 2025
-    summary: Studied Electrical and Computer Engineering before moving to Computer Science.
+    summary: I moved from Electrical and Computer Engineering to Computer Science in September 2025.
   - id: northeastern-ms
     degree: MS in Computer Systems Engineering
     institution: Northeastern University
@@ -44,9 +44,9 @@ experience:
     period: August 2021–August 2022
     summary: Built education data tools for the Illinois Regional Snapshot and Illinois Longitudinal Data System.
     highlights:
-      - Built a district reporting platform with Python and ArcGIS. Used Python and R to identify gaps in early childhood services.
-      - Led a cross-functional team working on Early Intervention Program expansion.
-      - Developed an IBM Cloud Pak data warehouse and automated ETL pipeline integrating state-agency datasets for early childhood education reporting.
+      - Built district reports with Python and ArcGIS and used Python and R to identify gaps in early childhood services.
+      - Led a team working to expand the Early Intervention Program.
+      - Built a warehouse in IBM Cloud Pak and automated how state agencies’ records were combined for early childhood education reports.
     case_study: education-data
   - id: iecam
     role: Data Analyst & Backend Engineer
@@ -55,23 +55,23 @@ experience:
     summary: Worked on the Illinois Broadband Availability Study and Illinois Risk & Reach 2020 Report.
     highlights:
       - Mapped broadband coverage in ArcGIS to identify gaps in access.
-      - Developed data validation and database structures for geospatial analysis of agency and survey datasets.
+      - Checked agency and survey records and designed database tables for geographic queries.
       - Automated ArcGIS risk maps covering family stability, health, and early care and education.
     case_study: geospatial-analysis
   - id: nasa-funded-research
     role: Academic Researcher
     org: NASA-funded research project
     period: August 2018–February 2020
-    summary: Researched lake-effect snow cloud detection and classification alongside researchers from multiple universities and NASA scientists, including on-site work at a NASA facility in Merritt Island, Florida.
+    summary: I worked with NASA scientists and researchers from several universities to identify and classify lake-effect snow clouds. Part of our work took place at a NASA facility in Merritt Island, Florida.
     highlights:
       - Built cloud-processing infrastructure for GOES satellite imagery.
       - Developed a classifier that groups snow clouds without labeled examples and a custom bootloader for lidar equipment.
-      - Developed multi-spectral analysis of cloud motion and thickness using visible, near-infrared, and infrared satellite imagery.
+      - Compared visible, near-infrared and infrared images to study cloud movement and thickness.
   - id: isws
     role: Academic Researcher
     org: Illinois State Water Survey
     period: August 2017–April 2020
-    summary: Developed research software for atmospheric analysis and the N-Track Online Tool for nitrogen tracking in Illinois cornfields.
+    summary: Wrote software to analyze atmospheric data and built N-Track to estimate soil nitrogen in Illinois cornfields.
     highlights:
       - Built MATLAB processing tools and Google Earth/ParaView visualizations for atmospheric sensor data.
       - Programmed C++ and Java control systems for lidar equipment.
@@ -218,14 +218,14 @@ case_studies:
     problem: >-
       To plan early childhood services, analysts needed to compare district data with demographic records held by several state agencies.
     contribution: >-
-      I managed the Illinois Regional Snapshot and Illinois Longitudinal Data System projects. I built the reporting tools, analyzed demographic data in Python and R, and led a team working on the expansion of the Early Intervention Program.
+      I managed the Illinois Regional Snapshot and Illinois Longitudinal Data System projects. I built reporting tools, analyzed demographic data in Python and R and led a team working to expand the Early Intervention Program.
     approach: >-
       The Regional Snapshot used Python and ArcGIS to display district data. For the longitudinal system, I built an IBM Cloud Pak warehouse and automated the extraction, transformation and loading of agency records.
     outcome: >-
       Analysts could compare districts, identify gaps in early childhood services and use the combined records for research and grant applications.
   - id: geospatial-analysis
     role_id: iecam
-    title: Geospatial analysis of access and community needs
+    title: Mapping broadband and early childhood services
     teaser: >-
       I mapped broadband availability and built tools for the Illinois Risk & Reach report to show how community needs vary by location.
     problem: >-

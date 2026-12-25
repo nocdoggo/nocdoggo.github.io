@@ -24,7 +24,7 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 Some participants have MRI, PET or cerebrospinal fluid measurements that would be unavailable when choosing the next test. We use those records to train a clinical predictor, then hold that predictor fixed while a second model learns how much each test could reduce its prediction error.
 
@@ -32,6 +32,4 @@ Using clinical inputs alone, ACUMEN matched 90.1% of recorded visit diagnoses in
 
 ## Publication
 
-**Wuyang Zhang and Yue Guo.** Accepted at **ICLR 2027**. We first posted the preprint on December 21, 2026.
-
-[Read the paper](https://arxiv.org/abs/2612.34044)
+Accepted at the International Conference on Learning Representations (**ICLR 2027**). We first posted the preprint on December 21, 2026.

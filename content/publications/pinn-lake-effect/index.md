@@ -31,12 +31,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *INNO-PRESS: Journal of Emerging Applied AI*, volume 1, issue 3.
 
 The publisher dates the article to June 30, 2025.
-
-[Read the published paper](https://doi.org/10.65563/jeaai.v1i3.26) or [view the publisher record](https://inno-press.com/index.php/JAAI/article/view/26).

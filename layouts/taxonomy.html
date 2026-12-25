@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $papers := eq .Section "publication_types" }}
+<main class="editorial-wrap archive-page">
+  <header class="library-header">
+    {{ if $papers }}
+      <a class="archive-nav" href="/publications/">← All publications</a>
+      <h1>Publication types</h1>
+    {{ else }}
+      <a class="archive-nav" href="/courses/">← All tutorials</a>
+      <h1>Tutorial topics</h1>
+    {{ end }}
+  </header>
+  <ul class="archive-list">
+    {{ range .Data.Terms.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">
+        <span>{{ if $papers }}{{ i18n (printf "pub_%s" (replace .Term "-" "_")) }}{{ else }}{{ .Page.Title }}{{ end }}</span>
+        <span class="archive-count">{{ .Count }} <span aria-hidden="true">→</span></span>
+      </a></li>
+    {{ end }}
+  </ul>
+</main>
+{{ end }}

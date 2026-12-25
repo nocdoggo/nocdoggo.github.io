@@ -34,7 +34,7 @@ updates:
   - month: '2025-09'
     title: 'Starting a PhD in Computer Science'
     text: >-
-      I joined the University of Massachusetts to study efficient inference and agent security with my advisor, [Prof. Shichao Pei](https://scpei.github.io/).
+      I joined [Prof. Shichao Pei](https://scpei.github.io/) at the University of Massachusetts to study how to run language models efficiently and protect private data when AI agents use tools.
   - month: '2023-11'
     title: 'Forecasting precipitation over Lake Michigan'
     text: >-

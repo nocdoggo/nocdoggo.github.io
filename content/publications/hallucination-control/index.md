@@ -34,12 +34,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2024 7th International Conference on Universal Village (UV)*, IEEE, pages 1–36.
 
-The publication date, October 19, 2024, comes from the publisher’s Crossref metadata. The DOI was registered later.
-
-[Read the paper's publisher record](https://doi.org/10.1109/uv63228.2024.11189226) or [inspect the bibliographic metadata](https://api.crossref.org/works/10.1109/UV63228.2024.11189226).
+The publication date, October 19, 2024, comes from the publisher’s [Crossref metadata](https://api.crossref.org/works/10.1109/UV63228.2024.11189226). The DOI was registered later.

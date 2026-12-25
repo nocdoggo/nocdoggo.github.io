@@ -30,12 +30,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *Proceedings of the 2nd International Conference on Digital Management and Information Technology (DMIT2026)*, pp. 865–871.
 
 The proceedings record is dated February 6, 2026. The paper was published online on June 2, 2026.
-
-[Read the published paper](https://doi.org/10.1145/3808707.3808839) or [view the ACM record](https://dl.acm.org/doi/10.1145/3808707.3808839).

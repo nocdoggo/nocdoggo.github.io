@@ -10,7 +10,7 @@
       <div class="career-bio">{{ index (split $profile.bio "\n\n") 0 | markdownify }}</div>
       <p class="career-publishing-name">I publish as <strong>Wuyang Zhang</strong>.</p>
     {{ else }}
-      <p>I studied lake-effect snow clouds with NASA scientists and researchers from several universities. In Illinois, I also built software for agriculture, broadband mapping and public education.</p>
+      <p>On a NASA-funded project, I worked with NASA scientists and university researchers to identify lake-effect snow clouds from satellite images. In Illinois, I built tools for farmers, school districts and researchers studying broadband access.</p>
     {{ end }}
     <div class="career-contact">{{ range $profile.links }}<a href="{{ .url }}">{{ .label }}{{ if hasPrefix .url "mailto:" }} · {{ strings.TrimPrefix "mailto:" .url }}{{ end }}</a>{{ end }}</div>
     <div class="career-actions" data-pagefind-ignore>
@@ -81,7 +81,7 @@
         <div class="career-section-heading"><p class="eyebrow">Background</p><h2 id="roles-heading">Roles & responsibilities</h2><p>Public-sector analytics, environmental research, and software engineering.</p></div>
         <div class="career-entries">{{ range $career.experience }}{{ partial "career-entry.html" (dict "entry" . "compact" false) }}{{ end }}</div>
       </section>
-      <div class="case-study-intro"><p class="eyebrow">A closer look</p><h2>Three projects<br>in Illinois.</h2></div>
+      <div class="case-study-intro"><h2>Three projects in Illinois</h2></div>
       {{ range $i, $case := $career.case_studies }}
         {{ $role := index (where $career.experience "id" $case.role_id) 0 }}
         <article class="case-study" id="{{ $case.id }}" aria-labelledby="{{ $case.id }}-heading">

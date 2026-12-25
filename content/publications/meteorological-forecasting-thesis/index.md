@@ -25,12 +25,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Master of Science in Computer Systems Engineering thesis, Northeastern University, completed August 2023.
 
 The date of this record is the repository DOI registration date, November 17, 2023, not the thesis completion or defense date. Related, distinct works include the [2024 hybrid forecasting paper](/publications/hybrid-forecasting/) and the [2025 PINN forecasting article](/publications/pinn-lake-effect/).
-
-[View the thesis DOI](https://doi.org/10.17760/d20618648) or [read the university repository record](https://repository.library.northeastern.edu/files/neu:4f22t1057).

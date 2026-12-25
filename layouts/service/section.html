@@ -2,20 +2,20 @@
 {{ $service := hugo.Data.career.service }}
 <main class="editorial-wrap service-page" data-pagefind-body>
   <header class="library-header">
-    <p class="eyebrow">Professional service / Peer review</p>
+    <p class="eyebrow">Peer review</p>
     <h1 data-pagefind-meta="title">{{ .Title }}</h1>
-    <p>I’ve reviewed submissions for {{ len $service.conferences }} conferences and {{ len $service.journals }} journals, from machine learning and computer vision to software engineering and urban research.</p>
+    <p>I’ve reviewed papers for {{ len $service.conferences }} conferences and {{ len $service.journals }} journals. The topics range from machine learning and computer vision to software engineering and urban research.</p>
   </header>
   {{ range slice "conferences" "journals" }}
     {{ $venues := index $service . }}
     <section class="venue-section" id="{{ . }}" aria-labelledby="{{ . }}-heading">
-      <div><p class="eyebrow">Reviewer</p><h2 id="{{ . }}-heading">{{ title . }} <span>{{ printf "%02d" (len $venues) }}</span></h2></div>
+      <div><h2 id="{{ . }}-heading">{{ title . }} <span>{{ printf "%02d" (len $venues) }}</span></h2></div>
       <ul>{{ range $venues }}<li>{{ . }}</li>{{ end }}</ul>
     </section>
   {{ end }}
   <div class="closing-note" data-pagefind-ignore>
-    <p>Teaching and research</p>
-    <a class="editorial-button button-outline" href="/cv/#teaching">View my CV <span aria-hidden="true">↗</span></a>
+    <p>Courses I’ve helped teach</p>
+    <a class="editorial-button button-outline" href="/cv/#teaching">Teaching experience <span aria-hidden="true">↗</span></a>
   </div>
 </main>
 {{ end }}

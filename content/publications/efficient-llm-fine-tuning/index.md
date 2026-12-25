@@ -30,12 +30,10 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2025 6th International Conference on Computer Vision and Data Mining (ICCVDM)*, pp. 499–502.
 
 The publisher dates the proceedings to September 12, 2025. The linked preprint was posted on September 18, 2025.
-
-[Read the published paper](https://doi.org/10.1109/ICCVDM66874.2025.11290442) or [read the preprint](https://doi.org/10.20944/preprints202509.1618.v1).

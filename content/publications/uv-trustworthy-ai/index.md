@@ -38,12 +38,10 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2024 7th International Conference on Universal Village (UV), IEEE*, pp. 1–136.
 
-The proceedings record is dated October 19, 2024. This is publisher metadata, not an acceptance date.
-
-[Read the paper](https://doi.org/10.1109/UV63228.2024.11189137).
+October 19, 2024 is the date on the proceedings, not the acceptance date.

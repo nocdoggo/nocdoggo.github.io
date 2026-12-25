@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $papers := eq .Section "publication_types" }}
+{{ $pages := .Paginate .Pages.ByDate.Reverse }}
+<main class="editorial-wrap archive-page">
+  <header class="library-header">
+    {{ if $papers }}
+      <nav class="archive-nav" aria-label="Publication navigation">
+        <a href="/publications/">← All publications</a>
+        <a href="/publication_types/">Browse by type</a>
+      </nav>
+      <h1>{{ index (dict "paper-conference" "Conference papers" "article-journal" "Journal articles" "article" "Preprints" "thesis" "Theses") .Data.Term }}</h1>
+    {{ else }}
+      <a class="archive-nav" href="/courses/">← All tutorials</a>
+      <h1>{{ .Title }}</h1>
+    {{ end }}
+  </header>
+  <ul class="archive-list">
+    {{ range $pages.Pages }}
+      <li>
+        {{ if $papers }}<p class="eyebrow">{{ .Params.publication.short_name }}</p>{{ end }}
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h2>
+        {{ if $papers }}<p class="paper-authors">{{ partial "page_metadata_authors.html" . }}</p>{{ end }}
+        <p class="paper-summary">{{ .Params.summary }}</p>
+      </li>
+    {{ end }}
+  </ul>
+  {{ if gt $pages.TotalPages 1 }}
+    <nav class="archive-nav" aria-label="More publications">
+      {{ with $pages.Prev }}<a href="{{ .URL }}" rel="prev">← Newer papers</a>{{ end }}
+      <span>Page {{ $pages.PageNumber }} of {{ $pages.TotalPages }}</span>
+      {{ with $pages.Next }}<a href="{{ .URL }}" rel="next">Older papers →</a>{{ end }}
+    </nav>
+  {{ end }}
+</main>
+{{ end }}

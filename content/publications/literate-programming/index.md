@@ -29,12 +29,10 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 *arXiv preprint*, identifier 2502.17441.
 
 arXiv lists December 25, 2024 as the first submission date, also matching the year on Scholar. This record follows that displayed date despite the identifier's 2502 prefix.
-
-[Read the arXiv preprint](https://arxiv.org/abs/2502.17441).

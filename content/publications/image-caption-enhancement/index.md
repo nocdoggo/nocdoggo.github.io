@@ -22,12 +22,10 @@ hugoblox:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 ## Publication
 
 Published in *2022 6th International Conference on Universal Village (UV), IEEE*, pp. 1–6.
 
-The proceedings record is dated October 22, 2022. This is publisher metadata, not an acceptance date.
-
-[Read the paper](https://doi.org/10.1109/UV56588.2022.10185494).
+October 22, 2022 is the date on the proceedings, not the acceptance date.

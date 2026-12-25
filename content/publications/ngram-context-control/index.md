@@ -30,14 +30,12 @@ links:
 
 ## Research in brief
 
-{{< param summary >}}
+{{% param summary %}}
 
 The same score controls how much attention output each layer adds and how much of the original embedding it brings back. To check what the score captures, we limited the model to 128 tokens of context. Predictions at low-certainty positions suffered more than those at high-certainty positions.
 
-At 1.3 billion parameters, held-out perplexity fell from 13.79 to 12.75 across three training runs. Training took 3.1% longer. The comparison measures language modeling in the N-gram architectures we tested.
+At 1.3 billion parameters, held-out perplexity fell from 13.79 to 12.75 across three training runs. Training took 3.1% longer. These results are for the N-gram architectures we tested on language modeling.
 
 ## Publication
 
-**Wuyang Zhang, Que Anh Pham, Sonal Dattraj Doiphode and Shichao Pei.** Accepted at **ICLR 2027**. We first posted the preprint on December 22, 2026.
-
-[Read the paper](https://arxiv.org/abs/2612.37972) · [View the code](https://github.com/nocdoggo/ngram-context-control)
+Accepted at the International Conference on Learning Representations (**ICLR 2027**). We first posted the preprint on December 22, 2026.
